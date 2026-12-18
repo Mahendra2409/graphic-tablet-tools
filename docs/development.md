@@ -11,13 +11,17 @@ Run commands from the repository root on Windows. Use Windows PowerShell 5.1 or 
 | `.\scripts\install.ps1 -All` | Copy built files into `C:\GraphicTabletTools\OneNote` |
 | `.\scripts\install.ps1 -Tool switch-pens` | Replace the launcher and preserve an existing `Pair.txt` |
 | `.\scripts\package.ps1 -Tool pen-slots` | Package all seven slots together |
-| `.\scripts\package.ps1 -All` | Write individual packages, a suite ZIP and SHA-256 files into `dist\packages` |
+| `.\scripts\package.ps1 -All` | Write individual packages, the suite ZIP, Windows Setup and SHA-256 files into `dist\packages` |
 | `.\scripts\render-tablet.ps1` | Refresh the profile diagram from the JSON files |
 | `.\scripts\validate.ps1` | Check documentation, profile and manifests, rebuild, package and test in `dist` |
 
 The default `-App` is `onenote`. Build before installing or packaging. Use the same `-OutDir` on each command to isolate local builds from `dist`. The installer accepts `-Destination` for an alternate folder. Validation never updates the daily installation.
 
 Each ZIP includes [the shared installer](../scripts/install-files.ps1) as `Install.ps1` and an `install.json` list of relative paths with SHA-256 hashes. The source install and build guard use the same default path. Validation installs every archive into an isolated directory, checks for unexpected files and tests preservation of `Pair.txt`. GitHub Releases distributes downloads. Updating a PC requires running the installer locally.
+
+[Windows Setup](../setup/Setup.cs) uses Windows Forms and .NET Framework 4.5 or later. Packaging embeds the exact suite ZIP, its SHA-256 digest, the default folder and a list of allowed output filenames. Setup stages the selected files before replacing existing tools. It skips existing `Pair.txt` files and attempts to roll back replacements if an upgrade fails.
+
+[Setup tests](../tests/setup.ps1) use `--install-to` with an absolute test folder. This switch installs without prompting. The regular double-click path opens the folder picker and confirmation window. Check both a fresh install and an upgrade before publishing.
 
 ## Source conventions
 
@@ -44,8 +48,8 @@ Only Pen Slots interprets its filename. Pen Menu uses an STA thread and compiles
 2. For shared changes, review the manifests using the modified modules. Retest every tool. Bump each affected package when its distributed behavior changes. Keep all slots on one version.
 3. For a new suite, update [suite.json](../tools/onenote/suite.json) and the root guide. The suite ZIP includes `versions.json` listing the exact component versions.
 4. Run validation and the [live checklist](../tests/README.md). Verify the archive and checksum before release.
-5. Use `onenote-pen-menu@v1.0.0` as the format for a [single tool](../.github/workflows/release-tool.yml) or `onenote-suite@v1.1.0` for the [whole suite](../.github/workflows/release-suite.yml). The [shared publishing workflow](../.github/workflows/publish.yml) validates the build and stages only files matching that tag. Pushing a release tag publishes externally.
-6. To check release contents locally, run `.\scripts\stage-release.ps1 -Tag onenote-suite@v1.1.0 -Destination dist\preview-suite` after packaging. Use a new staging folder each time. No tag or network connection is needed for this check.
+5. Use `onenote-pen-menu@v1.0.0` as the format for a [single tool](../.github/workflows/release-tool.yml) or `onenote-suite@v1.2.0` for the [whole suite](../.github/workflows/release-suite.yml). The [shared publishing workflow](../.github/workflows/publish.yml) validates the build and stages only files matching that tag. Pushing a release tag publishes externally.
+6. To check release contents locally, run `.\scripts\stage-release.ps1 -Tag onenote-suite@v1.2.0 -Destination dist\preview-suite` after packaging. Use a new staging folder each time. No tag or network connection is needed for this check.
 7. After confirming an asset is available, link the published download in the catalog and tool guide. Keep source links relative so they follow the current revision.
 
-The suite version is `1.1.0`. The initial launchers passed live acceptance at `1.0.0`. The maintainer also confirmed testing Tablet Doctor.
+The suite version is `1.2.0`. The initial launchers passed live acceptance at `1.0.0`. The maintainer also confirmed testing Tablet Doctor.

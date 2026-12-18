@@ -6,9 +6,11 @@ Assign OneNote actions to tablet buttons on Windows. Each launcher runs once and
 
 ## Get the suite
 
-**[Download suite v1.1.0 (ZIP)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.1.0/onenote-suite-v1.1.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.1.0/onenote-suite-v1.1.0.zip.sha256) · [Release notes](https://github.com/Mahendra2409/graphic-tablet-tools/releases/tag/onenote-suite%40v1.1.0)
+**[Download Windows Setup](https://github.com/Mahendra2409/graphic-tablet-tools/releases/latest)** · [Installation guide](docs/installation.md)
 
-Choose `onenote-suite-v1.1.0.zip` for all 13 tools. [Verify the checksum](docs/installation.md), extract the ZIP and run `.\Install.ps1` from the extracted folder. The Windows executables are unsigned.
+Choose `onenote-suite-v1.2.0-setup.exe` for all 13 tools. Verify the checksum, double-click Setup and select **Install**. Keep the default folder to preserve existing tablet button assignments. No PowerShell script is required. The files are unsigned.
+
+For a manual installation, choose `onenote-suite-v1.2.0.zip` and keep the `Slots` folder intact.
 
 To build from source instead, run these commands from the repository root in PowerShell on Windows with .NET Framework 4.x and the 64-bit Framework compiler installed.
 

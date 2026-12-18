@@ -148,6 +148,7 @@ foreach ($m in ($allTools + @([pscustomobject]@{id='onenote-suite';version=$suit
     $destination = Join-Path $single $m.id
     & "$Repo\scripts\stage-release.ps1" -Tag $tag -Destination $destination
     $assets = @("$($m.id)-v$($m.version).zip")
+    if ($m.id -eq 'onenote-suite') { $assets += "onenote-suite-v$($suite.version)-setup.exe" }
     if ($m.release.standaloneExe) { $assets += $m.outputs[0] }
     $expectedFiles = foreach ($asset in $assets) { $asset; "$asset.sha256" }
     if (Compare-Object $expectedFiles (Get-ChildItem -LiteralPath $destination -File).Name) {
@@ -163,3 +164,4 @@ try {
 }
 if (!$rejected) { throw 'Mismatched release tag was accepted' }
 Write-Host 'Installation, upgrade, archives, checksums and release staging passed'
+& "$PSScriptRoot\setup.ps1" -TestRoot $single

@@ -16,6 +16,7 @@ if ($slug -eq 'suite') {
 if ($m.version -ne $version) { throw "Version mismatch for $Tag" }
 
 $files = @("onenote-$slug-v$version.zip")
+if ($slug -eq 'suite') { $files += "onenote-suite-v$version-setup.exe" }
 if ($m.release.standaloneExe) { $files += $m.outputs[0] }
 if (!$Destination) { $Destination = Join-Path $OutDir 'release' }
 if (Test-Path -LiteralPath $Destination) { throw "Use a new release staging directory: $Destination" }

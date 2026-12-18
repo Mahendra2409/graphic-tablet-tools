@@ -63,4 +63,33 @@ foreach ($m in $selected) {
 if ($All) {
     $suite = Read-Manifest (Join-Path $ToolsRoot 'suite.json')
     Write-ToolArchive "$App-suite" $suite.version $selected
+    # Embed the exact release ZIP and a build-time allowlist in a Windows GUI.
+    $stem = "$App-suite-v$($suite.version)"
+    $archive = Join-Path $Packages "$stem.zip"
+    $setup = Join-Path $Packages "$stem-setup.exe"
+    $catalog = Join-Path $OutDir 'generated\SetupCatalog.cs'
+    @(
+        'using System.Reflection;'
+        '[assembly: AssemblyTitle("Graphic Tablet Tools Setup")]'
+        '[assembly: AssemblyProduct("Graphic Tablet Tools")]'
+        ('[assembly: AssemblyVersion("{0}.0")]' -f $suite.version)
+        ('[assembly: AssemblyInformationalVersion("{0}")]' -f $suite.version)
+        'internal static class Package {'
+        ('    internal const string Version = "{0}";' -f $suite.version)
+        ('    internal const string Root = @"{0}";' -f $InstallRoot)
+        ('    internal const string Hash = "{0}";' -f (Get-FileHash -LiteralPath $archive).Hash)
+        '    internal static readonly string[] Files = {'
+        foreach ($m in $selected) {
+            foreach ($name in ($m.outputs + $m.defaults)) { '        "{0}",' -f $name }
+        }
+        '    };'
+        '}'
+    ) | Set-Content -LiteralPath $catalog -Encoding UTF8
+    $refs = foreach ($lib in 'System','System.Drawing','System.Windows.Forms','System.IO.Compression') {
+        "/reference:$Framework\$lib.dll"
+    }
+    & "$Framework\csc.exe" /nologo /noconfig /warnaserror+ /target:winexe /optimize+ /platform:anycpu @refs "/resource:$archive,suite.zip" "/out:$setup" "$Repo\setup\Setup.cs" $catalog
+    if ($LASTEXITCODE -ne 0) { throw 'Setup compilation failed' }
+    Write-Checksum $setup
+    Write-Host "Packaged $stem-setup.exe"
 }

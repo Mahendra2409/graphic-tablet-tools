@@ -5,6 +5,7 @@ $ids = @{}
 $outputs = @{}
 $suite = Read-Manifest "$ToolsRoot\suite.json"
 if (!$tools.Count -or $suite.version -notmatch '^\d+\.\d+\.\d+$' -or
+    !$catalog.Contains("onenote-suite-v$($suite.version)-setup.exe") -or
     !$catalog.Contains("onenote-suite-v$($suite.version).zip")) { throw 'Check suite version and tool count' }
 
 foreach ($m in $tools) {

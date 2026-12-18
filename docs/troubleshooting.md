@@ -4,6 +4,8 @@ Run [Tablet Doctor](../tools/onenote/tablet-doctor/README.md) from Explorer to c
 
 | Symptom | Check |
 |---|---|
+| PowerShell blocks `Install.ps1` | Download the [Windows Setup EXE](installation.md#windows-setup) for the suite. Leave the execution policy unchanged. |
+| Setup cannot replace a file | Close Tablet Doctor and Pen Menu, let running launchers exit and retry. If Setup reports a recovery folder, keep it until you verify the previous files. |
 | Nothing happens | Confirm the OneNote profile is selected in HuionTablet. Check Run Program, path and enabled keys. Bring desktop OneNote to the foreground. Testing by double-clicking in File Explorer normally fails the foreground check. |
 | Wrong pen | Count the editable Draw tools again from the left, including highlighters. Fixed tools do not count. Changing the gallery order changes the slots. |
 | Ink changes color | Deselect existing strokes before switching pens. |
