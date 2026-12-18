@@ -6,6 +6,14 @@ Choose one of the first six editable tools by hovering over a wheel.
 
 ![Six slots in counterclockwise order from the top. Hover for 72 ms.](assets/illustration.svg)
 
+## Download v1.0.0
+
+**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/onenote-pen-menu-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/onenote-pen-menu-v1.0.0.zip.sha256)
+
+**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/Pen-Menu.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/Pen-Menu.exe.sha256)
+
+[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Pen Menu.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
+
 ## Requirements
 
 Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
@@ -14,7 +22,7 @@ You also need at least one editable tool in Draw. The wheel uses the current Eng
 
 ## Install and assign
 
-1. Get the full suite from [GitHub Releases](https://github.com/Mahendra2409/graphic-tablet-tools/releases) or build below. The individual package is `onenote-pen-menu-v1.0.0.zip`. [Installation guide](../../../docs/installation.md).
+1. Download `onenote-pen-menu-v1.0.0.zip` using the installer link above.
 2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Pen Menu.exe`.
 3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
 4. Select **Run Program → Browse**, choose `Pen Menu.exe` and leave arguments empty. Confirm the assignment and return to OneNote.

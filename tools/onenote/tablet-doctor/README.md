@@ -4,6 +4,14 @@ Check installed launchers, pen settings and visible OneNote controls.
 
 ![Open Tablet Doctor, review a missing slot and copy a report without personal paths.](assets/illustration.svg)
 
+## Download v1.0.0
+
+**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip.sha256)
+
+**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe.sha256)
+
+[Verify the checksum](../../../docs/installation.md) before running the unsigned download. Run the standalone EXE directly or extract the ZIP and run `.\Install.ps1` to install `Tablet Doctor.exe`.
+
 ## Run a check
 
 1. On Windows with .NET Framework 4.5 or later, open desktop OneNote on an editable page and expand **Draw**. File checks work even with OneNote closed.

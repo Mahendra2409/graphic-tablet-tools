@@ -6,6 +6,14 @@ Activate the hand tool to drag the page without drawing.
 
 ![Page position then Drag right then Page moves right](assets/illustration.svg)
 
+## Download v1.0.0
+
+**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-panning-hand%40v1.0.0/onenote-panning-hand-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-panning-hand%40v1.0.0/onenote-panning-hand-v1.0.0.zip.sha256)
+
+**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-panning-hand%40v1.0.0/Panning-Hand.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-panning-hand%40v1.0.0/Panning-Hand.exe.sha256)
+
+[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Panning Hand.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
+
 ## Requirements
 
 Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
@@ -20,7 +28,7 @@ Point your tablet button or shortcut at that copy. Keep the OneNote page in the 
 
 ## Install and assign
 
-1. Get the full suite from [GitHub Releases](https://github.com/Mahendra2409/graphic-tablet-tools/releases) or build below. The individual package is `onenote-panning-hand-v1.0.0.zip`. [Installation guide](../../../docs/installation.md).
+1. Download `onenote-panning-hand-v1.0.0.zip` using the installer link above.
 2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Panning Hand.exe`.
 3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
 4. Select **Run Program → Browse**, choose `Panning Hand.exe` and leave arguments empty. Confirm the assignment and return to OneNote.

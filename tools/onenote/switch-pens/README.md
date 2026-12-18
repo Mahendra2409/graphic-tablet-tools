@@ -6,6 +6,12 @@ Alternate between two slots configured in Pair.txt.
 
 ![Slot 1 active then Pair.txt = 1 3 then Next press selects slot 3](assets/illustration.svg)
 
+## Download v1.0.0
+
+**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-switch-pens%40v1.0.0/onenote-switch-pens-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-switch-pens%40v1.0.0/onenote-switch-pens-v1.0.0.zip.sha256)
+
+[Verify the checksum](../../../docs/installation.md) before running the unsigned download. The ZIP includes a default `Pair.txt`. The installer preserves your existing settings.
+
 ## Requirements
 
 Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
@@ -14,7 +20,7 @@ Both configured Draw slots must exist and be enabled.
 
 ## Install and assign
 
-1. Get the full suite from [GitHub Releases](https://github.com/Mahendra2409/graphic-tablet-tools/releases) or build below. The individual package is `onenote-switch-pens-v1.0.0.zip`. [Installation guide](../../../docs/installation.md).
+1. Download `onenote-switch-pens-v1.0.0.zip` using the installer link above.
 2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Switch Pens.exe`. Keep `Pair.txt` beside the executable.
 3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
 4. Select **Run Program → Browse**, choose `Switch Pens.exe` and leave arguments empty. Confirm the assignment and return to OneNote.

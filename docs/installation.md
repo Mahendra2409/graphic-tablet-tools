@@ -12,7 +12,7 @@ Use Windows and OneNote desktop (`ONENOTE.EXE`) with English Draw controls. The 
 
 ## Single-tool updates
 
-For a standalone EXE, compare its hash with the matching `.exe.sha256`. Keep the original filename and replace only that executable in `C:\GraphicTabletTools\OneNote`. Pen Slots ships as a ZIP containing `Slots\Slot 01.exe` through `Slots\Slot 07.exe`. Switch Pens ships with a default `Pair.txt`. Keep your own copy of that file when upgrading.
+For a standalone EXE, compare its hash with the matching `.exe.sha256`. Use the installed filename shown in the [tool guide](../README.md#tool-catalog). For example, save `Pen-Menu.exe` as `Pen Menu.exe` so existing driver assignments keep working. Replace only that executable in `C:\GraphicTabletTools\OneNote`. Pen Slots ships as a ZIP containing `Slots\Slot 01.exe` through `Slots\Slot 07.exe`. Switch Pens ships with a default `Pair.txt`. Keep your own copy of that file when upgrading.
 
 ## From source
 
