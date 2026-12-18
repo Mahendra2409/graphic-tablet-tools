@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 286" font-family="Inter, Segoe UI, sans-serif">
+<title>Text Pen. Select the built-in Text Pen for handwriting that converts to text.</title>
+<rect x="0" y="0" width="920" height="286" rx="22" fill="#090909" stroke="none"/>
+<text x="29" y="41" text-anchor="start" font-weight="600" font-size="25" fill="#ffffff">Text Pen</text>
+<text x="889" y="39" text-anchor="end" font-weight="500" font-size="14" fill="#a8a8ad">ONENOTE     /     EXAMPLE</text>
+<rect x="30" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="165" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Select Text Pen</text>
+<rect x="325" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="460" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Write a word</text>
+<rect x="620" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="755" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Converted text</text>
+<g transform="translate(165 143) rotate(35)"><rect x="-9" y="-35" width="18" height="49" rx="6" fill="#0099ff"/><path d="M-9 12H9L0 32Z" fill="#fff"/><path d="M-8 4H8" stroke="#111" stroke-width="3"/></g>
+<path d="M404 176l20 -66 -3 59 22 -65 M445 166q-5 -32 16 -32t-1 31q-21 16 -15 -10 M494 115l-15 49q0 10 12 1 M480 136h24 M504 156q32 -12 17 -20t-20 17 27 9" fill="none" stroke="#0099ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="755" y="155" text-anchor="middle" font-weight="500" font-size="36" fill="#ffffff">Note</text>
+</svg>

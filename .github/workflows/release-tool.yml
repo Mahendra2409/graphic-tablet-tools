@@ -1,0 +1,11 @@
+name: Release one tool
+on:
+  push:
+    tags:
+      - 'onenote-*@v*'
+      - '!onenote-suite@v*'
+permissions:
+  contents: write
+jobs:
+  tool:
+    uses: ./.github/workflows/publish.yml

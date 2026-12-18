@@ -1,0 +1,43 @@
+{
+  "id": "onenote-lasso-select",
+  "app": "onenote",
+  "slug": "lasso-select",
+  "name": "Lasso Select",
+  "version": "1.0.0",
+  "summary": "Activate Lasso Select to draw a boundary around ink.",
+  "os": [
+    "windows"
+  ],
+  "targetApp": "Microsoft OneNote (Desktop)",
+  "build": {
+    "compiler": "csc",
+    "mainClass": "LassoSelect",
+    "sources": [
+      "src/LassoSelect.cs"
+    ],
+    "coreModules": [
+      "OneNoteSession.cs",
+      "OneNoteWindow.cs",
+      "OneNoteRibbon.cs",
+      "ToolRunner.cs",
+      "OneNoteGallery.cs",
+      "OneNoteSelection.cs"
+    ],
+    "references": [
+      "System.dll",
+      "WPF\\UIAutomationClient.dll",
+      "WPF\\UIAutomationTypes.dll",
+      "WPF\\WindowsBase.dll"
+    ],
+    "defaults": [],
+    "iconCss": null,
+    "outputs": [
+      {
+        "exe": "Lasso Select.exe"
+      }
+    ]
+  },
+  "release": {
+    "standaloneExe": true
+  }
+}

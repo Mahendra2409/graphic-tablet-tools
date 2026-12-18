@@ -1,0 +1,43 @@
+{
+  "id": "onenote-eraser",
+  "app": "onenote",
+  "slug": "eraser",
+  "name": "Eraser",
+  "version": "1.0.0",
+  "summary": "Select the current eraser and keep it selected on repeated presses.",
+  "os": [
+    "windows"
+  ],
+  "targetApp": "Microsoft OneNote (Desktop)",
+  "build": {
+    "compiler": "csc",
+    "mainClass": "Eraser",
+    "sources": [
+      "src/Eraser.cs"
+    ],
+    "coreModules": [
+      "OneNoteSession.cs",
+      "OneNoteWindow.cs",
+      "OneNoteRibbon.cs",
+      "ToolRunner.cs",
+      "OneNoteGallery.cs",
+      "OneNoteSelection.cs"
+    ],
+    "references": [
+      "System.dll",
+      "WPF\\UIAutomationClient.dll",
+      "WPF\\UIAutomationTypes.dll",
+      "WPF\\WindowsBase.dll"
+    ],
+    "defaults": [],
+    "iconCss": null,
+    "outputs": [
+      {
+        "exe": "Eraser.exe"
+      }
+    ]
+  },
+  "release": {
+    "standaloneExe": true
+  }
+}

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 286" font-family="Inter, Segoe UI, sans-serif">
+<title>Select and Type. Switch from drawing to selecting objects or typing text.</title>
+<rect x="0" y="0" width="920" height="286" rx="22" fill="#090909" stroke="none"/>
+<text x="29" y="41" text-anchor="start" font-weight="600" font-size="25" fill="#ffffff">Select and Type</text>
+<text x="889" y="39" text-anchor="end" font-weight="500" font-size="14" fill="#a8a8ad">ONENOTE     /     EXAMPLE</text>
+<rect x="30" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="165" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Drawing</text>
+<rect x="325" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="460" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Select and Type</text>
+<rect x="620" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="755" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Click to type</text>
+<path d="M104 154 q25 -58 10 -12 t25 -5 t15 4 t24 -8 t18 7 q7 9 24 -1" fill="none" stroke="#0099ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M438 105v70l18 -17 15 28 12 -6 -15 -28h26Z" fill="none" stroke="#0099ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="755" y="155" text-anchor="middle" font-weight="500" font-size="36" fill="#ffffff">Note</text>
+<path d="M805 121v44" fill="none" stroke="#0099ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

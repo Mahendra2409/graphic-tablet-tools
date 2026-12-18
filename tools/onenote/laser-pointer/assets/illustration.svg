@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 286" font-family="Inter, Segoe UI, sans-serif">
+<title>Laser Pointer. Select the laser pointer for temporary marks.</title>
+<rect x="0" y="0" width="920" height="286" rx="22" fill="#090909" stroke="none"/>
+<text x="29" y="41" text-anchor="start" font-weight="600" font-size="25" fill="#ffffff">Laser Pointer</text>
+<text x="889" y="39" text-anchor="end" font-weight="500" font-size="14" fill="#a8a8ad">ONENOTE     /     EXAMPLE</text>
+<rect x="30" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="165" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Point at the page</text>
+<rect x="325" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="460" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Mark a detail</text>
+<rect x="620" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="755" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Mark fades</text>
+<path d="M97 122h91" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M97 139h135" fill="none" stroke="#777" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M97 156h109" fill="none" stroke="#777" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M392 122h91" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M392 139h135" fill="none" stroke="#777" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M392 156h109" fill="none" stroke="#777" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M687 122h91" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M687 139h135" fill="none" stroke="#777" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M687 156h109" fill="none" stroke="#777" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="212" cy="149" r="12" fill="#ff5544"/>
+<path d="M411 159C358 101 536 74 537 134S407 200 389 137" fill="none" stroke="#ff5544" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

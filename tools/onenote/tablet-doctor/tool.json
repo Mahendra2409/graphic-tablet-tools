@@ -1,0 +1,32 @@
+{
+  "id": "onenote-tablet-doctor",
+  "app": "onenote",
+  "slug": "tablet-doctor",
+  "name": "Tablet Doctor",
+  "version": "1.0.0",
+  "summary": "Check installed launchers, pen settings and visible OneNote controls.",
+  "os": ["windows"],
+  "targetApp": "Microsoft OneNote (Desktop)",
+  "build": {
+    "compiler": "csc",
+    "mainClass": "TabletDoctor",
+    "sources": ["src/TabletDoctor.cs", "src/Diagnostics.cs", "src/DoctorForm.cs"],
+    "coreModules": [
+      "PenPair.cs",
+      "OneNoteWindow.cs",
+      "OneNoteRibbon.cs",
+      "OneNoteGallery.cs"
+    ],
+    "references": [
+      "System.dll",
+      "System.Drawing.dll",
+      "System.Windows.Forms.dll",
+      "WPF\\UIAutomationClient.dll",
+      "WPF\\UIAutomationTypes.dll",
+      "WPF\\WindowsBase.dll"
+    ],
+    "defaults": [],
+    "outputs": [{"exe": "Tablet Doctor.exe"}]
+  },
+  "release": {"standaloneExe": true}
+}

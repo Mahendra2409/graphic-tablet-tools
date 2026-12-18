@@ -1,0 +1,269 @@
+{
+  "profileId": "example-onenote",
+  "tabletModel": "huion-h1060p",
+  "targetApp": "onenote",
+  "bindings": [
+    {
+      "keyId": "K1",
+      "status": "suggested",
+      "label": "Undo",
+      "type": "shortcut",
+      "shortcut": "Ctrl+Z"
+    },
+    {
+      "keyId": "K2",
+      "status": "suggested",
+      "label": "Redo",
+      "type": "shortcut",
+      "shortcut": "Ctrl+Y"
+    },
+    {
+      "keyId": "K3",
+      "status": "suggested",
+      "label": "Pen Menu",
+      "type": "tool",
+      "toolId": "onenote-pen-menu",
+      "executable": "Pen Menu.exe"
+    },
+    {
+      "keyId": "K4",
+      "status": "suggested",
+      "label": "Pen/Eraser",
+      "type": "tool",
+      "toolId": "onenote-pen-eraser",
+      "executable": "Pen-Eraser.exe"
+    },
+    {
+      "keyId": "K5",
+      "status": "suggested",
+      "label": "Lasso",
+      "type": "tool",
+      "toolId": "onenote-lasso-select",
+      "executable": "Lasso Select.exe"
+    },
+    {
+      "keyId": "K6",
+      "status": "suggested",
+      "label": "Pan",
+      "type": "tool",
+      "toolId": "onenote-panning-hand",
+      "executable": "Panning Hand.exe"
+    },
+    {
+      "keyId": "K7",
+      "status": "suggested",
+      "label": "Switch Pens",
+      "type": "tool",
+      "toolId": "onenote-switch-pens",
+      "executable": "Switch Pens.exe"
+    },
+    {
+      "keyId": "K8",
+      "status": "suggested",
+      "label": "Eraser",
+      "type": "tool",
+      "toolId": "onenote-eraser",
+      "executable": "Eraser.exe"
+    },
+    {
+      "keyId": "K9",
+      "status": "suggested",
+      "label": "Type",
+      "type": "tool",
+      "toolId": "onenote-select-and-type",
+      "executable": "Select and Type.exe"
+    },
+    {
+      "keyId": "K10",
+      "status": "suggested",
+      "label": "Zoom 100",
+      "type": "tool",
+      "toolId": "onenote-zoom-100",
+      "executable": "Zoom 100.exe"
+    },
+    {
+      "keyId": "K11",
+      "status": "suggested",
+      "label": "Copy",
+      "type": "shortcut",
+      "shortcut": "Ctrl+C"
+    },
+    {
+      "keyId": "K12",
+      "status": "suggested",
+      "label": "Paste",
+      "type": "shortcut",
+      "shortcut": "Ctrl+V"
+    },
+    {
+      "keyId": "S1",
+      "status": "suggested",
+      "label": "1",
+      "type": "tool",
+      "toolId": "onenote-pen-slots",
+      "executable": "Slots/Slot 01.exe"
+    },
+    {
+      "keyId": "S2",
+      "status": "suggested",
+      "label": "2",
+      "type": "tool",
+      "toolId": "onenote-pen-slots",
+      "executable": "Slots/Slot 02.exe"
+    },
+    {
+      "keyId": "S3",
+      "status": "suggested",
+      "label": "3",
+      "type": "tool",
+      "toolId": "onenote-pen-slots",
+      "executable": "Slots/Slot 03.exe"
+    },
+    {
+      "keyId": "S4",
+      "status": "suggested",
+      "label": "4",
+      "type": "tool",
+      "toolId": "onenote-pen-slots",
+      "executable": "Slots/Slot 04.exe"
+    },
+    {
+      "keyId": "S5",
+      "status": "suggested",
+      "label": "5",
+      "type": "tool",
+      "toolId": "onenote-pen-slots",
+      "executable": "Slots/Slot 05.exe"
+    },
+    {
+      "keyId": "S6",
+      "status": "suggested",
+      "label": "6",
+      "type": "tool",
+      "toolId": "onenote-pen-slots",
+      "executable": "Slots/Slot 06.exe"
+    },
+    {
+      "keyId": "S7",
+      "status": "suggested",
+      "label": "7",
+      "type": "tool",
+      "toolId": "onenote-pen-slots",
+      "executable": "Slots/Slot 07.exe"
+    },
+    {
+      "keyId": "S8",
+      "status": "suggested",
+      "label": "-",
+      "type": "unassigned"
+    },
+    {
+      "keyId": "S9",
+      "status": "suggested",
+      "label": "-",
+      "type": "unassigned"
+    },
+    {
+      "keyId": "S10",
+      "status": "suggested",
+      "label": "-",
+      "type": "unassigned"
+    },
+    {
+      "keyId": "S11",
+      "status": "suggested",
+      "label": "-",
+      "type": "unassigned"
+    },
+    {
+      "keyId": "S12",
+      "status": "suggested",
+      "label": "-",
+      "type": "unassigned"
+    },
+    {
+      "keyId": "S13",
+      "status": "suggested",
+      "label": "-",
+      "type": "unassigned"
+    },
+    {
+      "keyId": "S14",
+      "status": "suggested",
+      "label": "-",
+      "type": "unassigned"
+    },
+    {
+      "keyId": "S15",
+      "status": "suggested",
+      "label": "-",
+      "type": "unassigned"
+    },
+    {
+      "keyId": "S16",
+      "status": "suggested",
+      "label": "-",
+      "type": "unassigned"
+    },
+    {
+      "keyId": "P1",
+      "status": "suggested",
+      "label": "Quick Menu",
+      "type": "driver"
+    },
+    {
+      "keyId": "P2",
+      "status": "suggested",
+      "label": "Right click",
+      "type": "driver"
+    },
+    {
+      "keyId": "Q1",
+      "status": "suggested",
+      "label": "Laser Pointer",
+      "type": "tool",
+      "toolId": "onenote-laser-pointer",
+      "executable": "Laser Pointer.exe"
+    },
+    {
+      "keyId": "Q2",
+      "status": "suggested",
+      "label": "Text Pen",
+      "type": "tool",
+      "toolId": "onenote-text-pen",
+      "executable": "Text Pen.exe"
+    },
+    {
+      "keyId": "Q3",
+      "status": "suggested",
+      "label": "Insert Space",
+      "type": "tool",
+      "toolId": "onenote-insert-space",
+      "executable": "Insert Space.exe"
+    },
+    {
+      "keyId": "Q4",
+      "status": "suggested",
+      "label": "Lasso",
+      "type": "tool",
+      "toolId": "onenote-lasso-select",
+      "executable": "Lasso Select.exe"
+    },
+    {
+      "keyId": "Q5",
+      "status": "suggested",
+      "label": "Pan",
+      "type": "tool",
+      "toolId": "onenote-panning-hand",
+      "executable": "Panning Hand.exe"
+    },
+    {
+      "keyId": "Q6",
+      "status": "suggested",
+      "label": "Zoom 100",
+      "type": "tool",
+      "toolId": "onenote-zoom-100",
+      "executable": "Zoom 100.exe"
+    }
+  ]
+}

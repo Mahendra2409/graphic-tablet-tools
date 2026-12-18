@@ -1,0 +1,296 @@
+{
+  "model": "Huion Inspiroy H1060P",
+  "width": 1120,
+  "height": 700,
+  "keys": [
+    {
+      "id": "K1",
+      "x": 44,
+      "y": 154,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K2",
+      "x": 184,
+      "y": 154,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K3",
+      "x": 44,
+      "y": 219,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K4",
+      "x": 184,
+      "y": 219,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K5",
+      "x": 44,
+      "y": 284,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K6",
+      "x": 184,
+      "y": 284,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K7",
+      "x": 44,
+      "y": 375,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K8",
+      "x": 184,
+      "y": 375,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K9",
+      "x": 44,
+      "y": 440,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K10",
+      "x": 184,
+      "y": 440,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K11",
+      "x": 44,
+      "y": 505,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "K12",
+      "x": 184,
+      "y": 505,
+      "width": 132,
+      "height": 57,
+      "group": "press-keys"
+    },
+    {
+      "id": "S1",
+      "x": 358,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S2",
+      "x": 403,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S3",
+      "x": 448,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S4",
+      "x": 493,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S5",
+      "x": 538,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S6",
+      "x": 583,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S7",
+      "x": 628,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S8",
+      "x": 673,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S9",
+      "x": 718,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S10",
+      "x": 763,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S11",
+      "x": 808,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S12",
+      "x": 853,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S13",
+      "x": 898,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S14",
+      "x": 943,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S15",
+      "x": 988,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "S16",
+      "x": 1033,
+      "y": 145,
+      "width": 41,
+      "height": 53,
+      "group": "soft-keys"
+    },
+    {
+      "id": "Q1",
+      "x": 459,
+      "y": 331,
+      "width": 153,
+      "height": 66,
+      "group": "quick-menu"
+    },
+    {
+      "id": "Q2",
+      "x": 622,
+      "y": 331,
+      "width": 153,
+      "height": 66,
+      "group": "quick-menu"
+    },
+    {
+      "id": "Q3",
+      "x": 785,
+      "y": 331,
+      "width": 153,
+      "height": 66,
+      "group": "quick-menu"
+    },
+    {
+      "id": "Q4",
+      "x": 459,
+      "y": 407,
+      "width": 153,
+      "height": 66,
+      "group": "quick-menu"
+    },
+    {
+      "id": "Q5",
+      "x": 622,
+      "y": 407,
+      "width": 153,
+      "height": 66,
+      "group": "quick-menu"
+    },
+    {
+      "id": "Q6",
+      "x": 785,
+      "y": 407,
+      "width": 153,
+      "height": 66,
+      "group": "quick-menu"
+    },
+    {
+      "id": "P1",
+      "x": 440,
+      "y": 618,
+      "width": 189,
+      "height": 54,
+      "group": "stylus"
+    },
+    {
+      "id": "P2",
+      "x": 640,
+      "y": 618,
+      "width": 189,
+      "height": 54,
+      "group": "stylus"
+    }
+  ],
+  "modelId": "huion-h1060p"
+}

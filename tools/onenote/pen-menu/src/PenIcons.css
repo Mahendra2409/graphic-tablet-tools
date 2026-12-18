@@ -1,0 +1,46 @@
+/* One element per pen. Example: <i class="nib fountain" style="color:#ff0066"></i>
+   The native build converts each set of three polygons to points once.
+   Keep the 48 x 64 coordinate system and whole px units. */
+.nib, .nib::before, .nib::after {
+  display: block;
+  width: 48px;
+  height: 64px;
+}
+.nib {
+  position: relative;
+  background: #142331;
+  clip-path: var(--outline);
+}
+.nib::before, .nib::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.nib::before { background: currentColor; clip-path: var(--ink); }
+.nib::after  { background: #eff2f4; clip-path: var(--metal); }
+
+.nib.pen {
+  --outline: polygon(9px 0px, 39px 0px, 38px 23px, 30px 49px, 26px 62px, 24px 64px, 22px 62px, 18px 49px, 10px 23px);
+  --ink: polygon(11px 2px, 37px 2px, 36px 22px, 24px 22px, 24px 48px, 28px 48px, 24px 61px, 20px 48px, 24px 48px, 24px 22px, 12px 22px);
+  --metal: polygon(12px 24px, 36px 24px, 29px 46px, 19px 46px);
+}
+.nib.highlighter {
+  --outline: polygon(3px 0px, 45px 0px, 45px 23px, 42px 26px, 36px 36px, 34px 46px, 32px 48px, 32px 58px, 15px 64px, 15px 48px, 13px 46px, 11px 36px, 6px 26px, 3px 23px);
+  --ink: polygon(5px 2px, 43px 2px, 43px 22px, 24px 22px, 24px 48px, 30px 48px, 30px 56px, 17px 61px, 17px 48px, 24px 48px, 24px 22px, 5px 22px);
+  --metal: polygon(8px 25px, 39px 25px, 34px 35px, 32px 45px, 15px 45px, 13px 35px);
+}
+.nib.fountain {
+  --outline: polygon(8px 0px, 40px 0px, 39px 22px, 36px 23px, 39px 34px, 25px 64px, 23px 64px, 9px 34px, 12px 23px, 9px 22px);
+  --ink: polygon(10px 2px, 38px 2px, 37px 20px, 24px 20px, 24px 46px, 31px 46px, 24px 60px, 17px 46px, 24px 46px, 24px 20px, 11px 20px);
+  --metal: polygon(14px 23px, 34px 23px, 37px 34px, 32px 44px, 25px 44px, 25px 37px, 27px 36px, 28px 33px, 27px 30px, 24px 29px, 21px 30px, 20px 33px, 21px 36px, 23px 37px, 23px 44px, 16px 44px, 11px 34px);
+}
+.nib.brush {
+  --outline: polygon(7px 0px, 41px 0px, 41px 11px, 38px 12px, 37px 23px, 35px 24px, 34px 36px, 31px 47px, 24px 64px, 17px 47px, 14px 36px, 13px 24px, 11px 23px, 10px 12px, 7px 11px);
+  --ink: polygon(9px 2px, 39px 2px, 39px 9px, 36px 10px, 35px 20px, 24px 20px, 24px 46px, 29px 44px, 24px 59px, 19px 47px, 24px 46px, 24px 20px, 13px 20px, 12px 10px, 9px 9px);
+  --metal: polygon(15px 23px, 33px 23px, 32px 36px, 30px 42px, 18px 46px, 16px 36px);
+}
+.nib.pencil {
+  --outline: polygon(11px 0px, 37px 0px, 37px 34px, 25px 64px, 23px 64px, 11px 34px);
+  --ink: polygon(13px 2px, 35px 2px, 35px 32px, 24px 32px, 24px 51px, 27px 51px, 24px 59px, 21px 51px, 24px 51px, 24px 32px, 13px 32px);
+  --metal: polygon(14px 35px, 34px 35px, 28px 49px, 20px 49px);
+}

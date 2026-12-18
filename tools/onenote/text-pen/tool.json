@@ -1,0 +1,43 @@
+{
+  "id": "onenote-text-pen",
+  "app": "onenote",
+  "slug": "text-pen",
+  "name": "Text Pen",
+  "version": "1.0.0",
+  "summary": "Select the built-in Text Pen for handwriting that converts to text.",
+  "os": [
+    "windows"
+  ],
+  "targetApp": "Microsoft OneNote (Desktop)",
+  "build": {
+    "compiler": "csc",
+    "mainClass": "TextPen",
+    "sources": [
+      "src/TextPen.cs"
+    ],
+    "coreModules": [
+      "OneNoteSession.cs",
+      "OneNoteWindow.cs",
+      "OneNoteRibbon.cs",
+      "ToolRunner.cs",
+      "OneNoteGallery.cs",
+      "OneNoteSelection.cs"
+    ],
+    "references": [
+      "System.dll",
+      "WPF\\UIAutomationClient.dll",
+      "WPF\\UIAutomationTypes.dll",
+      "WPF\\WindowsBase.dll"
+    ],
+    "defaults": [],
+    "iconCss": null,
+    "outputs": [
+      {
+        "exe": "Text Pen.exe"
+      }
+    ]
+  },
+  "release": {
+    "standaloneExe": true
+  }
+}

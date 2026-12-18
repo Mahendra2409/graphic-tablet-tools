@@ -1,0 +1,9 @@
+name: Release OneNote suite
+on:
+  push:
+    tags: ['onenote-suite@v*']
+permissions:
+  contents: write
+jobs:
+  suite:
+    uses: ./.github/workflows/publish.yml

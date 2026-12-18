@@ -1,0 +1,43 @@
+{
+  "id": "onenote-panning-hand",
+  "app": "onenote",
+  "slug": "panning-hand",
+  "name": "Panning Hand",
+  "version": "1.0.0",
+  "summary": "Activate the hand tool to drag the page without drawing.",
+  "os": [
+    "windows"
+  ],
+  "targetApp": "Microsoft OneNote (Desktop)",
+  "build": {
+    "compiler": "csc",
+    "mainClass": "PanningHand",
+    "sources": [
+      "src/PanningHand.cs"
+    ],
+    "coreModules": [
+      "OneNoteSession.cs",
+      "OneNoteWindow.cs",
+      "OneNoteRibbon.cs",
+      "ToolRunner.cs",
+      "OneNoteGallery.cs",
+      "OneNoteSelection.cs"
+    ],
+    "references": [
+      "System.dll",
+      "WPF\\UIAutomationClient.dll",
+      "WPF\\UIAutomationTypes.dll",
+      "WPF\\WindowsBase.dll"
+    ],
+    "defaults": [],
+    "iconCss": null,
+    "outputs": [
+      {
+        "exe": "Panning Hand.exe"
+      }
+    ]
+  },
+  "release": {
+    "standaloneExe": true
+  }
+}

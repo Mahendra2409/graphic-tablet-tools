@@ -1,0 +1,41 @@
+{
+  "id": "onenote-zoom-100",
+  "app": "onenote",
+  "slug": "zoom-100",
+  "name": "Zoom 100",
+  "version": "1.0.0",
+  "summary": "Set the current page zoom to 100%.",
+  "os": [
+    "windows"
+  ],
+  "targetApp": "Microsoft OneNote (Desktop)",
+  "build": {
+    "compiler": "csc",
+    "mainClass": "Zoom100",
+    "sources": [
+      "src/Zoom100.cs"
+    ],
+    "coreModules": [
+      "OneNoteSession.cs",
+      "OneNoteWindow.cs",
+      "OneNoteRibbon.cs",
+      "ToolRunner.cs"
+    ],
+    "references": [
+      "System.dll",
+      "WPF\\UIAutomationClient.dll",
+      "WPF\\UIAutomationTypes.dll",
+      "WPF\\WindowsBase.dll"
+    ],
+    "defaults": [],
+    "iconCss": null,
+    "outputs": [
+      {
+        "exe": "Zoom 100.exe"
+      }
+    ]
+  },
+  "release": {
+    "standaloneExe": true
+  }
+}

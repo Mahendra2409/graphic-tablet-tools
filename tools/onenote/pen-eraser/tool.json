@@ -1,0 +1,43 @@
+{
+  "id": "onenote-pen-eraser",
+  "app": "onenote",
+  "slug": "pen-eraser",
+  "name": "Pen/Eraser",
+  "version": "1.0.0",
+  "summary": "Alternate between the eraser and the last editable pen slot.",
+  "os": [
+    "windows"
+  ],
+  "targetApp": "Microsoft OneNote (Desktop)",
+  "build": {
+    "compiler": "csc",
+    "mainClass": "PenEraser",
+    "sources": [
+      "src/PenEraser.cs"
+    ],
+    "coreModules": [
+      "OneNoteSession.cs",
+      "OneNoteWindow.cs",
+      "OneNoteRibbon.cs",
+      "ToolRunner.cs",
+      "OneNoteGallery.cs",
+      "OneNoteSelection.cs"
+    ],
+    "references": [
+      "System.dll",
+      "WPF\\UIAutomationClient.dll",
+      "WPF\\UIAutomationTypes.dll",
+      "WPF\\WindowsBase.dll"
+    ],
+    "defaults": [],
+    "iconCss": null,
+    "outputs": [
+      {
+        "exe": "Pen-Eraser.exe"
+      }
+    ]
+  },
+  "release": {
+    "standaloneExe": true
+  }
+}

@@ -1,0 +1,45 @@
+name: Verify and publish tagged packages
+on:
+  workflow_call:
+jobs:
+  verify:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test all tools and isolate the tagged assets
+        shell: powershell
+        run: |
+          .\scripts\validate.ps1
+          .\scripts\stage-release.ps1 -Tag $env:GITHUB_REF_NAME
+          $notes = "docs/releases/$($env:GITHUB_REF_NAME).md"
+          if (Test-Path -LiteralPath $notes) {
+            Copy-Item -LiteralPath $notes -Destination dist/release/notes.md
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: dist/release/
+          if-no-files-found: error
+  publish:
+    needs: verify
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - name: Publish verified downloads
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $files = @(Get-ChildItem -LiteralPath release -File | Where-Object Name -ne 'notes.md' | ForEach-Object { $_.FullName })
+          $options = @('--generate-notes')
+          if (Test-Path -LiteralPath release/notes.md) {
+            $options = @('--title', "Graphic Tablet Tools $($env:GITHUB_REF_NAME.Split('@')[-1])", '--notes-file', 'release/notes.md')
+          }
+          gh release create $env:GITHUB_REF_NAME @files --repo $env:GITHUB_REPOSITORY --verify-tag @options

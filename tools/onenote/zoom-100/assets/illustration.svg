@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 286" font-family="Inter, Segoe UI, sans-serif">
+<title>Zoom 100. Set the current page zoom to 100%.</title>
+<rect x="0" y="0" width="920" height="286" rx="22" fill="#090909" stroke="none"/>
+<text x="29" y="41" text-anchor="start" font-weight="600" font-size="25" fill="#ffffff">Zoom 100</text>
+<text x="889" y="39" text-anchor="end" font-weight="500" font-size="14" fill="#a8a8ad">ONENOTE     /     EXAMPLE</text>
+<rect x="30" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="165" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Example zoom</text>
+<rect x="325" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="460" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Press once</text>
+<rect x="620" y="62" width="270" height="200" rx="18" fill="#141414" stroke="none"/>
+<text x="755" y="235" text-anchor="middle" font-weight="500" font-size="17" fill="#ffffff">Actual size</text>
+<text x="165" y="159" text-anchor="middle" font-weight="500" font-size="47" fill="#ffffff">165%</text>
+<path d="M431 144h58m-12 -12l12 12-12 12" fill="none" stroke="#0099ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="755" y="159" text-anchor="middle" font-weight="500" font-size="47" fill="#0099ff">100%</text>
+</svg>

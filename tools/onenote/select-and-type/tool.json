@@ -1,0 +1,43 @@
+{
+  "id": "onenote-select-and-type",
+  "app": "onenote",
+  "slug": "select-and-type",
+  "name": "Select and Type",
+  "version": "1.0.0",
+  "summary": "Switch from drawing to selecting objects or typing text.",
+  "os": [
+    "windows"
+  ],
+  "targetApp": "Microsoft OneNote (Desktop)",
+  "build": {
+    "compiler": "csc",
+    "mainClass": "SelectAndType",
+    "sources": [
+      "src/SelectAndType.cs"
+    ],
+    "coreModules": [
+      "OneNoteSession.cs",
+      "OneNoteWindow.cs",
+      "OneNoteRibbon.cs",
+      "ToolRunner.cs",
+      "OneNoteGallery.cs",
+      "OneNoteSelection.cs"
+    ],
+    "references": [
+      "System.dll",
+      "WPF\\UIAutomationClient.dll",
+      "WPF\\UIAutomationTypes.dll",
+      "WPF\\WindowsBase.dll"
+    ],
+    "defaults": [],
+    "iconCss": null,
+    "outputs": [
+      {
+        "exe": "Select and Type.exe"
+      }
+    ]
+  },
+  "release": {
+    "standaloneExe": true
+  }
+}

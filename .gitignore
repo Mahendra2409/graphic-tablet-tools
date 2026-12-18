@@ -1,0 +1,16 @@
+/Programs/
+/backups/
+/dist/
+/OneNote/
+/Fixes/
+/Conversation with gemini.md
+/.gemini/
+*.cfg
+*.exe
+*.zip
+/AGENTS.md
+/.context/
+/.vscode/
+/configs/*/*
+!/configs/_layouts/*.json
+!/configs/*/example-onenote/

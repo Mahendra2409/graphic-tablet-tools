@@ -1,0 +1,46 @@
+{
+  "id": "onenote-switch-pens",
+  "app": "onenote",
+  "slug": "switch-pens",
+  "name": "Switch Pens",
+  "version": "1.0.0",
+  "summary": "Alternate between two slots configured in Pair.txt.",
+  "os": [
+    "windows"
+  ],
+  "targetApp": "Microsoft OneNote (Desktop)",
+  "build": {
+    "compiler": "csc",
+    "mainClass": "SwitchPens",
+    "sources": [
+      "src/SwitchPens.cs"
+    ],
+    "coreModules": [
+      "PenPair.cs",
+      "OneNoteSession.cs",
+      "OneNoteWindow.cs",
+      "OneNoteRibbon.cs",
+      "ToolRunner.cs",
+      "OneNoteGallery.cs",
+      "OneNoteSelection.cs"
+    ],
+    "references": [
+      "System.dll",
+      "WPF\\UIAutomationClient.dll",
+      "WPF\\UIAutomationTypes.dll",
+      "WPF\\WindowsBase.dll"
+    ],
+    "defaults": [
+      "defaults/Pair.txt"
+    ],
+    "iconCss": null,
+    "outputs": [
+      {
+        "exe": "Switch Pens.exe"
+      }
+    ]
+  },
+  "release": {
+    "standaloneExe": false
+  }
+}
