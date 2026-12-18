@@ -1,42 +1,59 @@
-# Move existing OneNote bindings
+# Migrate Existing OneNote Bindings
 
-1. [Export your current settings](tablet-setup.md) and keep a copy of `OneNote\Extras\Pair.txt`.
-2. [Build and install the suite](installation.md). Leave the original `OneNote` folder in place. The new location for every file below is `C:\GraphicTabletTools\OneNote`.
-3. Compare the original pen pair with the new `Pair.txt`. Copy your preferred values into the installed file.
-4. If you have a migrated `.cfg` for this driver and install location, [import it](tablet-setup.md) and verify the assignments. Otherwise inspect every **Run Program** path in the OneNote profile, including soft keys and Quick Menu. Choose the matching new file and leave arguments blank.
+[Docs Index](README.md) · [Install Suite](installation.md) · [Huion Setup](tablet-setup.md) · [Troubleshooting](troubleshooting.md)
 
-| Earlier file relative to OneNote | New file |
-|---|---|
-| 01 Dark Blue.exe | Slots\Slot 01.exe |
-| 02 Gray.exe | Slots\Slot 02.exe |
-| 03 Red.exe | Slots\Slot 03.exe |
-| 04 Orange.exe | Slots\Slot 04.exe |
-| 05 Yellow Highlighter.exe | Slots\Slot 05.exe |
-| 06 Light Blue Fountain.exe | Slots\Slot 06.exe |
-| 07 Green Brush.exe | Slots\Slot 07.exe |
-| Slots\Slot 01.exe through Slots\Slot 07.exe | Same filenames under Slots in the new folder |
-| 08 Eraser.exe | Eraser.exe |
-| 08 Pen-Eraser.exe | Pen-Eraser.exe |
-| 09 Lasso Select.exe | Lasso Select.exe |
-| 10 Select and Type.exe | Select and Type.exe |
-| 11 Panning Hand.exe | Panning Hand.exe |
-| 12 Text Pen.exe | Text Pen.exe |
-| 13 Laser Pointer.exe | Laser Pointer.exe |
-| Extras\Insert Space.exe | Insert Space.exe |
-| Extras\Pen Menu.exe | Pen Menu.exe |
-| Extras\Switch Pens.exe | Switch Pens.exe |
-| Extras\Zoom 100.exe | Zoom 100.exe |
+The current suite installs permanently at `C:\GraphicTabletTools\OneNote` with numbered pen launchers inside `Slots\`. Legacy installations inside a repository checkout (`OneNote\` or flat `Programs\OneNote\`) are left untouched so you can roll back at any time.
 
-The old color labels were positional aliases. Check the current Draw order before assigning slots. Keep existing keyboard shortcuts unless you intentionally want to replace them.
+```
+Legacy checkout path                                    Permanent target path
+───────────────────────────────────────────────────     ─────────────────────────────────────────────
+OneNote\01 Dark Blue.exe .. 07 Green Brush.exe     ──►  C:\GraphicTabletTools\OneNote\Slots\Slot 01.exe .. 07.exe
+OneNote\Extras\Pen Menu.exe                        ──►  C:\GraphicTabletTools\OneNote\Pen Menu.exe
+OneNote\08 Eraser.exe .. 13 Laser Pointer.exe      ──►  C:\GraphicTabletTools\OneNote\Eraser.exe .. Laser Pointer.exe
+Programs\OneNote\Slot 01.exe (flat v1/v2)          ──►  C:\GraphicTabletTools\OneNote\Slots\Slot 01.exe
+```
 
-## Moving from a repository installation
+## Migration steps
 
-The installer leaves `Programs\OneNote` and earlier `OneNote` launchers untouched. If you used either location, migrate **all** absolute Run Program paths, including Quick Menu tiles. A flat `Programs\OneNote\Slot 01.exe` becomes `C:\GraphicTabletTools\OneNote\Slots\Slot 01.exe`. An ordinary `Programs\OneNote\Eraser.exe` becomes `C:\GraphicTabletTools\OneNote\Eraser.exe`.
+1. **Back up first.** [Export your current Huion profile](tablet-setup.md#1-back-up-your-profile) (`.cfg`) and keep a copy of your existing `Pair.txt` (`OneNote\Extras\Pair.txt` or `Programs\OneNote\Pair.txt`).
+2. **Install the new suite.** [Install into `C:\GraphicTabletTools\OneNote`](installation.md) without deleting your legacy `OneNote\` or `Programs\OneNote\` folders.
+3. **Restore your pen pair.** Copy your two preferred slot numbers into `C:\GraphicTabletTools\OneNote\Pair.txt`.
+4. **Update driver bindings.**
+   - If you already have a migrated `.cfg` matching this driver and `C:\GraphicTabletTools\OneNote`, [import it](tablet-setup.md#3-restore-or-move-to-another-pc).
+   - Otherwise, open HuionTablet → `ONENOTE.EXE` profile and update every **Run Program** path across Press Keys, Soft Keys, and Quick Menu tiles using the table below. Leave arguments empty.
 
-Subsequent updates at the same destination preserve the paths and existing `Pair.txt`. A customized pair in an older folder must be copied once.
+> **Note on old color names:** Legacy files like `01 Dark Blue.exe` and `05 Yellow Highlighter.exe` were positional aliases. Slots now follow your current left-to-right **Draw** gallery order. Check your OneNote Draw order before assigning `Slot 01.exe`–`Slot 07.exe`.
 
-## Confirm or roll back
+## Path mapping table
 
-Test one assignment at a time. If it fails, point that button back to its old file or import the saved profile with its original paths. Export a fresh profile after [live testing](../tests/README.md).
+All new paths below are relative to `C:\GraphicTabletTools\OneNote\`.
 
-The original folder is ignored in the refactored checkout. Keep a private backup outside the working tree before cleaning ignored files or switching to branches that track those paths. Old releases and earlier Git commits may still contain raw exports. Remove obsolete programs only after verifying that no driver profile refers to them.
+| Legacy `OneNote\` path | Legacy flat `Programs\OneNote\` path | New target path |
+|---|---|---|
+| `01 Dark Blue.exe` | `Slot 01.exe` | `Slots\Slot 01.exe` |
+| `02 Gray.exe` | `Slot 02.exe` | `Slots\Slot 02.exe` |
+| `03 Red.exe` | `Slot 03.exe` | `Slots\Slot 03.exe` |
+| `04 Orange.exe` | `Slot 04.exe` | `Slots\Slot 04.exe` |
+| `05 Yellow Highlighter.exe` | `Slot 05.exe` | `Slots\Slot 05.exe` |
+| `06 Light Blue Fountain.exe` | `Slot 06.exe` | `Slots\Slot 06.exe` |
+| `07 Green Brush.exe` | `Slot 07.exe` | `Slots\Slot 07.exe` |
+| `Slots\Slot 01.exe` – `Slot 07.exe` | `Slot 01.exe` – `Slot 07.exe` | `Slots\Slot 01.exe` – `Slots\Slot 07.exe` |
+| `08 Eraser.exe` | `Eraser.exe` | `Eraser.exe` |
+| `08 Pen-Eraser.exe` | `Pen-Eraser.exe` | `Pen-Eraser.exe` |
+| `09 Lasso Select.exe` | `Lasso Select.exe` | `Lasso Select.exe` |
+| `10 Select and Type.exe` | `Select and Type.exe` | `Select and Type.exe` |
+| `11 Panning Hand.exe` | `Panning Hand.exe` | `Panning Hand.exe` |
+| `12 Text Pen.exe` | `Text Pen.exe` | `Text Pen.exe` |
+| `13 Laser Pointer.exe` | `Laser Pointer.exe` | `Laser Pointer.exe` |
+| `Extras\Insert Space.exe` | `Insert Space.exe` | `Insert Space.exe` |
+| `Extras\Pen Menu.exe` | `Pen Menu.exe` | `Pen Menu.exe` |
+| `Extras\Switch Pens.exe` | `Switch Pens.exe` | `Switch Pens.exe` |
+| `Extras\Zoom 100.exe` | `Zoom 100.exe` | `Zoom 100.exe` |
+
+Keep existing keyboard shortcuts (such as `Ctrl+Z`, `Ctrl+Y`, `Ctrl+C`, `Ctrl+V`) unless you intend to change them. Future suite upgrades at `C:\GraphicTabletTools\OneNote` keep the same file paths and preserve your `Pair.txt`.
+
+## Verify and roll back
+
+1. Test each reassigned key on a blank editable OneNote page and run [Tablet Doctor](../tools/onenote/tablet-doctor/README.md) (`18/18` launchers, `7/7` slots).
+2. If any key fails, check [Troubleshooting](troubleshooting.md) or point that button back to its legacy executable (or re-import your pre-migration `.cfg`).
+3. Once verified, [export a fresh Huion `.cfg` backup](tablet-setup.md#1-back-up-your-profile) and keep legacy folders/exports private outside git commits until you no longer need rollback.

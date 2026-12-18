@@ -1,49 +1,55 @@
 # Laser Pointer
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/LaserPointer.cs) · [Changelog](CHANGELOG.md)
+[All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/LaserPointer.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
 
 Select the laser pointer for temporary marks.
 
 ![Point at the page then Mark a detail then Mark fades](assets/illustration.svg)
 
+## Quick reference
+
+| Property | Value |
+|---|---|
+| **Installed path** | `C:\GraphicTabletTools\OneNote\Laser Pointer.exe` |
+| **Package type** | Installer ZIP + Standalone EXE (save `Laser-Pointer.exe` as `Laser Pointer.exe`) |
+| **Target UI** | **Draw → Pens gallery** (`Laser Pointer` fixed tool) |
+| **Foreground required** | Yes (`ONENOTE.EXE`, exits `1` otherwise) |
+
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-laser-pointer%40v1.0.0/onenote-laser-pointer-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-laser-pointer%40v1.0.0/onenote-laser-pointer-v1.0.0.zip.sha256)
+- **[Installer ZIP (`onenote-laser-pointer-v1.0.0.zip`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-laser-pointer%40v1.0.0/onenote-laser-pointer-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-laser-pointer%40v1.0.0/onenote-laser-pointer-v1.0.0.zip.sha256)
+- **[Standalone EXE (`Laser-Pointer.exe`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-laser-pointer%40v1.0.0/Laser-Pointer.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-laser-pointer%40v1.0.0/Laser-Pointer.exe.sha256)
 
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-laser-pointer%40v1.0.0/Laser-Pointer.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-laser-pointer%40v1.0.0/Laser-Pointer.exe.sha256)
-
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Laser Pointer.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
+[Verify the SHA-256 checksum](../../../docs/installation.md#verify-the-download) first. If downloading the standalone EXE, save it as `C:\GraphicTabletTools\OneNote\Laser Pointer.exe`.
 
 ## Requirements
 
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
+- Windows with **.NET Framework 4.x**
+- **OneNote desktop (`ONENOTE.EXE`)** in the foreground with **English** Draw controls
+- **Laser Pointer** available in the **Draw** gallery
 
-You also need Laser Pointer available in the Draw gallery.
+## How it works
 
-## Install and assign
+1. Selects OneNote's built-in **Laser Pointer** entry in the **Pens** gallery and restores focus to the page.
+2. **Excluded from slot numbering:** Laser Pointer is a fixed tool and never shifts your [Pen Slots](../pen-slots/README.md) numbers.
+3. OneNote controls the visual laser mark and fade duration; switch back to any pen slot for permanent ink.
 
-1. Download `onenote-laser-pointer-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Laser Pointer.exe`.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Laser Pointer.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
+## Install & assign
 
-## Use
+1. Install via ZIP (`.\Install.ps1`) or save `Laser-Pointer.exe` as `C:\GraphicTabletTools\OneNote\Laser Pointer.exe`.
+2. In HuionTablet, select `ONENOTE.EXE` → **Pen Tablet → Press Key** → **Run Program → Browse** → `C:\GraphicTabletTools\OneNote\Laser Pointer.exe`.
+3. Leave **Arguments** blank and confirm.
 
-1. Press the assigned key. Confirm Laser Pointer is active.
-2. Point to or circle a detail on the page. Wait for the mark to fade.
-3. Select an editable pen for permanent ink.
+## Troubleshooting
 
-## If the key does nothing
+- If **Laser Pointer** is missing or disabled in your OneNote build, returns exit code `4`.
+- See [Troubleshooting & Exit Codes](../../../docs/troubleshooting.md) or run [Tablet Doctor](../tablet-doctor/README.md).
 
-OneNote controls the appearance and duration of the effect. A missing Laser Pointer cannot be selected. It is excluded from pen slot numbering.
-
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
-
-## Build from the repository root
+## Build from source
 
 ```powershell
 .\scripts\build.ps1 -Tool laser-pointer
 .\scripts\install.ps1 -Tool laser-pointer
 ```
-
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)

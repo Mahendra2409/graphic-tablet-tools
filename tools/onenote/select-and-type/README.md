@@ -1,49 +1,54 @@
 # Select and Type
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/SelectAndType.cs) · [Changelog](CHANGELOG.md)
+[All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/SelectAndType.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
 
 Switch from drawing to selecting objects or typing text.
 
 ![Drawing then Select and Type then Click to type](assets/illustration.svg)
 
+## Quick reference
+
+| Property | Value |
+|---|---|
+| **Installed path** | `C:\GraphicTabletTools\OneNote\Select and Type.exe` |
+| **Package type** | Installer ZIP + Standalone EXE (save `Select-and-Type.exe` as `Select and Type.exe`) |
+| **Target UI** | **Draw → Select Objects or Type Text** (`SelectAndTypeMode` / **Select**) |
+| **Foreground required** | Yes (`ONENOTE.EXE`, exits `1` otherwise) |
+
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-select-and-type%40v1.0.0/onenote-select-and-type-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-select-and-type%40v1.0.0/onenote-select-and-type-v1.0.0.zip.sha256)
+- **[Installer ZIP (`onenote-select-and-type-v1.0.0.zip`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-select-and-type%40v1.0.0/onenote-select-and-type-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-select-and-type%40v1.0.0/onenote-select-and-type-v1.0.0.zip.sha256)
+- **[Standalone EXE (`Select-and-Type.exe`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-select-and-type%40v1.0.0/Select-and-Type.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-select-and-type%40v1.0.0/Select-and-Type.exe.sha256)
 
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-select-and-type%40v1.0.0/Select-and-Type.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-select-and-type%40v1.0.0/Select-and-Type.exe.sha256)
-
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Select and Type.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
+[Verify the SHA-256 checksum](../../../docs/installation.md#verify-the-download) first. If downloading the standalone EXE, save it as `C:\GraphicTabletTools\OneNote\Select and Type.exe`.
 
 ## Requirements
 
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
+- Windows with **.NET Framework 4.x**
+- **OneNote desktop (`ONENOTE.EXE`)** in the foreground with **English** Draw controls
+- **Select Objects or Type Text** on Draw (labeled **Select** in **Draw → More Commands** in narrow/docked layouts)
 
-You also need **Select Objects or Type Text** on Draw. Some layouts call it **Select** and place it under **More Commands**.
+## How it works
 
-## Install and assign
+1. Locates `SelectAndTypeMode` (`Select Objects or Type Text`, or `Select` inside **Draw → More Commands**) across normal, collapsed, narrow, and docked layouts.
+2. Switches OneNote out of ink mode into cursor/text mode and restores focus to the page canvas. It does not insert text or open an on-screen keyboard.
 
-1. Download `onenote-select-and-type-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Select and Type.exe`.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Select and Type.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
+## Install & assign
 
-## Use
+1. Install via ZIP (`.\Install.ps1`) or save `Select-and-Type.exe` as `C:\GraphicTabletTools\OneNote\Select and Type.exe`.
+2. In HuionTablet, select `ONENOTE.EXE` → **Pen Tablet → Press Key** → **Run Program → Browse** → `C:\GraphicTabletTools\OneNote\Select and Type.exe`.
+3. Leave **Arguments** blank and confirm.
 
-1. While a drawing tool is active, press the assigned key.
-2. Tap a blank part of the page and type with your keyboard, or click an object to select it.
-3. Select a pen to resume drawing.
+## Troubleshooting
 
-## If the key does nothing
+- If the command is disabled or missing on the current surface, returns exit code `4`.
+- See [Troubleshooting & Exit Codes](../../../docs/troubleshooting.md) or run [Tablet Doctor](../tablet-doctor/README.md).
 
-The launcher changes the active tool. It does not insert text or open a keyboard.
-
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
-
-## Build from the repository root
+## Build from source
 
 ```powershell
 .\scripts\build.ps1 -Tool select-and-type
 .\scripts\install.ps1 -Tool select-and-type
 ```
-
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)

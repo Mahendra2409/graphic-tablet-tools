@@ -1,49 +1,60 @@
 # Lasso Select
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/LassoSelect.cs) · [Changelog](CHANGELOG.md)
+[All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/LassoSelect.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
 
 Activate Lasso Select to draw a boundary around ink.
 
 ![Ink on the page then Trace around ink then Selection](assets/illustration.svg)
 
+## Quick reference
+
+| Property | Value |
+|---|---|
+| **Installed path** | `C:\GraphicTabletTools\OneNote\Lasso Select.exe` |
+| **Package type** | Installer ZIP + Standalone EXE (save `Lasso-Select.exe` as `Lasso Select.exe`) |
+| **Target UI** | **Draw → Lasso Select** (`LassoSelect`, including **More Commands**) |
+| **Foreground required** | Yes (`ONENOTE.EXE`, exits `1` otherwise) |
+
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/onenote-lasso-select-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/onenote-lasso-select-v1.0.0.zip.sha256)
+- **[Installer ZIP (`onenote-lasso-select-v1.0.0.zip`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/onenote-lasso-select-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/onenote-lasso-select-v1.0.0.zip.sha256)
+- **[Standalone EXE (`Lasso-Select.exe`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/Lasso-Select.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/Lasso-Select.exe.sha256)
 
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/Lasso-Select.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/Lasso-Select.exe.sha256)
-
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Lasso Select.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
+[Verify the SHA-256 checksum](../../../docs/installation.md#verify-the-download) first. If downloading the standalone EXE, save it as `C:\GraphicTabletTools\OneNote\Lasso Select.exe`.
 
 ## Requirements
 
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
+- Windows with **.NET Framework 4.x**
+- **OneNote desktop (`ONENOTE.EXE`)** in the foreground with **English** Draw controls
+- **Lasso Select** command available on Draw
 
-You also need the Lasso Select command on Draw.
+## How it works
 
-## Install and assign
+1. Locates `Lasso Select` on the Draw ribbon, floating ink toolbar, collapsed `Tools` group, or **Draw → More Commands** overflow menu (in narrow/docked windows).
+2. Activates the tool, closes temporary menus, and restores focus directly to the OneNote page canvas (`OneNote::DocumentCanvas`) without sending a stray `Esc` key (which would cancel lasso mode).
 
-1. Download `onenote-lasso-select-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Lasso Select.exe`.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Lasso Select.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
+## Install & assign
+
+1. Install via ZIP (`.\Install.ps1`) or save `Lasso-Select.exe` as `C:\GraphicTabletTools\OneNote\Lasso Select.exe`.
+2. In HuionTablet, select `ONENOTE.EXE` → **Pen Tablet → Press Key** → **Run Program → Browse** → `C:\GraphicTabletTools\OneNote\Lasso Select.exe`.
+3. Leave **Arguments** blank and confirm.
 
 ## Use
 
-1. Draw two strokes. Press the assigned key.
-2. Trace a closed loop around one stroke with the pen.
-3. Drag the selected ink to move it. Tap outside the selection to clear it.
+1. Press the bound key and trace a closed loop around one or more ink strokes.
+2. Drag to move the selection, or tap outside to clear it.
+3. Clear the selection before switching pens so you do not recolor selected ink.
 
-## If the key does nothing
+## Troubleshooting
 
-In narrow windows, the launcher looks under **Draw → More Commands**. Clear the selection before changing pens to avoid reformatting ink.
+- If ribbon focus stays trapped after an overflow menu closes, returns exit code `5`.
+- See [Troubleshooting & Exit Codes](../../../docs/troubleshooting.md) or run [Tablet Doctor](../tablet-doctor/README.md).
 
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
-
-## Build from the repository root
+## Build from source
 
 ```powershell
 .\scripts\build.ps1 -Tool lasso-select
 .\scripts\install.ps1 -Tool lasso-select
 ```
-
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)

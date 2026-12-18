@@ -1,55 +1,64 @@
 # Pen/Eraser
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/PenEraser.cs) · [Changelog](CHANGELOG.md)
+[All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/PenEraser.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
 
 Alternate between the eraser and the last editable pen slot.
 
 ![Active slot then Press once then Press again](assets/illustration.svg)
 
+## Quick reference
+
+| Property | Value |
+|---|---|
+| **Installed path** | `C:\GraphicTabletTools\OneNote\Pen-Eraser.exe` |
+| **Package type** | Installer ZIP + Standalone EXE |
+| **Target UI** | **Draw → Pens gallery** (`Eraser` and last editable slot) |
+| **Foreground required** | Yes (`ONENOTE.EXE`, exits `1` otherwise) |
+
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/onenote-pen-eraser-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/onenote-pen-eraser-v1.0.0.zip.sha256)
+- **[Installer ZIP (`onenote-pen-eraser-v1.0.0.zip`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/onenote-pen-eraser-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/onenote-pen-eraser-v1.0.0.zip.sha256)
+- **[Standalone EXE (`Pen-Eraser.exe`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/Pen-Eraser.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/Pen-Eraser.exe.sha256)
 
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/Pen-Eraser.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/Pen-Eraser.exe.sha256)
-
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Pen-Eraser.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
+[Verify the SHA-256 checksum](../../../docs/installation.md#verify-the-download) first.
 
 ## Requirements
 
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
+- Windows with **.NET Framework 4.x**
+- **OneNote desktop (`ONENOTE.EXE`)** in the foreground with **English** Draw controls
+- Eraser and at least one editable pen in the **Draw** gallery
 
-You also need the Draw eraser and at least one editable pen for the return action.
+## How it works
 
-## Install and assign
+1. **First press (while drawing):** Saves the current editable slot number in a per-window temp file (`%TEMP%\HuionOneNote-<pid>-<startTicks>-<frameHwnd>-LastPen.txt`) and switches to the eraser.
+2. **Second press (while erasing):** Returns to that window's saved slot (also works if you entered eraser mode via [Eraser](../eraser/README.md)).
+3. **Fallback & isolation:** If no slot was saved or the saved slot was deleted from Draw, falls back to **Slot 1**. Multiple OneNote windows track their last pen independently.
 
-1. Download `onenote-pen-eraser-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Pen-Eraser.exe`.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Pen-Eraser.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
+### Eraser vs Pen/Eraser
 
-## Use
-
-1. Select a pen or highlighter. Press the assigned key to erase.
-2. Press again to return to the saved slot. This also works after entering eraser mode with [Eraser](../eraser/README.md).
-3. Repeat in another OneNote window to use that window’s separate saved slot.
-
-| Press | Eraser | Pen/Eraser |
+| Current state | `Pen-Eraser.exe` | `Eraser.exe` |
 |---|---|---|
-| While drawing | Select eraser | Select eraser |
-| While erasing | Stay in eraser mode | Return to saved slot |
-| While erasing with no saved slot | Stay in eraser mode | Try slot 1 |
+| **Drawing with a pen** | Select eraser & save slot | Select eraser & save slot |
+| **Already erasing** | **Return to saved pen slot** | Stay in eraser mode |
+| **Erasing with no saved slot** | **Fall back to Slot `1`** | Stay in eraser mode |
 
-## If the key does nothing
+## Install & assign
 
-The launcher stores a slot number in a temporary file per OneNote window. Reordering pens changes which tool the number selects. If the saved slot is absent, it tries slot 1. If the target is disabled, selection fails.
+1. Install via ZIP (`.\Install.ps1`) or save `Pen-Eraser.exe` into `C:\GraphicTabletTools\OneNote\Pen-Eraser.exe`.
+2. In HuionTablet, select `ONENOTE.EXE` → **Pen Tablet → Press Key** → **Run Program → Browse** → `C:\GraphicTabletTools\OneNote\Pen-Eraser.exe`.
+3. Leave **Arguments** blank and confirm.
 
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
+## Troubleshooting
 
-## Build from the repository root
+- Reordering pens in Draw changes which tool the saved slot number points to.
+- If the target pen or eraser is disabled, returns exit code `4`.
+- See [Troubleshooting & Exit Codes](../../../docs/troubleshooting.md) or run [Tablet Doctor](../tablet-doctor/README.md).
+
+## Build from source
 
 ```powershell
 .\scripts\build.ps1 -Tool pen-eraser
 .\scripts\install.ps1 -Tool pen-eraser
 ```
-
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)

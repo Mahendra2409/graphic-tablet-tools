@@ -1,49 +1,55 @@
 # Zoom 100
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/Zoom100.cs) · [Changelog](CHANGELOG.md)
+[All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/Zoom100.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
 
 Set the current page zoom to 100%.
 
 ![Example zoom then Press once then Actual size](assets/illustration.svg)
 
+## Quick reference
+
+| Property | Value |
+|---|---|
+| **Installed path** | `C:\GraphicTabletTools\OneNote\Zoom 100.exe` |
+| **Package type** | Installer ZIP + Standalone EXE (save `Zoom-100.exe` as `Zoom 100.exe`) |
+| **Target UI** | **View → 100%** (`ZoomCurrent100`, including **More Commands**) |
+| **Foreground required** | Yes (`ONENOTE.EXE`, exits `1` otherwise) |
+
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-zoom-100%40v1.0.0/onenote-zoom-100-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-zoom-100%40v1.0.0/onenote-zoom-100-v1.0.0.zip.sha256)
+- **[Installer ZIP (`onenote-zoom-100-v1.0.0.zip`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-zoom-100%40v1.0.0/onenote-zoom-100-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-zoom-100%40v1.0.0/onenote-zoom-100-v1.0.0.zip.sha256)
+- **[Standalone EXE (`Zoom-100.exe`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-zoom-100%40v1.0.0/Zoom-100.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-zoom-100%40v1.0.0/Zoom-100.exe.sha256)
 
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-zoom-100%40v1.0.0/Zoom-100.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-zoom-100%40v1.0.0/Zoom-100.exe.sha256)
-
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Zoom 100.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
+[Verify the SHA-256 checksum](../../../docs/installation.md#verify-the-download) first. If downloading the standalone EXE, save it as `C:\GraphicTabletTools\OneNote\Zoom 100.exe`.
 
 ## Requirements
 
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
+- Windows with **.NET Framework 4.x**
+- **OneNote desktop (`ONENOTE.EXE`)** in the foreground with **English** View controls
+- Reachable **View** tab exposing the **100%** zoom control
 
-You also need a reachable View tab with the 100% zoom button.
+## How it works
 
-## Install and assign
+1. Accesses **View** (`TabView` / `TabViewNarrow`) and locates `ZoomCurrent100` (or `100%` inside **View → More Commands** in narrow or docked windows).
+2. Invokes `100%`, attempts to restore your previously active ribbon tab (such as **Draw**), and returns focus to the page canvas.
+3. Repeated presses keep zoom at `100%`.
 
-1. Download `onenote-zoom-100-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Zoom 100.exe`.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Zoom 100.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
+## Install & assign
 
-## Use
+1. Install via ZIP (`.\Install.ps1`) or save `Zoom-100.exe` as `C:\GraphicTabletTools\OneNote\Zoom 100.exe`.
+2. In HuionTablet, select `ONENOTE.EXE` → **Pen Tablet → Press Key** → **Run Program → Browse** → `C:\GraphicTabletTools\OneNote\Zoom 100.exe`.
+3. Leave **Arguments** blank and confirm.
 
-1. Zoom in or out until the page is away from 100%.
-2. Press the assigned key once. Check the zoom indicator on the View tab.
-3. Press again to keep 100% zoom.
+## Troubleshooting
 
-## If the key does nothing
+- If OneNote does not expose the **View** tab or `100%` button (e.g. certain full-screen states), exits with code `3`. Switch back to a normal or docked window and retry.
+- See [Troubleshooting & Exit Codes](../../../docs/troubleshooting.md) or run [Tablet Doctor](../tablet-doctor/README.md).
 
-The launcher checks **View → More Commands** when 100% is hidden in a narrow or docked window. It tries to restore your previous tab. If OneNote exposes no View tab, return to the normal window and retry.
-
-Test on an editable page with View expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
-
-## Build from the repository root
+## Build from source
 
 ```powershell
 .\scripts\build.ps1 -Tool zoom-100
 .\scripts\install.ps1 -Tool zoom-100
 ```
-
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)

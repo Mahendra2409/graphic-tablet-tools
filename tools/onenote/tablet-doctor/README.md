@@ -1,44 +1,70 @@
 # Tablet Doctor
 
+[All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Entry Point](src/TabletDoctor.cs) · [Checks](src/Diagnostics.cs) · [Window](src/DoctorForm.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+**Windows · .NET Framework 4.5+ · Offline & Read-Only · v1.0.0**
+
 Check installed launchers, pen settings and visible OneNote controls.
 
 ![Open Tablet Doctor, review a missing slot and copy a report without personal paths.](assets/illustration.svg)
 
+## Quick reference
+
+| Property | Value |
+|---|---|
+| **Installed path** | `C:\GraphicTabletTools\OneNote\Tablet Doctor.exe` *(runs directly from Explorer or Downloads)* |
+| **Package type** | Installer ZIP + Standalone EXE (`Tablet-Doctor.exe`) |
+| **Behavior** | Read-only, offline; never modifies files, activates commands, or opens `.cfg` exports |
+| **Foreground required** | No (checks OneNote controls if `ONENOTE.EXE` is open; exits cleanly otherwise) |
+
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip.sha256)
+- **[Installer ZIP (`onenote-tablet-doctor-v1.0.0.zip`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip.sha256)
+- **[Standalone EXE (`Tablet-Doctor.exe`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe.sha256)
 
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe.sha256)
+[Verify the SHA-256 checksum](../../../docs/installation.md#verify-the-download) first.
 
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. Run the standalone EXE directly or extract the ZIP and run `.\Install.ps1` to install `Tablet Doctor.exe`.
+## What it checks
 
-## Run a check
+1. **Installation & versions:** Compares all `18` expected launchers and `7` `Slots\Slot 01.exe`–`Slot 07.exe` files against the compiled suite catalog (`DoctorCatalog`) by product ID and version.
+2. **`Pair.txt` syntax:** Verifies two distinct positive slot numbers (e.g. `1 3`).
+3. **Huion driver process:** Checks whether `HuionTablet` or `HuionTabletCore` is running.
+4. **Visible OneNote controls (`8 s` timeout):** When desktop `ONENOTE.EXE` is open, inspects the main ribbon without changing tabs or invoking tools:
+   - **Draw visible:** Counts editable slots, verifies both `Switch Pens` slots exist and are enabled, and checks `Eraser`, `Text Pen`, `Laser Pointer`, `Lasso Select`, `Select and Type`, `Panning Hand`, and `Insert Space`.
+   - **View visible:** Checks `Zoom 100`.
 
-1. On Windows with .NET Framework 4.5 or later, open desktop OneNote on an editable page and expand **Draw**. File checks work even with OneNote closed.
-2. Double-click `Tablet Doctor.exe` from Explorer. It scans `C:\GraphicTabletTools\OneNote` automatically. Use **Choose folder** for a custom installation. Select the parent of `Slots`.
-3. Read the results. Expand **View** in OneNote and click **Run diagnostics** again to check Zoom 100. Only controls exposed by the current ribbon can be inspected. With multiple windows, Doctor checks the first desktop main window it finds.
-4. **Copy report** replaces the clipboard with the current results. Review them before sharing. Reports include relative launcher names, slot numbers and check results. They omit the install path, notebook titles, custom pen names and raw settings.
+## Run & read results
 
-| Result | What to do |
-|---|---|
-| Pass | The displayed check succeeded. Compare the hardware action separately in OneNote. |
-| Review | Follow the row's suggestion. A different tool version or an intentional partial install can also cause this result. |
-| Not checked | Open the relevant tab, expand the ribbon or widen the window. Some features depend on the OneNote build. |
+1. Open desktop OneNote on an editable page with **Draw** expanded (file checks still run if OneNote is closed).
+2. Double-click `Tablet Doctor.exe` (it defaults to `C:\GraphicTabletTools\OneNote`; click **Choose folder** for custom install roots—select the parent of `Slots`).
+3. Expand **View** in OneNote and click **Run diagnostics** again to inspect **Zoom 100**.
+4. Click **Copy report** to copy a privacy-safe summary to your clipboard.
 
-The reference list comes from the manifests for 12 actions with 18 launchers. Doctor compares embedded product IDs and versions. Use published SHA-256 checksums to verify downloads. A HuionTablet or HuionTabletCore process indicates that software is running. Verify the connected tablet, profile and key assignments in [HuionTablet](../../../docs/tablet-setup.md).
+| Status | Meaning | Next step |
+|---|---|---|
+| **Pass** | File, process, or exposed UI control matches expectations. | Still test physical tablet buttons in OneNote. |
+| **Review** | Missing/wrong-version EXE, invalid `Pair.txt`, disabled tool, or Huion not running. | Follow the row's guidance (expected if you intentionally installed only a subset of tools). |
+| **Not checked** | OneNote closed, ribbon hidden, or the target tab/control isn't currently exposed. | Expand **Draw** or **View** (or widen the window) and click **Run diagnostics**. |
 
-Doctor runs on demand and stays offline. It does not open driver exports, read page content, activate commands, change settings or install anything. It checks the syntax of `Pair.txt` separately from whether both pens are available in the visible gallery. See [troubleshooting](../../../docs/troubleshooting.md) for fixes.
+> **Privacy guarantee:** Reports include only controlled check labels, relative file paths, slot numbers, and statuses—never your folder root path, notebook titles, custom pen names, or raw `Pair.txt` contents.
 
-## Build or run from PowerShell
-
-From the repository root, build the standalone EXE and `onenote-tablet-doctor-v1.0.0.zip` with its installer. No installation is required to run the EXE.
+## PowerShell CLI mode (`--report`)
 
 ```powershell
+# Build standalone EXE and ZIP locally
 .\scripts\build.ps1 -Tool tablet-doctor -Package
+
+# Print a text report for the default install folder
 & '.\dist\packages\Tablet Doctor.exe' --report | Out-String
+
+# Inspect a custom or staged folder
 & '.\dist\packages\Tablet Doctor.exe' --report --root '.\dist\OneNote' | Out-String
 ```
 
-Pipe the Windows executable's output as shown for a text-only report. Exit code 0 means no Review rows, 1 means at least one Review and 2 indicates invalid arguments. Unchecked items are counted separately. Omit `--report` for the graphical window.
+| CLI Exit Code | Meaning |
+|---|---|
+| `0` | `0` `Review` rows (`Not checked` rows are allowed) |
+| `1` | `1` or more `Review` rows |
+| `2` | Invalid arguments (`Usage: Tablet Doctor.exe [--report] [--root <install folder>]`) |
 
-[Entry point](src/TabletDoctor.cs) · [Checks](src/Diagnostics.cs) · [Window](src/DoctorForm.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+See [Troubleshooting & Exit Codes](../../../docs/troubleshooting.md) for fixes.

@@ -1,49 +1,55 @@
 # Text Pen
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/TextPen.cs) · [Changelog](CHANGELOG.md)
+[All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/TextPen.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
 
 Select the built-in Text Pen for handwriting that converts to text.
 
 ![Select Text Pen then Write a word then Converted text](assets/illustration.svg)
 
+## Quick reference
+
+| Property | Value |
+|---|---|
+| **Installed path** | `C:\GraphicTabletTools\OneNote\Text Pen.exe` |
+| **Package type** | Installer ZIP + Standalone EXE (save `Text-Pen.exe` as `Text Pen.exe`) |
+| **Target UI** | **Draw → Pens gallery** (`Text Pen` fixed tool) |
+| **Foreground required** | Yes (`ONENOTE.EXE`, exits `1` otherwise) |
+
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-text-pen%40v1.0.0/onenote-text-pen-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-text-pen%40v1.0.0/onenote-text-pen-v1.0.0.zip.sha256)
+- **[Installer ZIP (`onenote-text-pen-v1.0.0.zip`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-text-pen%40v1.0.0/onenote-text-pen-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-text-pen%40v1.0.0/onenote-text-pen-v1.0.0.zip.sha256)
+- **[Standalone EXE (`Text-Pen.exe`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-text-pen%40v1.0.0/Text-Pen.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-text-pen%40v1.0.0/Text-Pen.exe.sha256)
 
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-text-pen%40v1.0.0/Text-Pen.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-text-pen%40v1.0.0/Text-Pen.exe.sha256)
-
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Text Pen.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
+[Verify the SHA-256 checksum](../../../docs/installation.md#verify-the-download) first. If downloading the standalone EXE, save it as `C:\GraphicTabletTools\OneNote\Text Pen.exe`.
 
 ## Requirements
 
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
+- Windows with **.NET Framework 4.x**
+- **OneNote desktop (`ONENOTE.EXE`)** in the foreground with **English** Draw controls
+- A OneNote build where **Text Pen** and handwriting recognition are enabled in **Draw**
 
-You also need a OneNote installation with Text Pen visible in Draw and handwriting recognition available.
+## How it works
 
-## Install and assign
+1. Selects OneNote's built-in **Text Pen** entry in the **Pens** gallery and returns focus to the canvas.
+2. **Excluded from slot numbering:** Text Pen is treated as a fixed tool and never occupies a [Pen Slots](../pen-slots/README.md) number.
+3. OneNote performs the handwriting-to-text conversion after you write and pause on a blank area of the page.
 
-1. Download `onenote-text-pen-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Text Pen.exe`.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Text Pen.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
+## Install & assign
 
-## Use
+1. Install via ZIP (`.\Install.ps1`) or save `Text-Pen.exe` as `C:\GraphicTabletTools\OneNote\Text Pen.exe`.
+2. In HuionTablet, select `ONENOTE.EXE` → **Pen Tablet → Press Key** → **Run Program → Browse** → `C:\GraphicTabletTools\OneNote\Text Pen.exe`.
+3. Leave **Arguments** blank and confirm.
 
-1. Press the assigned key. Confirm that Text Pen is selected.
-2. Handwrite a word on a blank part of the page. Pause for OneNote to convert the writing.
-3. Select an editable pen to resume ordinary ink.
+## Troubleshooting
 
-## If the key does nothing
+- If **Text Pen** is absent or disabled in your OneNote build/language pack, this launcher cannot enable it (returns exit code `4`).
+- See [Troubleshooting & Exit Codes](../../../docs/troubleshooting.md) or run [Tablet Doctor](../tablet-doctor/README.md).
 
-OneNote performs recognition. If Text Pen is missing or disabled, this launcher cannot enable the feature. Text Pen never counts toward editable slot positions.
-
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
-
-## Build from the repository root
+## Build from source
 
 ```powershell
 .\scripts\build.ps1 -Tool text-pen
 .\scripts\install.ps1 -Tool text-pen
 ```
-
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)

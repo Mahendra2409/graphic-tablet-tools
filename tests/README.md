@@ -1,59 +1,79 @@
-# Acceptance checks
+# Testing & Acceptance Checks
 
-Run `.\scripts\validate.ps1` on Windows with the wheel closed. Close OneNote first to include executable foreground checks. With OneNote running, validation skips that part to avoid operating on an open notebook.
+[Docs Index](../docs/README.md) · [Build & Release](../docs/development.md) · [Troubleshooting](../docs/troubleshooting.md)
 
-## Inspect the current ribbon
+Validation spans three layers: automated repository/build checks, a read-only ribbon probe, and live hardware checks inside desktop OneNote.
 
-From Windows PowerShell 5.1 after building, run `.\tests\inspect-onenote.ps1` with OneNote open. It reports the available Draw gallery and command controls without changing the selection. A hidden command can appear as missing on another tab.
+## 1. Automated validation (`validate.ps1`)
 
-To check the 100% zoom control, start with Draw selected and run `.\tests\inspect-onenote.ps1 -CheckView`. This briefly selects View and restores Draw. It never invokes zoom or reads page contents.
+Run from the repository root on Windows with any open Pen Menu wheel closed:
 
-## Tablet Doctor live checks
+```powershell
+.\scripts\validate.ps1
+```
 
-**Live text reports, 18 December 2026.** Packaged Tablet Doctor 1.0.0 found all 18 matching launchers, seven slot executables, a valid pair, HuionTablet and the OneNote desktop ribbon. The first report found Zoom 100 enabled. The Pens gallery and four Draw commands were hidden and reported as Not checked.
+- **With OneNote closed (recommended):** Runs manifest/link/diagram validation, compiles all 13 tools, executes `Behavior.cs` unit checks, verifies isolated single-tool & suite installations, tests `Tablet Doctor --report` (valid & partial installs), verifies all **18 action launchers exit `1`** when OneNote is not foreground, and checks ZIPs, SHA-256 hashes, and release staging.
+- **With OneNote open:** Runs all checks except launching action EXEs (to avoid touching an active notebook).
 
-A second run against the same installation using the suite 1.1.0 candidate returned **15 passed, 0 to review and 1 not checked**. Doctor detected seven editable slots and reported both configured pens, Eraser, Text Pen, Laser Pointer, Lasso Select, Select and Type, Panning Hand and Insert Space enabled. Only Zoom 100 was hidden. Neither report activated a command.
+## 2. Read-only OneNote ribbon probe (`inspect-onenote.ps1`)
 
-**Interactive testing.** The maintainer confirmed testing Tablet Doctor. Individual results were not recorded for the following regression checks.
+After building (`.\scripts\build.ps1 -All`), open desktop OneNote (`ONENOTE.EXE`) and run from **Windows PowerShell 5.1**:
 
-- Start `Tablet Doctor.exe` from Explorer with OneNote closed. Confirm that file checks run and the live check is unavailable. Check the Huion process result against Task Manager.
-- Open OneNote and expand Draw. Rerun, compare the visible slots and pair with the gallery, then repeat on View for Zoom 100. Check narrow windows, collapsed groups and a hidden ribbon. Verify the selection, tab, menus and page remain unchanged.
-- Choose a separate partial installation. Confirm missing files, scroll through the results, run again and copy the report. Check that the folder path, notebook titles and pen names are absent. Close Doctor during a check and confirm it exits.
+| Command | What it inspects | Mutates state? |
+|---|---|---|
+| `.\tests\inspect-onenote.ps1` | Reads exposed Pens gallery (editable slot count, Eraser, Text Pen, Laser Pointer) and ribbon command IDs (`TabInk`, `TabView`, `LassoSelect`, `SelectAndTypeMode`, `PanningHand`, `PenInsertSpace`, `ZoomCurrent100`). | No |
+| `.\tests\inspect-onenote.ps1 -CheckView` | Start on **Draw** with normal ribbon expanded. Briefly selects **View**, verifies `ZoomCurrent100`, and restores **Draw**. | Temporarily switches tab only |
 
-## v7 regression checks
+Neither command invokes zoom or reads page contents.
 
-- Resize a normal window to 550, 760 and 1100 pixels wide. Start on Home with Pens on the Quick Access Toolbar. Run Panning Hand twice. Verify **Draw → More Commands → Panning Hand** stays checked after each press and the menu closes. Repeat in Dock to Desktop with the ribbon hidden, then with the overflow already open.
-- In the same narrow layouts, check Lasso Select, Select and Type (shown as **Select**) and Insert Space. Widen the window to verify the active ribbon toggle. Check Zoom 100 from both Home and Draw and reopen the ribbon to verify the starting tab was restored.
-- With Lasso Select and Panning Hand, activate each command from a narrow docked window and after F11. Check that focus returns to the page and the selected tool stays active. A stray Escape can cancel these modes.
-- In F11, compare long pen drags with the floating Pen Toolbar visible and hidden. Use the same page and zoom, testing both the launcher and OneNote’s built-in hand button. Record activation time separately from stutter during the drag. Restore the preferred toolbar setting afterward.
-- With Draw already open and Tools or Pens collapsed, press Insert Space, a slot and Pen Menu in separate trials. The launcher should open the right group without closing the Draw flyout. Check that temporary popups close after the action.
-- Compare response time with the saved v7 launchers under the same conditions. Record repeatable delays, lost focus or unexpected tab changes. The unit tests cannot establish live UI latency.
+## 3. Live manual acceptance checklist
 
-## Live checklist
+Test on a **blank editable page**. Record Windows version, OneNote build, HuionTablet version, tablet model, and tested package versions. Test across:
 
-**Real-world testing completed for the original 1.0.0 actions.** The maintainer confirmed completion on 18 December 2026. The observations below cover the cases documented individually.
+- **Normal window:** Draw expanded, then another tab selected (e.g. Home)
+- **Full Page View (`F11`):** Both floating Pen Toolbar visible and hidden
+- **Dock to Desktop:** Including narrow widths where groups or commands collapse into **More Commands**
 
-**Recorded observations.** With OneNote desktop 16.0.20625.20232 and the 1.0.0 candidate, UI Automation confirmed Panning Hand at widths of 550, 760 and 1100 pixels and in a 675-pixel dock. The installed launcher kept the hand selected on a second press with the menu already open and returned focus to the page. Lasso Select, Select and Type and Insert Space activated in the 760-pixel window. Zoom 100 restored the previous tab from a starting zoom of 100%. In F11, a Huion pen user reported smooth dragging after hiding the floating Pen Toolbar. These notes do not record individual hardware assignments or a zoom change from another level.
-
-### Regression checklist for future builds
-
-Use a blank editable test page. Record Windows, OneNote and HuionTablet versions, the tablet model and the tested package versions. Repeat the following in a normal window with Draw expanded, from a different ribbon tab, in Full Page View (F11) and in Dock to Desktop. Include a narrow docked window with collapsed groups. Record pass, fail or unavailable for each tool and mode.
-
-| Tool | Expected result |
+| Tool | Live checks to pass |
 |---|---|
-| Pen Slots | Press each of seven assigned keys. Reorder, duplicate and remove pens. Verify positions, ignored missing slots and a copied Slot 08 launcher. |
-| Pen Menu | Hover at each of six positions. Change a fountain pen between Plum, Light Blue, Ocean and a custom color. Reopen the wheel after each change and compare its swatch with Draw. Check again after reordering. Test center reset, edge placement, second-press cancellation, app switching, six-second timeout and immediate dismissal by another launcher. |
-| Eraser | Repeated presses keep the eraser selected. |
-| Pen/Eraser | Return to the previous slot after either eraser action. Remove the saved slot and check fallback to slot 1. Verify two windows keep separate state. |
-| Switch Pens | Verify both directions, starting from another tool, changed pair, invalid file and missing slot. Restore the original pair. |
-| Lasso Select | Loop around one stroke. Verify selection persists after the ribbon closes. |
-| Select and Type | Place a caret, type and select an object. |
-| Panning Hand | Drag the page. Verify no line appears and hand mode survives focus restoration. |
-| Text Pen | Verify the built-in tool is selected and test handwriting when available. |
-| Laser Pointer | Verify a temporary mark fades. |
-| Insert Space | Drag to separate two note blocks. Undo the change. |
-| Zoom 100 | Start from a different zoom, check 100% and tab restoration where the main ribbon is accessible. |
+| **Pen Slots** | Press all 7 assigned keys; reorder, duplicate, and remove pens; verify missing slot does nothing; copy `Slot 08.exe` and test 8th slot. |
+| **Pen Menu** | Hover all 6 sectors (counterclockwise from top); change a fountain pen (`Plum`, `Light Blue`, `Ocean`, custom `#RRGGBB`) and verify swatch matches Draw; test center reset, edge clamping, second-press cancel, app switch, `6 s` timeout (`1.5 s` when empty), and dismissal by another launcher. |
+| **Eraser** | Repeated presses stay in eraser mode. |
+| **Pen/Eraser** | Returns to previous slot after either `Eraser` or `Pen/Eraser`; delete saved slot and verify fallback to Slot 1; confirm two OneNote windows keep independent state. |
+| **Switch Pens** | Toggle both ways, start from another tool, edit `Pair.txt` (`1 3` → `2,5`), test invalid/missing slot (must not switch), then restore original pair. |
+| **Lasso Select** | Trace closed loop around one stroke; verify selection persists after ribbon closes. |
+| **Select and Type** | Switch from drawing, click blank canvas to type, click object to select. |
+| **Panning Hand** | Drag page without drawing ink; verify mode survives canvas focus restoration. |
+| **Text Pen** | Activate built-in Text Pen and handwrite a test word (when available). |
+| **Laser Pointer** | Activate Laser Pointer and verify temporary mark fades. |
+| **Insert Space** | Drag between two note blocks to increase/reduce gap, then undo. |
+| **Zoom 100** | Start away from `100%`, press key, verify `100%` zoom and previous tab restoration. |
 
-Compare with the previous launchers on the same window. Check rapid presses, page focus, switching away during activation and a foreground application other than OneNote. Confirm that no unrelated window receives input.
+Also test rapid presses, switching windows mid-action, pressing keys when another app is focused (must not send input elsewhere), and verifying all 36 [H1060P example controls](../configs/huion-h1060p/example-onenote/README.md) if using custom bindings.
 
-For custom mappings, check all 36 [example positions](../configs/huion-h1060p/example-onenote/README.md) against the driver. Export a fresh profile after reassignment. Keep any failed or unavailable scenarios explicit in the release notes.
+## 4. Narrow, docked & F11 regression checks (v7)
+
+- Resize normal window to `550 px`, `760 px`, and `1100 px` wide; start on **Home** (even with Pens on Quick Access Toolbar) and run **Panning Hand** twice. Verify **Draw → More Commands → Panning Hand** stays checked and the menu closes. Repeat in Dock to Desktop (ribbon hidden and overflow already open).
+- In the same narrow layouts, verify **Lasso Select**, **Select and Type** (labeled **Select** in overflow), **Insert Space**, and **Zoom 100** (from Home and Draw, confirming prior tab restoration).
+- Confirm **Lasso Select** and **Panning Hand** return focus to the page without a stray Escape canceling the active tool.
+- In `F11`, compare long pen drags with the floating Pen Toolbar visible vs hidden (both launcher and OneNote's built-in hand button), recording activation latency separately from drag stutter.
+- With Draw already open and `Tools` or `Pens` collapsed, invoke **Insert Space**, a **Pen Slot**, and **Pen Menu**—each should expand the right group without prematurely closing Draw, then clean up temporary popups.
+
+## 5. Tablet Doctor live checks
+
+- Run `Tablet Doctor.exe` from Explorer with OneNote **closed**: verify file checks run, Huion process matches Task Manager, and OneNote live checks show **Not checked**.
+- Open OneNote with **Draw** expanded, re-run, compare visible slots & `Pair.txt`, then repeat on **View** for Zoom 100. Verify narrow/collapsed/hidden ribbons do not mutate the active tab, tool, or page.
+- Point **Choose folder** at an incomplete folder: verify missing/mismatched files flag **Review**, scroll results, click **Copy report**, and verify the folder root path, notebook titles, and custom pen names are omitted. Close Doctor mid-scan to verify clean exit.
+
+## 6. Recorded baseline observations (18 Dec 2026)
+
+The maintainer confirmed real-world live testing of the initial `1.0.0` actions and Tablet Doctor on **18 December 2026** (OneNote desktop `16.0.20625.20232`). These recorded results are kept separate from future regression checklists above and do not establish individual hardware button mappings:
+
+| Component | Observed result |
+|---|---|
+| **Panning Hand** | UI Automation confirmed activation at `550 px`, `760 px`, and `1100 px` widths and in a `675 px` dock. A second press with the menu open kept hand mode active and restored page focus. |
+| **Lasso Select, Select and Type, Insert Space** | All three activated in the `760 px` window. |
+| **Zoom 100** | Restored the prior tab when starting at `100%` (zoom change from a non-100% level was not recorded). |
+| **Full Page View (`F11`)** | Smooth pen dragging reported after hiding OneNote's floating Pen Toolbar. |
+| **Tablet Doctor (`1.0.0` packaged)** | Found `18/18` launchers, `7` slots, valid `Pair.txt`, HuionTablet, desktop ribbon, and enabled Zoom 100; Pens gallery and 4 Draw commands were hidden (`Not checked`). |
+| **Tablet Doctor (`1.1.0` candidate, same install)** | Reported **15 passed, 0 to review, 1 not checked** (`7` editable slots, both paired pens, Eraser, Text Pen, Laser Pointer, Lasso Select, Select and Type, Panning Hand, and Insert Space enabled; Zoom 100 hidden). Neither run invoked any command. |

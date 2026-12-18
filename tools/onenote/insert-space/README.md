@@ -1,49 +1,59 @@
 # Insert Space
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/InsertSpace.cs) · [Changelog](CHANGELOG.md)
+[All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/InsertSpace.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
 
 Activate Insert Space to adjust the gap between notes.
 
 ![Two note blocks then Drag down then Larger gap](assets/illustration.svg)
 
+## Quick reference
+
+| Property | Value |
+|---|---|
+| **Installed path** | `C:\GraphicTabletTools\OneNote\Insert Space.exe` |
+| **Package type** | Installer ZIP + Standalone EXE (save `Insert-Space.exe` as `Insert Space.exe`) |
+| **Target UI** | **Draw → Insert Space** (`PenInsertSpace`, including **More Commands**) |
+| **Foreground required** | Yes (`ONENOTE.EXE`, exits `1` otherwise) |
+
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-insert-space%40v1.0.0/onenote-insert-space-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-insert-space%40v1.0.0/onenote-insert-space-v1.0.0.zip.sha256)
+- **[Installer ZIP (`onenote-insert-space-v1.0.0.zip`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-insert-space%40v1.0.0/onenote-insert-space-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-insert-space%40v1.0.0/onenote-insert-space-v1.0.0.zip.sha256)
+- **[Standalone EXE (`Insert-Space.exe`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-insert-space%40v1.0.0/Insert-Space.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-insert-space%40v1.0.0/Insert-Space.exe.sha256)
 
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-insert-space%40v1.0.0/Insert-Space.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-insert-space%40v1.0.0/Insert-Space.exe.sha256)
-
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Insert Space.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
+[Verify the checksum](../../../docs/installation.md#verify-the-download) first. If downloading the standalone EXE, save it as `C:\GraphicTabletTools\OneNote\Insert Space.exe`.
 
 ## Requirements
 
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
+- Windows with **.NET Framework 4.x**
+- **OneNote desktop (`ONENOTE.EXE`)** in the foreground with **English** Draw controls
+- An **editable page** with **Insert Space** enabled on Draw
 
-You also need an editable page and the Insert Space command on Draw.
+## How it works
 
-## Install and assign
+1. Locates `PenInsertSpace` (`Insert Space`) on Draw, collapsed `Tools` groups, or **Draw → More Commands** in narrow/docked windows.
+2. Toggles Insert Space on, cleans up temporary menus, and returns focus to the page canvas.
 
-1. Download `onenote-insert-space-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Insert Space.exe`.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Insert Space.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
+## Install & assign
+
+1. Install via ZIP (`.\Install.ps1`) or save `Insert-Space.exe` as `C:\GraphicTabletTools\OneNote\Insert Space.exe`.
+2. In HuionTablet, select `ONENOTE.EXE` → **Pen Tablet → Press Key** → **Run Program → Browse** → `C:\GraphicTabletTools\OneNote\Insert Space.exe`.
+3. Leave **Arguments** blank and confirm.
 
 ## Use
 
-1. Start with two blocks of notes on a test page. Press the assigned key.
-2. Put the pointer between the blocks. Drag down to add space or up to reduce the gap.
-3. Release the pen and check the new positions. Use Undo if necessary.
+1. Press the bound key on an editable page with at least two blocks of notes.
+2. Place the pen between blocks and drag **down** to add space or **up** to reduce space (`Ctrl+Z` to undo).
 
-## If the key does nothing
+## Troubleshooting
 
-In narrow windows, the launcher looks under **Draw → More Commands**. OneNote may disable Insert Space on a non-editable page.
+- OneNote disables **Insert Space** on read-only or non-editable views (returns exit code `4`).
+- See [Troubleshooting & Exit Codes](../../../docs/troubleshooting.md) or run [Tablet Doctor](../tablet-doctor/README.md).
 
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
-
-## Build from the repository root
+## Build from source
 
 ```powershell
 .\scripts\build.ps1 -Tool insert-space
 .\scripts\install.ps1 -Tool insert-space
 ```
-
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)

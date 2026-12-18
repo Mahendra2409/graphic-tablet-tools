@@ -1,50 +1,63 @@
 # Switch Pens
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/SwitchPens.cs) · [Changelog](CHANGELOG.md)
+[All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/SwitchPens.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
 
 Alternate between two slots configured in Pair.txt.
 
 ![Slot 1 active then Pair.txt = 1 3 then Next press selects slot 3](assets/illustration.svg)
 
+## Quick reference
+
+| Property | Value |
+|---|---|
+| **Installed path** | `C:\GraphicTabletTools\OneNote\Switch Pens.exe` + `Pair.txt` |
+| **Package type** | Installer ZIP only (bundles default `Pair.txt`) |
+| **Target UI** | **Draw → Pens gallery** (two configured slots) |
+| **Foreground required** | Yes (`ONENOTE.EXE`, exits `1` otherwise) |
+
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-switch-pens%40v1.0.0/onenote-switch-pens-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-switch-pens%40v1.0.0/onenote-switch-pens-v1.0.0.zip.sha256)
+- **[Installer ZIP (`onenote-switch-pens-v1.0.0.zip`)](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-switch-pens%40v1.0.0/onenote-switch-pens-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-switch-pens%40v1.0.0/onenote-switch-pens-v1.0.0.zip.sha256)
 
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. The ZIP includes a default `Pair.txt`. The installer preserves your existing settings.
+[Verify the SHA-256 checksum](../../../docs/installation.md#verify-the-download) first. Running `.\Install.ps1` creates `Pair.txt` only if missing and preserves your customized `Pair.txt` during upgrades.
 
 ## Requirements
 
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
+- Windows with **.NET Framework 4.x**
+- **OneNote desktop (`ONENOTE.EXE`)** in the foreground with **English** Draw controls
+- Both configured editable slots present and enabled in **Draw**
 
-Both configured Draw slots must exist and be enabled.
+## How it works
 
-## Install and assign
+1. Reads `Pair.txt` from the same folder as `Switch Pens.exe` (`A` and `B`, default `1 3`) on **every press**.
+2. If slot `A` is currently selected, selects slot `B`. Otherwise (including when slot `B`, an eraser, or any other tool is active), selects slot `A`.
+3. Updates the per-window saved slot (`-LastPen.txt`) so [Pen/Eraser](../pen-eraser/README.md) knows which pen you were last using.
 
-1. Download `onenote-switch-pens-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Switch Pens.exe`. Keep `Pair.txt` beside the executable.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Switch Pens.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
+## Install & assign
 
-## Use
+1. Extract `onenote-switch-pens-v1.0.0.zip` into a new empty folder and run `.\Install.ps1` in PowerShell.
+2. In HuionTablet, select `ONENOTE.EXE` → **Pen Tablet → Press Key**, choose a key, and set **Run Program → Browse** to `C:\GraphicTabletTools\OneNote\Switch Pens.exe`.
+3. Leave **Arguments** blank and confirm.
 
-1. With the default pair, select slot 1 and press the assigned key. Slot 3 becomes active.
-2. Press again to return to slot 1. From any other tool, the first press selects slot 1.
+## Configuration (`Pair.txt`)
 
-## Configuration
+Edit `C:\GraphicTabletTools\OneNote\Pair.txt` in Notepad:
 
-Keep `Pair.txt` beside `Switch Pens.exe`. Enter two different positive slot numbers, such as `1 3` or `2,5`. Spaces, commas, tabs and line breaks are accepted separators. Save the file. The launcher reads it on every press.
+- Enter **two distinct positive slot numbers** (for example, `1 3` or `2,5`). Spaces, commas, tabs, and line breaks are accepted.
+- Save the file—changes take effect on the next key press without restarting anything.
+- Back up `Pair.txt` separately when moving to another PC (`Huion .cfg` exports do not include it).
 
-## If the key does nothing
+## Troubleshooting
 
-If the file is missing, invalid or points to a missing slot, the selection stays unchanged. Check the slot order after editing the gallery.
+- **Missing or invalid `Pair.txt`:** Exits with code `2` without changing tools.
+- **Configured slot missing or disabled in Draw:** Exits with code `4` without changing tools. Re-check left-to-right editable tool order in Draw.
+- See [Troubleshooting & Exit Codes](../../../docs/troubleshooting.md) or run [Tablet Doctor](../tablet-doctor/README.md).
 
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
-
-## Build from the repository root
+## Build from source
 
 ```powershell
 .\scripts\build.ps1 -Tool switch-pens
 .\scripts\install.ps1 -Tool switch-pens
 ```
-
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)

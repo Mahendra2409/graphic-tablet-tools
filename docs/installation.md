@@ -1,38 +1,140 @@
-# Install OneNote tools
+# Install & Manage OneNote Tools
 
-Use Windows and OneNote desktop (`ONENOTE.EXE`) with English Draw controls. The tools use .NET Framework 4.x and Windows UI Automation. The web app and the former OneNote for Windows 10 app are unsupported. You need a tablet driver that can run a Windows executable. The examples use HuionTablet.
+[Docs Index](README.md) · [Huion Setup](tablet-setup.md) · [Migrate Old Bindings](migration.md) · [Troubleshooting](troubleshooting.md)
 
-## From a ZIP
+## Requirements
 
-1. Open [GitHub Releases](https://github.com/Mahendra2409/graphic-tablet-tools/releases). Choose the suite for all tools or the package named in a [tool guide](../README.md). If the release is unavailable, use the source instructions below.
-2. Download the ZIP and its matching `.zip.sha256`. In PowerShell, run `Get-FileHash -Algorithm SHA256 .\onenote-suite-v1.1.0.zip` with your actual archive filename. Compare the complete hash to the first field in the checksum file. Stop if they differ. Builds are unsigned.
-3. Extract the ZIP to a new, empty temporary folder. Open PowerShell in that folder and run `.\Install.ps1`. The installer checks the files listed in `install.json`, copies the launchers to `C:\GraphicTabletTools\OneNote` and preserves an existing `Pair.txt`. The suite also includes `versions.json` for reference.
-4. If local policy blocks the script, copy the EXEs manually to `C:\GraphicTabletTools\OneNote`. Keep `Slots` intact. Copy `Pair.txt` beside `Switch Pens.exe` only if it is missing. Keep the installer and JSON files in the extraction folder.
-5. [Assign a tablet button](tablet-setup.md) and test on a blank page.
+| Requirement | Details |
+|---|---|
+| **Operating system** | Windows |
+| **Target application** | **Windows desktop OneNote (`ONENOTE.EXE`)** with **English** Draw and View controls |
+| **.NET runtime** | **.NET Framework 4.x** for action launchers; **.NET Framework 4.5 or later** for Tablet Doctor |
+| **Tablet driver** | Any driver that can run a Windows `.exe` with blank arguments (examples use HuionTablet V15) |
 
-## Single-tool updates
+> **Unsupported OneNote editions:** OneNote for the web and the former OneNote for Windows 10 app do not expose the desktop UI Automation ribbon and are unsupported.
 
-For a standalone EXE, compare its hash with the matching `.exe.sha256`. Use the installed filename shown in the [tool guide](../README.md#tool-catalog). For example, save `Pen-Menu.exe` as `Pen Menu.exe` so existing driver assignments keep working. Replace only that executable in `C:\GraphicTabletTools\OneNote`. Pen Slots ships as a ZIP containing `Slots\Slot 01.exe` through `Slots\Slot 07.exe`. Switch Pens ships with a default `Pair.txt`. Keep your own copy of that file when upgrading.
+## Choose an installation method
 
-## From source
+| Method | Best for | What you get | Follow |
+|---|---|---|---|
+| **Suite ZIP** *(Recommended)* | Full setup | All 12 actions (18 launchers), `Pair.txt`, and `Tablet Doctor.exe` | [Install from ZIP](#install-from-a-zip) |
+| **Single-tool ZIP** | One tool with installer | Single tool's EXEs + `Install.ps1` *(required for Pen Slots & Switch Pens)* | [Install from ZIP](#install-from-a-zip) |
+| **Standalone EXE** | Updating one single-EXE tool | One executable (`Tablet Doctor.exe` can also run from Downloads) | [Standalone EXE](#standalone-exe) |
+| **Build from source** | Contributors & local builds | Compiles C# sources directly via `.NET Framework 4.x` `csc.exe` | [Build from source](#build-from-source) |
 
-Open PowerShell in the repository root. Confirm `Test-Path "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"` returns `True`. The compiler also needs the Framework WPF UI Automation assemblies.
+**Suite v1.1.0 downloads:** [onenote-suite-v1.1.0.zip](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.1.0/onenote-suite-v1.1.0.zip) · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.1.0/onenote-suite-v1.1.0.zip.sha256) — or browse individual tool downloads in the [Tool Catalog](../README.md#tool-catalog).
+
+```mermaid
+flowchart LR
+    A["Download ZIP + .sha256"] --> B{"SHA-256 matches?"}
+    B -- "No" --> A
+    B -- "Yes" --> C["Extract to empty temp folder"]
+    C --> D["Run Install.ps1"]
+    D --> E["Installed Folder"]
+    E --> F["Verify with Tablet Doctor.exe"]
+```
+
+## Verify the download
+
+All executables are **unsigned**. Save the downloaded `.zip` (or `.exe`) and its matching `.sha256` file in the same folder, open PowerShell there, and verify the hash before running anything:
+
+```powershell
+$file = 'onenote-suite-v1.1.0.zip' # Replace with the exact filename you downloaded
+& {
+    $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop) -split '\s+')[0]
+    $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash
+    if ($actual -ne $expected) { throw 'SHA-256 mismatch' }
+    'Checksum matches'
+}
+```
+
+**Continue only if PowerShell prints `Checksum matches`.** If a file is missing or the hashes differ, re-download both files from the same release.
+
+## Install from a ZIP
+
+1. Extract the verified ZIP into a **new, empty temporary folder** (never extract directly into `C:\GraphicTabletTools\OneNote`).
+2. Open PowerShell inside the extracted folder containing `Install.ps1` and run:
+
+   ```powershell
+   .\Install.ps1
+   ```
+
+3. Confirm the output prints `Installed launchers in C:\GraphicTabletTools\OneNote`.
+4. [Assign buttons in HuionTablet](tablet-setup.md#2-assign-launchers-and-shortcuts) and test on a blank OneNote page.
+
+The installer ([`install-files.ps1`](../scripts/install-files.ps1)) verifies every file listed in `install.json` before copying, updates all included executables, and **preserves any existing `Pair.txt`**. The suite ZIP also includes `versions.json` listing every bundled tool version.
+
+- **Custom destination:** Run `.\Install.ps1 -Destination 'D:\Tablet Tools\OneNote'` with any writable folder. Use that exact path for driver bindings and future updates.
+- **If PowerShell scripts are blocked:** Copy the `.exe` files from the extracted folder into `C:\GraphicTabletTools\OneNote`, keeping the `Slots\` subfolder intact. Copy `Pair.txt` beside `Switch Pens.exe` only if missing. Leave `Install.ps1`, `install.json`, and `versions.json` in the extraction folder.
+
+## Standalone EXE
+
+11 tools also provide standalone `.exe` downloads on GitHub Releases (all tools except **Pen Slots** and **Switch Pens**, which ship as ZIPs only).
+
+1. Verify the `.exe` against its `.exe.sha256` file using the PowerShell check above.
+2. GitHub asset filenames use hyphens (for example, `Pen-Menu.exe` or `Tablet-Doctor.exe`). Save the file under its **exact installed filename** inside `C:\GraphicTabletTools\OneNote` so existing driver bindings stay valid:
+   - `Pen-Menu.exe` → `Pen Menu.exe`
+   - `Lasso-Select.exe` → `Lasso Select.exe`
+   - `Select-and-Type.exe` → `Select and Type.exe`
+   - `Panning-Hand.exe` → `Panning Hand.exe`
+   - `Insert-Space.exe` → `Insert Space.exe`
+   - `Zoom-100.exe` → `Zoom 100.exe`
+   - `Text-Pen.exe` → `Text Pen.exe`
+   - `Laser-Pointer.exe` → `Laser Pointer.exe`
+   - `Tablet-Doctor.exe` → `Tablet Doctor.exe` (can also run directly from Downloads)
+   - `Eraser.exe` → `Eraser.exe`
+   - `Pen-Eraser.exe` → `Pen-Eraser.exe` *(keeps its hyphen)*
+
+## Build from source
+
+Check the [build requirements](development.md#requirements) first, then run from the repository root in PowerShell:
 
 ```powershell
 .\scripts\build.ps1 -All
 .\scripts\install.ps1 -All
 ```
 
-The build writes to `dist\OneNote`. Installation copies the 18 action launchers and `Tablet Doctor.exe` into `C:\GraphicTabletTools\OneNote` and creates `Pair.txt` only if missing. Bind ordinary actions to EXEs in `C:\GraphicTabletTools\OneNote`. For the first pen, bind `C:\GraphicTabletTools\OneNote\Slots\Slot 01.exe`. If your previous installation used a flat folder, follow the [migration guide](migration.md) before reassigning any slots. To build and install a single tool, replace `-All` with `-Tool pen-menu` on both lines.
+To build and install a single tool (such as Pen Menu), replace `-All` with `-Tool pen-menu` on both lines. Compiling outputs to `dist\OneNote\` inside the checkout; always point tablet buttons to `C:\GraphicTabletTools\OneNote\` so branch switches and rebuilds never break your bindings.
 
-To check your installation, double-click [Tablet Doctor](../tools/onenote/tablet-doctor/README.md) in Explorer. It also runs from the standalone download. Open Draw in OneNote first for the pen checks.
+## Installed folder layout
 
-## Moving to another PC
+A full Suite v1.1.0 installation creates **20 files** (18 action launchers, `Tablet Doctor.exe`, and `Pair.txt`):
 
-The EXEs are portable between compatible Windows installations. Install at the same path on both computers before importing a Huion backup. The driver stores absolute paths. Keep the `Slots` subfolder and copy your personal `Pair.txt` separately.
+```text
+C:\GraphicTabletTools\OneNote\
+├── Eraser.exe
+├── Insert Space.exe
+├── Laser Pointer.exe
+├── Lasso Select.exe
+├── Pair.txt                 # Two slot numbers for Switch Pens (default: "1 3")
+├── Panning Hand.exe
+├── Pen Menu.exe
+├── Pen-Eraser.exe
+├── Select and Type.exe
+├── Switch Pens.exe
+├── Tablet Doctor.exe        # Offline installation & ribbon diagnostic UI
+├── Text Pen.exe
+├── Zoom 100.exe
+└── Slots\
+    ├── Slot 01.exe
+    ├── Slot 02.exe
+    ├── Slot 03.exe
+    ├── Slot 04.exe
+    ├── Slot 05.exe
+    ├── Slot 06.exe
+    └── Slot 07.exe
+```
 
-## Update or uninstall
+## Verify the installation
 
-Close an open pen wheel and let any active launcher exit. Back up your profile and `Pair.txt`. Run the installer from a fresh extraction folder. If you used a custom path, supply the same `-Destination` on each install. Replacing a file at its existing path leaves that assignment intact.
+Open `C:\GraphicTabletTools\OneNote\Tablet Doctor.exe` from File Explorer:
 
-To uninstall, clear or reassign the driver buttons first. Then remove only the installed files you no longer use. There is no resident service to uninstall.
+- A complete matching installation reports **18/18 launchers** and **7/7 slots** (the 7 slots count toward the 18).
+- Partial installations report **Review** for omitted tools.
+- Open desktop OneNote and expand **Draw** (and **View** for Zoom 100), then click **Run diagnostics** to check live controls. See [Tablet Doctor](../tools/onenote/tablet-doctor/README.md).
+
+## Update, move, or uninstall
+
+- **Update:** [Back up your Huion profile](tablet-setup.md#1-back-up-your-profile), close Tablet Doctor and any open Pen Menu wheel, wait for active launchers to exit, and install the new version to the **same destination path**. Existing `Pair.txt` and driver bindings remain intact.
+- **Move to another PC:** Install to the **same folder path** on the new PC, copy your `Pair.txt`, and [import your Huion `.cfg`](tablet-setup.md#3-restore-or-move-to-another-pc). If the install path changed, [remap the paths](migration.md).
+- **Uninstall:** Clear or reassign the buttons in HuionTablet first, then delete the files in `C:\GraphicTabletTools\OneNote`. There are no background services, drivers, or registry installers to remove.
