@@ -73,7 +73,8 @@ internal static class Setup
                     if (name == "Pair.txt") continue;
                     CheckPath(target);
                 }
-                var entry = archive.GetEntry(name);
+                string alias;
+                var entry = archive.GetEntry(Package.Aliases.TryGetValue(name, out alias) ? alias : name);
                 if (entry == null) throw new InvalidDataException("Missing package file " + name);
                 using (var input = entry.Open())
                 using (var output = File.Create(Path.Combine(work, pending.Count + ".new")))
@@ -141,7 +142,7 @@ internal sealed class SetupWindow : Form
         var accent = Color.FromArgb(0, 98, 102);
         var title = new Label { Text = "OneNote tools", Font = new Font(Font.FontFamily, 19, FontStyle.Bold),
                                 ForeColor = accent, AutoSize = true, Location = new Point(20, 16) };
-        var summary = new Label { Text = "Version " + Package.Version + "   /   18 action launchers and Tablet Doctor",
+        var summary = new Label { Text = "Version " + Package.Version + "   /   18 launchers, including Tablet Doctor",
                                   AutoSize = true, Location = new Point(24, 61) };
         var label = new Label { Text = "Install folder", AutoSize = true, Location = new Point(24, 107) };
         destination.Text = Package.Root;

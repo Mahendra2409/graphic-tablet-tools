@@ -63,12 +63,32 @@ foreach ($m in $selected) {
 if ($All) {
     $suite = Read-Manifest (Join-Path $ToolsRoot 'suite.json')
     Write-ToolArchive "$App-suite" $suite.version $selected
-    # Embed the exact release ZIP and a build-time allowlist in a Windows GUI.
+    # Store identical launchers once in Setup. Keep the public ZIP ready for manual extraction.
     $stem = "$App-suite-v$($suite.version)"
-    $archive = Join-Path $Packages "$stem.zip"
     $setup = Join-Path $Packages "$stem-setup.exe"
     $catalog = Join-Path $OutDir 'generated\SetupCatalog.cs'
+    $payload = Join-Path $OutDir 'generated\SetupPayload.zip'
+    $entriesByHash = @{}
+    $setupFiles = [ordered]@{}
+    $stream = [IO.File]::Create($payload)
+    try {
+        $zip = [IO.Compression.ZipArchive]::new($stream, [IO.Compression.ZipArchiveMode]::Create)
+        try {
+            foreach ($m in $selected) {
+                foreach ($name in ($m.outputs + $m.defaults)) {
+                    $path = Join-Path $BuildRoot $name
+                    $hash = (Get-FileHash -LiteralPath $path -Algorithm SHA256).Hash
+                    if (!$entriesByHash.ContainsKey($hash)) {
+                        [void][IO.Compression.ZipFileExtensions]::CreateEntryFromFile($zip, $path, $name)
+                        $entriesByHash[$hash] = $name
+                    }
+                    $setupFiles[$name] = $entriesByHash[$hash]
+                }
+            }
+        } finally { $zip.Dispose() }
+    } finally { $stream.Dispose() }
     @(
+        'using System.Collections.Generic;'
         'using System.Reflection;'
         '[assembly: AssemblyTitle("Graphic Tablet Tools Setup")]'
         '[assembly: AssemblyProduct("Graphic Tablet Tools")]'
@@ -77,10 +97,13 @@ if ($All) {
         'internal static class Package {'
         ('    internal const string Version = "{0}";' -f $suite.version)
         ('    internal const string Root = @"{0}";' -f $InstallRoot)
-        ('    internal const string Hash = "{0}";' -f (Get-FileHash -LiteralPath $archive).Hash)
+        ('    internal const string Hash = "{0}";' -f (Get-FileHash -LiteralPath $payload).Hash)
         '    internal static readonly string[] Files = {'
-        foreach ($m in $selected) {
-            foreach ($name in ($m.outputs + $m.defaults)) { '        "{0}",' -f $name }
+        foreach ($name in $setupFiles.Keys) { '        "{0}",' -f $name }
+        '    };'
+        '    internal static readonly Dictionary<string, string> Aliases = new Dictionary<string, string> {'
+        foreach ($name in $setupFiles.Keys) {
+            if ($setupFiles[$name] -cne $name) { '        {{ "{0}", "{1}" }},' -f $name,$setupFiles[$name] }
         }
         '    };'
         '}'
@@ -88,7 +111,7 @@ if ($All) {
     $refs = foreach ($lib in 'System','System.Drawing','System.Windows.Forms','System.IO.Compression') {
         "/reference:$Framework\$lib.dll"
     }
-    & "$Framework\csc.exe" /nologo /noconfig /warnaserror+ /target:winexe /optimize+ /platform:anycpu @refs "/resource:$archive,suite.zip" "/out:$setup" "$Repo\setup\Setup.cs" $catalog
+    & "$Framework\csc.exe" /nologo /noconfig /warnaserror+ /target:winexe /optimize+ /platform:anycpu @refs "/resource:$payload,suite.zip" "/out:$setup" "$Repo\setup\Setup.cs" $catalog
     if ($LASTEXITCODE -ne 0) { throw 'Setup compilation failed' }
     Write-Checksum $setup
     Write-Host "Packaged $stem-setup.exe"

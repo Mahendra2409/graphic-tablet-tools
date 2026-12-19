@@ -5,6 +5,9 @@ $stem = "onenote-suite-v$($suite.version)"
 $stage = Join-Path $TestRoot 'onenote-suite'
 $setup = Join-Path $stage "$stem-setup.exe"
 if ((Get-Item -LiteralPath $setup).VersionInfo.ProductVersion -ne $suite.version) { throw 'Setup version mismatch' }
+if ((Get-Item -LiteralPath $setup).Length -ge (Get-Item -LiteralPath (Join-Path $stage "$stem.zip")).Length) {
+    throw 'Setup should be smaller than the portable ZIP'
+}
 $destination = Join-Path $TestRoot 'Windows Setup test'
 $manifest = Read-Manifest "$TestRoot\unpacked-onenote-suite\install.json"
 $names = @($manifest.psobject.Properties.Name)
@@ -48,10 +51,10 @@ Assert-SetupFiles
 
 # Damage the embedded ZIP without changing the compiled hash or executable headers.
 $bytes = [IO.File]::ReadAllBytes($setup)
-$payload = [IO.File]::ReadAllBytes((Join-Path $stage "$stem.zip"))
+$payload = [IO.File]::ReadAllBytes((Join-Path $OutDir 'generated\SetupPayload.zip'))
 $encoding = [Text.Encoding]::GetEncoding(28591)
 $offset = $encoding.GetString($bytes).IndexOf($encoding.GetString($payload), [StringComparison]::Ordinal)
-if ($offset -lt 0) { throw 'Setup payload does not match the released ZIP' }
+if ($offset -lt 0) { throw 'Setup payload does not match the generated ZIP' }
 $bytes[$offset + 75] = $bytes[$offset + 75] -bxor 1
 $damaged = Join-Path $TestRoot 'DamagedSetup.exe'
 [IO.File]::WriteAllBytes($damaged, $bytes)
