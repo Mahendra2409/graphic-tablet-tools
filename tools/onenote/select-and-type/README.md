@@ -1,8 +1,8 @@
-# Select and Type
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Select and Type
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/SelectAndType.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **OneNote Ribbon Tool (`Draw → Select Objects or Type Text`)** · Windows · `v1.0.0`
 
 Switch from drawing to selecting objects or typing text.
 
@@ -12,6 +12,8 @@ Switch from drawing to selecting objects or typing text.
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Native OneNote Ribbon Command** (uses OneNote's `Draw → Select` pointer icon) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Select and Type.exe` |
 | **Package type** | Installer ZIP + Standalone EXE (save `Select-and-Type.exe` as `Select and Type.exe`) |
 | **Target UI** | **Draw → Select Objects or Type Text** (`SelectAndTypeMode` / **Select**) |

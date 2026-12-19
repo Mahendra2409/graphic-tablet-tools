@@ -1,17 +1,23 @@
-# Pen/Eraser
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Pen/Eraser
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/PenEraser.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **Custom Smart Toggle** *(remembers last active OneNote pen slot)* · Windows · `v1.0.0`
 
 Alternate between the eraser and the last editable pen slot.
 
 ![Active slot then Press once then Press again](assets/illustration.svg)
 
+## Toggle behavior demo
+
+![Animated demo showing Pen-Eraser.exe saving Slot 3, switching to OneNote Eraser, and returning to Slot 3](assets/pen-eraser-toggle.gif)
+
 ## Quick reference
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Custom Suite Toggle** (combines OneNote Eraser & saved editable slot) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Pen-Eraser.exe` |
 | **Package type** | Installer ZIP + Standalone EXE |
 | **Target UI** | **Draw → Pens gallery** (`Eraser` and last editable slot) |
@@ -38,7 +44,7 @@ Alternate between the eraser and the last editable pen slot.
 
 ### Eraser vs Pen/Eraser
 
-| Current state | `Pen-Eraser.exe` | `Eraser.exe` |
+| Current state | <img src="assets/icon.png" width="20" align="absmiddle" alt=""> `Pen-Eraser.exe` | <img src="../eraser/assets/icon.png" width="20" align="absmiddle" alt=""> `Eraser.exe` |
 |---|---|---|
 | **Drawing with a pen** | Select eraser & save slot | Select eraser & save slot |
 | **Already erasing** | **Return to saved pen slot** | Stay in eraser mode |

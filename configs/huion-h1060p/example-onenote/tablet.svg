@@ -1,128 +1,175 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" font-family="Inter, Segoe UI, sans-serif">
-<title>OneNote starter layout - EXAMPLE LAYOUT</title>
-<rect width="100%" height="100%" rx="24" fill="#090909"/>
-<text x="40" y="49" font-size="28" fill="#ffffff" text-anchor="start">Huion Inspiroy H1060P</text>
-<text x="1080" y="48" font-size="17" fill="#bbbbbb" text-anchor="end">ONENOTE    /    EXAMPLE LAYOUT</text>
-<rect x="24" y="82" width="1072" height="493" rx="24" fill="#141414" stroke="#444"/>
-<rect x="342" y="130" width="734" height="418" rx="16" fill="#090909" stroke="#333"/>
-<text x="45" y="124" font-size="16" fill="#bbbbbb" text-anchor="start">PRESS KEYS</text>
-<text x="358" y="115" font-size="16" fill="#bbbbbb" text-anchor="start">SOFT KEYS    /    NUMBER = SLOT     - = UNASSIGNED</text>
-<text x="709" y="290" font-size="20" fill="#ffffff" text-anchor="middle">Quick Menu</text>
-<text x="709" y="315" font-size="15" fill="#bbbbbb" text-anchor="middle">Suggested tiles</text>
-<text x="709" y="514" font-size="16" fill="#bbbbbb" text-anchor="middle">Blue outline = launcher      /      Gray = other or unassigned</text>
-<path d="M71 645l54-14h260a14 14 0 0 1 0 28H125z" fill="#262626" stroke="#999"/>
-<path d="M71 645l54-14v28z" fill="#999"/>
-<rect x="163" y="638" width="92" height="14" rx="7" fill="#555"/>
-<path d="M209 638v14" stroke="#141414" stroke-width="3"/>
-<text x="438" y="606" font-size="14" fill="#bbbbbb" text-anchor="start">UPPER BUTTON</text>
-<text x="640" y="606" font-size="14" fill="#bbbbbb" text-anchor="start">NEAR THE NIB</text>
-<text x="855" y="649" font-size="16" fill="#bbbbbb" text-anchor="start">Suggested buttons</text>
-<rect x="44" y="154" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="110" y="172" font-size="12" fill="#bbbbbb" text-anchor="middle">K1</text>
-<text x="110" y="194" font-size="17" fill="#ffffff" text-anchor="middle">Undo</text>
-<rect x="184" y="154" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="250" y="172" font-size="12" fill="#bbbbbb" text-anchor="middle">K2</text>
-<text x="250" y="194" font-size="17" fill="#ffffff" text-anchor="middle">Redo</text>
-<rect x="44" y="219" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="110" y="237" font-size="12" fill="#bbbbbb" text-anchor="middle">K3</text>
-<text x="110" y="259" font-size="17" fill="#ffffff" text-anchor="middle">Pen Menu</text>
-<rect x="184" y="219" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="250" y="237" font-size="12" fill="#bbbbbb" text-anchor="middle">K4</text>
-<text x="250" y="259" font-size="17" fill="#ffffff" text-anchor="middle">Pen/Eraser</text>
-<rect x="44" y="284" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="110" y="302" font-size="12" fill="#bbbbbb" text-anchor="middle">K5</text>
-<text x="110" y="324" font-size="17" fill="#ffffff" text-anchor="middle">Lasso</text>
-<rect x="184" y="284" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="250" y="302" font-size="12" fill="#bbbbbb" text-anchor="middle">K6</text>
-<text x="250" y="324" font-size="17" fill="#ffffff" text-anchor="middle">Pan</text>
-<rect x="44" y="375" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="110" y="393" font-size="12" fill="#bbbbbb" text-anchor="middle">K7</text>
-<text x="110" y="415" font-size="17" fill="#ffffff" text-anchor="middle">Switch Pens</text>
-<rect x="184" y="375" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="250" y="393" font-size="12" fill="#bbbbbb" text-anchor="middle">K8</text>
-<text x="250" y="415" font-size="17" fill="#ffffff" text-anchor="middle">Eraser</text>
-<rect x="44" y="440" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="110" y="458" font-size="12" fill="#bbbbbb" text-anchor="middle">K9</text>
-<text x="110" y="480" font-size="17" fill="#ffffff" text-anchor="middle">Type</text>
-<rect x="184" y="440" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="250" y="458" font-size="12" fill="#bbbbbb" text-anchor="middle">K10</text>
-<text x="250" y="480" font-size="17" fill="#ffffff" text-anchor="middle">Zoom 100</text>
-<rect x="44" y="505" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="110" y="523" font-size="12" fill="#bbbbbb" text-anchor="middle">K11</text>
-<text x="110" y="545" font-size="17" fill="#ffffff" text-anchor="middle">Copy</text>
-<rect x="184" y="505" width="132" height="57" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="250" y="523" font-size="12" fill="#bbbbbb" text-anchor="middle">K12</text>
-<text x="250" y="545" font-size="17" fill="#ffffff" text-anchor="middle">Paste</text>
-<rect x="358" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="378" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S1</text>
-<text x="378" y="185" font-size="17" fill="#ffffff" text-anchor="middle">1</text>
-<rect x="403" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="423" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S2</text>
-<text x="423" y="185" font-size="17" fill="#ffffff" text-anchor="middle">2</text>
-<rect x="448" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="468" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S3</text>
-<text x="468" y="185" font-size="17" fill="#ffffff" text-anchor="middle">3</text>
-<rect x="493" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="513" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S4</text>
-<text x="513" y="185" font-size="17" fill="#ffffff" text-anchor="middle">4</text>
-<rect x="538" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="558" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S5</text>
-<text x="558" y="185" font-size="17" fill="#ffffff" text-anchor="middle">5</text>
-<rect x="583" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="603" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S6</text>
-<text x="603" y="185" font-size="17" fill="#ffffff" text-anchor="middle">6</text>
-<rect x="628" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="648" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S7</text>
-<text x="648" y="185" font-size="17" fill="#ffffff" text-anchor="middle">7</text>
-<rect x="673" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="693" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S8</text>
-<text x="693" y="185" font-size="17" fill="#ffffff" text-anchor="middle">-</text>
-<rect x="718" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="738" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S9</text>
-<text x="738" y="185" font-size="17" fill="#ffffff" text-anchor="middle">-</text>
-<rect x="763" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="783" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S10</text>
-<text x="783" y="185" font-size="17" fill="#ffffff" text-anchor="middle">-</text>
-<rect x="808" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="828" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S11</text>
-<text x="828" y="185" font-size="17" fill="#ffffff" text-anchor="middle">-</text>
-<rect x="853" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="873" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S12</text>
-<text x="873" y="185" font-size="17" fill="#ffffff" text-anchor="middle">-</text>
-<rect x="898" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="918" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S13</text>
-<text x="918" y="185" font-size="17" fill="#ffffff" text-anchor="middle">-</text>
-<rect x="943" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="963" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S14</text>
-<text x="963" y="185" font-size="17" fill="#ffffff" text-anchor="middle">-</text>
-<rect x="988" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="1008" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S15</text>
-<text x="1008" y="185" font-size="17" fill="#ffffff" text-anchor="middle">-</text>
-<rect x="1033" y="145" width="41" height="53" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="1053" y="163" font-size="12" fill="#bbbbbb" text-anchor="middle">S16</text>
-<text x="1053" y="185" font-size="17" fill="#ffffff" text-anchor="middle">-</text>
-<rect x="459" y="331" width="153" height="66" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="535" y="349" font-size="12" fill="#bbbbbb" text-anchor="middle">Q1</text>
-<text x="535" y="371" font-size="17" fill="#ffffff" text-anchor="middle">Laser Pointer</text>
-<rect x="622" y="331" width="153" height="66" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="698" y="349" font-size="12" fill="#bbbbbb" text-anchor="middle">Q2</text>
-<text x="698" y="371" font-size="17" fill="#ffffff" text-anchor="middle">Text Pen</text>
-<rect x="785" y="331" width="153" height="66" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="861" y="349" font-size="12" fill="#bbbbbb" text-anchor="middle">Q3</text>
-<text x="861" y="371" font-size="17" fill="#ffffff" text-anchor="middle">Insert Space</text>
-<rect x="459" y="407" width="153" height="66" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="535" y="425" font-size="12" fill="#bbbbbb" text-anchor="middle">Q4</text>
-<text x="535" y="447" font-size="17" fill="#ffffff" text-anchor="middle">Lasso</text>
-<rect x="622" y="407" width="153" height="66" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="698" y="425" font-size="12" fill="#bbbbbb" text-anchor="middle">Q5</text>
-<text x="698" y="447" font-size="17" fill="#ffffff" text-anchor="middle">Pan</text>
-<rect x="785" y="407" width="153" height="66" rx="9" fill="#1c1c1c" stroke="#0099ff"/>
-<text x="861" y="425" font-size="12" fill="#bbbbbb" text-anchor="middle">Q6</text>
-<text x="861" y="447" font-size="17" fill="#ffffff" text-anchor="middle">Zoom 100</text>
-<rect x="440" y="618" width="189" height="54" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="534" y="636" font-size="12" fill="#bbbbbb" text-anchor="middle">P1</text>
-<text x="534" y="658" font-size="17" fill="#ffffff" text-anchor="middle">Quick Menu</text>
-<rect x="640" y="618" width="189" height="54" rx="9" fill="#1c1c1c" stroke="#444444"/>
-<text x="734" y="636" font-size="12" fill="#bbbbbb" text-anchor="middle">P2</text>
-<text x="734" y="658" font-size="17" fill="#ffffff" text-anchor="middle">Right click</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 700" font-family="Segoe UI, Inter, sans-serif">
+<title>OneNote starter layout - EXAMPLE LAYOUT (SUGGESTED)</title>
+<defs><pattern id="dg" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.045"/></pattern></defs>
+<rect x="0.5" y="0.5" width="1119" height="699" rx="20" fill="#0b0d11" stroke="#222732"/>
+<rect x="1" y="1" width="1118" height="698" rx="20" fill="url(#dg)"/>
+<rect x="34" y="29" width="10" height="10" rx="2.5" fill="#0099ff"/>
+<text x="54" y="41" font-size="24" font-weight="700" fill="#f3f5f8" text-anchor="start">Huion Inspiroy H1060P</text>
+<rect x="814" y="22" width="272" height="26" rx="13" fill="#181d26" stroke="#2d3545"/>
+<text x="950" y="39" font-size="11" font-weight="700" fill="#9fb0c7" text-anchor="middle">ONENOTE  ·  EXAMPLE LAYOUT (SUGGESTED)</text>
+<rect x="24" y="82" width="1072" height="493" rx="20" fill="#12151c" stroke="#2a3140"/>
+<rect x="342" y="130" width="734" height="418" rx="14" fill="#0b0d11" stroke="#232833"/>
+<text x="45" y="124" font-size="12.5" font-weight="700" fill="#8e9bae" text-anchor="start">PRESS KEYS</text>
+<text x="358" y="117" font-size="12.5" font-weight="700" fill="#8e9bae" text-anchor="start">SOFT KEYS  ·  NUMBER = EDITABLE SLOT  ·  - = UNASSIGNED</text>
+<text x="709" y="286" font-size="19" font-weight="700" fill="#f3f5f8" text-anchor="middle">Huion Quick Menu</text>
+<text x="709" y="310" font-size="13" font-weight="500" fill="#8e9bae" text-anchor="middle">Suggested Huion Quick Menu tiles</text>
+<rect x="474" y="497" width="12" height="12" rx="3" fill="#101e2e" stroke="#0099ff" stroke-width="1.5"/>
+<text x="493" y="507" font-size="12.5" font-weight="600" fill="#cbd5e1" text-anchor="start">OneNote Suite (.exe)</text>
+<rect x="650" y="497" width="12" height="12" rx="3" fill="#181d26" stroke="#3a4354" stroke-width="1.2"/>
+<text x="669" y="507" font-size="12.5" font-weight="500" fill="#94a3b8" text-anchor="start">Shortcut / Driver / Unassigned</text>
+<path d="M71 645l54-14h260a14 14 0 0 1 0 28H125z" fill="#1d222c" stroke="#475569" stroke-width="1.4"/>
+<path d="M71 645l54-14v28z" fill="#64748b"/>
+<rect x="163" y="638" width="92" height="14" rx="7" fill="#334155"/>
+<path d="M209 638v14" stroke="#0b0d11" stroke-width="3"/>
+<text x="442" y="606" font-size="11.5" font-weight="700" fill="#8e9bae" text-anchor="start">UPPER BARREL BUTTON</text>
+<text x="642" y="606" font-size="11.5" font-weight="700" fill="#8e9bae" text-anchor="start">NEAR THE NIB</text>
+<text x="855" y="649" font-size="13.5" font-weight="500" fill="#8e9bae" text-anchor="start">Suggested barrel buttons</text>
+<rect x="44" y="154" width="132" height="57" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<rect x="53" y="167" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(68,182)"><path d="M-6-6V1H1M-6 1L0-5C4.5-8.5 9-3.5 5 2L-1 8" fill="none" stroke="#2d333f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="91" y="176" font-size="10.5" font-weight="700" fill="#8e9bae" text-anchor="start">K1</text>
+<text x="91" y="194" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Undo</text>
+<rect x="184" y="154" width="132" height="57" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<rect x="193" y="167" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(208,182)"><path d="M6-6V1H-1M6 1L0-5C-4.5-8.5-9-3.5-5 2L1 8" fill="none" stroke="#2d333f" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="231" y="176" font-size="10.5" font-weight="700" fill="#8e9bae" text-anchor="start">K2</text>
+<text x="231" y="194" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Redo</text>
+<rect x="44" y="219" width="132" height="57" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="53" y="232" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(68,247)"><circle r="9.2" fill="#fff" stroke="#0054a2" stroke-width="1.1"/><path d="M0 0L-8-4.6A9.2 9.2 0 0 0-9.2 0Z" fill="#bfe3ff" stroke="#0084e8" stroke-width="0.9"/><circle r="3.9" fill="#fff" stroke="#0054a2" stroke-width="1"/><circle cy="-6.6" r="1.4" fill="#004f8b"/><circle cx="-5.7" cy="-3.3" r="1.4" fill="#ff0066"/><circle cx="-5.7" cy="3.3" r="1.4" fill="#facc15"/><circle cy="6.6" r="1.4" fill="#108881"/><circle cx="5.7" cy="3.3" r="1.4" fill="#e81123"/><circle cx="5.7" cy="-3.3" r="1.4" fill="#849398"/><line x1="0" y1="0" x2="-3.4" y2="-2" stroke="#0099ff" stroke-width="1.3" stroke-linecap="round"/></g>
+<text x="91" y="241" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">K3</text>
+<text x="91" y="259" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Pen Menu</text>
+<rect x="184" y="219" width="132" height="57" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="193" y="232" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(208,247)"><g transform="translate(-4.5,0) scale(0.62)"><path d="M-5-11H5V0C5 3 3 6 1.5 7.5H-1.5C-3 6-5 3-5 0Z" fill="#004f8b" stroke="#14181f" stroke-width="1.6"/><path d="M-4.5 0H4.5C3.8 3 2.5 6 1.5 7.5H-1.5C-2.5 6-3.8 3-4.5 0Z" fill="#fff" stroke="#14181f" stroke-width="1.5"/><path d="M-1.5 7.5H1.5L0 11.5Z" fill="#004f8b"/></g><g transform="translate(4.8,0) scale(0.62)"><rect x="-5" y="-10" width="10" height="10" fill="#c8c6c4" stroke="#14181f" stroke-width="1.6"/><rect x="-5.5" y="0" width="11" height="5" fill="#fff" stroke="#14181f" stroke-width="1.5"/><path d="M-4 5H4V8C4 9.5 3 10.5 1.5 10.5H-1.5C-3 10.5-4 9.5-4 8Z" fill="#d492d8" stroke="#14181f" stroke-width="1.5"/></g><path d="M-1.5-2.5H1.5M1.5 2.5H-1.5" stroke="#0084e8" stroke-width="1.5" stroke-linecap="round"/></g>
+<text x="231" y="241" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">K4</text>
+<text x="231" y="259" font-size="12" font-weight="600" fill="#f3f5f8" text-anchor="start">Pen/Eraser</text>
+<rect x="44" y="284" width="132" height="57" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="53" y="297" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(68,312)"><g fill="none" stroke="#2d333f" stroke-width="1.6" stroke-linecap="round"><circle cx="-1" cy="-1.5" r="6.8" stroke-dasharray="2.4 2"/><circle cx="-1" cy="5.3" r="1.9"/><path d="M1.5 5.4Q6.8 5.2 8.8 8.8" stroke-dasharray="2.2 1.8"/></g></g>
+<text x="91" y="306" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">K5</text>
+<text x="91" y="324" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Lasso</text>
+<rect x="184" y="284" width="132" height="57" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="193" y="297" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(208,312)"><path d="M-4.2 9C-5.5 7-6.3 4.5-6.3 1.8V0C-6.3-1.4-4.2-1.4-4.2 0V2V-5.5C-4.2-6.9-2.2-6.9-2.2-5.5V1V-7.2C-2.2-8.6-0.2-8.6-0.2-7.2V1V-6.2C-0.2-7.6 1.8-7.6 1.8-6.2V1V-4C1.8-5.4 3.8-5.4 3.8-4V3.2C3.8 5.8 2.4 7.7 1.1 9Z" fill="#fff" stroke="#2d333f" stroke-width="1.3" stroke-linejoin="round"/></g>
+<text x="231" y="306" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">K6</text>
+<text x="231" y="324" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Pan</text>
+<rect x="44" y="375" width="132" height="57" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="53" y="388" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(68,403)"><g transform="translate(-4.6,0) scale(0.62)"><path d="M-5-11H5V0C5 3 3 6 1.5 7.5H-1.5C-3 6-5 3-5 0Z" fill="#004f8b" stroke="#14181f" stroke-width="1.6"/><path d="M-4.5 0H4.5C3.8 3 2.5 6 1.5 7.5H-1.5C-2.5 6-3.8 3-4.5 0Z" fill="#fff" stroke="#14181f" stroke-width="1.5"/><path d="M-1.5 7.5H1.5L0 11.5Z" fill="#004f8b"/></g><g transform="translate(4.6,0) scale(0.62)"><path d="M-5-11H5V0C5 3 3 6 1.5 7.5H-1.5C-3 6-5 3-5 0Z" fill="#e81123" stroke="#14181f" stroke-width="1.6"/><path d="M-4.5 0H4.5C3.8 3 2.5 6 1.5 7.5H-1.5C-2.5 6-3.8 3-4.5 0Z" fill="#fff" stroke="#14181f" stroke-width="1.5"/><path d="M-1.5 7.5H1.5L0 11.5Z" fill="#e81123"/></g><path d="M-1.5-2.5H1.5M1.5 2.5H-1.5" stroke="#0084e8" stroke-width="1.5" stroke-linecap="round"/></g>
+<text x="91" y="397" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">K7</text>
+<text x="91" y="415" font-size="12" font-weight="600" fill="#f3f5f8" text-anchor="start">Switch Pens</text>
+<rect x="184" y="375" width="132" height="57" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="193" y="388" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(208,403)"><rect x="-5" y="-9.5" width="10" height="10.5" fill="#c8c6c4" stroke="#14181f" stroke-width="1.2"/><rect x="-5.5" y="1" width="11" height="4.8" rx="1" fill="#ffffff" stroke="#14181f" stroke-width="1.2"/><path d="M-4.2 5.8H4.2V7.8C4.2 9.1 3.2 10 2 10H-2C-3.2 10-4.2 9.1-4.2 7.8Z" fill="#d492d8" stroke="#14181f" stroke-width="1.2"/></g>
+<text x="231" y="397" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">K8</text>
+<text x="231" y="415" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Eraser</text>
+<rect x="44" y="440" width="132" height="57" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="53" y="453" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(68,468)"><polygon points="-5,-8.5 -5,7 -1,3 2,9 4.6,7.8 1.6,1.8 7,1.8" fill="#fff" stroke="#1f242d" stroke-width="1.4" stroke-linejoin="round"/></g>
+<text x="91" y="462" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">K9</text>
+<text x="91" y="480" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Type</text>
+<rect x="184" y="440" width="132" height="57" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="193" y="453" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(208,468)"><rect x="-5.2" y="-9.2" width="10.4" height="12.2" rx="1" fill="#fff" stroke="#2d333f" stroke-width="1.2"/><path d="M-3-5.8H3M-3-3.1H3M-3-0.4H3" stroke="#64748b" stroke-width="1"/><text y="9.2" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1e293b">100%</text></g>
+<text x="231" y="462" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">K10</text>
+<text x="231" y="480" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Zoom 100</text>
+<rect x="44" y="505" width="132" height="57" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<rect x="53" y="518" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(68,533)"><rect x="-7" y="-8.2" width="9" height="12" rx="1" fill="#fff" stroke="#334155" stroke-width="1.3"/><rect x="-2" y="-3.8" width="9" height="12" rx="1" fill="#fff" stroke="#334155" stroke-width="1.3"/><path d="M0.3 0.2H4.7M0.3 3H4.7M0.3 5.8H4.7" stroke="#64748b" stroke-width="1"/></g>
+<text x="91" y="527" font-size="10.5" font-weight="700" fill="#8e9bae" text-anchor="start">K11</text>
+<text x="91" y="545" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Copy</text>
+<rect x="184" y="505" width="132" height="57" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<rect x="193" y="518" width="30" height="30" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(208,533)"><rect x="-6.5" y="-6.2" width="11.5" height="14" rx="1.2" fill="#f6c465" stroke="#b96d00" stroke-width="1.2"/><rect x="-3.4" y="-8.4" width="5.3" height="3.2" rx="1" fill="#cbd5e1" stroke="#475569" stroke-width="1"/><rect x="0.2" y="-1" width="7" height="9.2" rx="1" fill="#fff" stroke="#334155" stroke-width="1.2"/></g>
+<text x="231" y="527" font-size="10.5" font-weight="700" fill="#8e9bae" text-anchor="start">K12</text>
+<text x="231" y="545" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Paste</text>
+<rect x="358" y="145" width="41" height="53" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<text x="378" y="163" font-size="11" font-weight="700" fill="#6cc4ff" text-anchor="middle">S1</text>
+<text x="378" y="185" font-size="16" font-weight="700" fill="#f3f5f8" text-anchor="middle">1</text>
+<rect x="403" y="145" width="41" height="53" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<text x="423" y="163" font-size="11" font-weight="700" fill="#6cc4ff" text-anchor="middle">S2</text>
+<text x="423" y="185" font-size="16" font-weight="700" fill="#f3f5f8" text-anchor="middle">2</text>
+<rect x="448" y="145" width="41" height="53" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<text x="468" y="163" font-size="11" font-weight="700" fill="#6cc4ff" text-anchor="middle">S3</text>
+<text x="468" y="185" font-size="16" font-weight="700" fill="#f3f5f8" text-anchor="middle">3</text>
+<rect x="493" y="145" width="41" height="53" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<text x="513" y="163" font-size="11" font-weight="700" fill="#6cc4ff" text-anchor="middle">S4</text>
+<text x="513" y="185" font-size="16" font-weight="700" fill="#f3f5f8" text-anchor="middle">4</text>
+<rect x="538" y="145" width="41" height="53" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<text x="558" y="163" font-size="11" font-weight="700" fill="#6cc4ff" text-anchor="middle">S5</text>
+<text x="558" y="185" font-size="16" font-weight="700" fill="#f3f5f8" text-anchor="middle">5</text>
+<rect x="583" y="145" width="41" height="53" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<text x="603" y="163" font-size="11" font-weight="700" fill="#6cc4ff" text-anchor="middle">S6</text>
+<text x="603" y="185" font-size="16" font-weight="700" fill="#f3f5f8" text-anchor="middle">6</text>
+<rect x="628" y="145" width="41" height="53" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<text x="648" y="163" font-size="11" font-weight="700" fill="#6cc4ff" text-anchor="middle">S7</text>
+<text x="648" y="185" font-size="16" font-weight="700" fill="#f3f5f8" text-anchor="middle">7</text>
+<rect x="673" y="145" width="41" height="53" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<text x="693" y="163" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">S8</text>
+<text x="693" y="185" font-size="16" font-weight="700" fill="#525d70" text-anchor="middle">-</text>
+<rect x="718" y="145" width="41" height="53" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<text x="738" y="163" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">S9</text>
+<text x="738" y="185" font-size="16" font-weight="700" fill="#525d70" text-anchor="middle">-</text>
+<rect x="763" y="145" width="41" height="53" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<text x="783" y="163" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">S10</text>
+<text x="783" y="185" font-size="16" font-weight="700" fill="#525d70" text-anchor="middle">-</text>
+<rect x="808" y="145" width="41" height="53" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<text x="828" y="163" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">S11</text>
+<text x="828" y="185" font-size="16" font-weight="700" fill="#525d70" text-anchor="middle">-</text>
+<rect x="853" y="145" width="41" height="53" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<text x="873" y="163" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">S12</text>
+<text x="873" y="185" font-size="16" font-weight="700" fill="#525d70" text-anchor="middle">-</text>
+<rect x="898" y="145" width="41" height="53" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<text x="918" y="163" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">S13</text>
+<text x="918" y="185" font-size="16" font-weight="700" fill="#525d70" text-anchor="middle">-</text>
+<rect x="943" y="145" width="41" height="53" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<text x="963" y="163" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">S14</text>
+<text x="963" y="185" font-size="16" font-weight="700" fill="#525d70" text-anchor="middle">-</text>
+<rect x="988" y="145" width="41" height="53" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<text x="1008" y="163" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">S15</text>
+<text x="1008" y="185" font-size="16" font-weight="700" fill="#525d70" text-anchor="middle">-</text>
+<rect x="1033" y="145" width="41" height="53" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<text x="1053" y="163" font-size="11" font-weight="700" fill="#64748b" text-anchor="middle">S16</text>
+<text x="1053" y="185" font-size="16" font-weight="700" fill="#525d70" text-anchor="middle">-</text>
+<rect x="459" y="331" width="153" height="66" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="468" y="347" width="34" height="34" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(485,364)"><path d="M-4.6-9.5H4.6V4C4.6 5.2 3.7 6 2.5 6H-2.5C-3.7 6-4.6 5.2-4.6 4Z" fill="#fff" stroke="#14181f" stroke-width="1.2"/><path d="M-4.2 3.2H4.2V4.2C4.2 5.2 3.5 5.9 2.5 5.9H-2.5C-3.5 5.9-4.2 5.2-4.2 4.2Z" fill="#e81123"/><circle cy="-1" r="2.2" fill="#e81123" stroke="#14181f" stroke-width="0.9"/><line y1="6" y2="9.2" stroke="#e81123" stroke-width="1.4"/><circle cy="9.6" r="1.4" fill="#e81123"/></g>
+<text x="510" y="358" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">Q1</text>
+<text x="510" y="376" font-size="12" font-weight="600" fill="#f3f5f8" text-anchor="start">Laser Pointer</text>
+<rect x="622" y="331" width="153" height="66" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="631" y="347" width="34" height="34" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(648,364)"><path d="M-5-9.5H5V-1.5C5 2.5 3.2 5.5 1.9 6.8H-1.9C-3.2 5.5-5 2.5-5-1.5Z" fill="#fff" stroke="#14181f" stroke-width="1.2"/><text y="1.6" text-anchor="middle" font-size="7.2" font-weight="700" fill="#14181f">A</text><path d="M-1.5 6.8H1.5L0 10.5Z" fill="#849398" stroke="#14181f" stroke-width="0.9"/></g>
+<text x="673" y="358" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">Q2</text>
+<text x="673" y="376" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Text Pen</text>
+<rect x="785" y="331" width="153" height="66" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="794" y="347" width="34" height="34" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(811,364)"><line x1="-8" y1="-1.3" x2="8" y2="-1.3" stroke="#2d333f" stroke-width="1.5"/><line x1="-8" y1="1.3" x2="8" y2="1.3" stroke="#2d333f" stroke-width="1.5"/><path d="M0-3.2V-8.8M-2.8-6L0-8.8L2.8-6M0 3.2V8.8M-2.8 6L0 8.8L2.8 6" fill="none" stroke="#1884c9" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="836" y="358" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">Q3</text>
+<text x="836" y="376" font-size="12" font-weight="600" fill="#f3f5f8" text-anchor="start">Insert Space</text>
+<rect x="459" y="407" width="153" height="66" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="468" y="423" width="34" height="34" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(485,440)"><g fill="none" stroke="#2d333f" stroke-width="1.6" stroke-linecap="round"><circle cx="-1" cy="-1.5" r="6.8" stroke-dasharray="2.4 2"/><circle cx="-1" cy="5.3" r="1.9"/><path d="M1.5 5.4Q6.8 5.2 8.8 8.8" stroke-dasharray="2.2 1.8"/></g></g>
+<text x="510" y="434" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">Q4</text>
+<text x="510" y="452" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Lasso</text>
+<rect x="622" y="407" width="153" height="66" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="631" y="423" width="34" height="34" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(648,440)"><path d="M-4.2 9C-5.5 7-6.3 4.5-6.3 1.8V0C-6.3-1.4-4.2-1.4-4.2 0V2V-5.5C-4.2-6.9-2.2-6.9-2.2-5.5V1V-7.2C-2.2-8.6-0.2-8.6-0.2-7.2V1V-6.2C-0.2-7.6 1.8-7.6 1.8-6.2V1V-4C1.8-5.4 3.8-5.4 3.8-4V3.2C3.8 5.8 2.4 7.7 1.1 9Z" fill="#fff" stroke="#2d333f" stroke-width="1.3" stroke-linejoin="round"/></g>
+<text x="673" y="434" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">Q5</text>
+<text x="673" y="452" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Pan</text>
+<rect x="785" y="407" width="153" height="66" rx="9" fill="#101e2e" stroke="#0099ff" stroke-width="1.4"/>
+<rect x="794" y="423" width="34" height="34" rx="7" fill="#f7f8fa" stroke="#d3d8e2" stroke-width="1"/>
+<g transform="translate(811,440)"><rect x="-5.2" y="-9.2" width="10.4" height="12.2" rx="1" fill="#fff" stroke="#2d333f" stroke-width="1.2"/><path d="M-3-5.8H3M-3-3.1H3M-3-0.4H3" stroke="#64748b" stroke-width="1"/><text y="9.2" text-anchor="middle" font-size="6.8" font-weight="700" fill="#1e293b">100%</text></g>
+<text x="836" y="434" font-size="10.5" font-weight="700" fill="#6cc4ff" text-anchor="start">Q6</text>
+<text x="836" y="452" font-size="13.5" font-weight="600" fill="#f3f5f8" text-anchor="start">Zoom 100</text>
+<rect x="440" y="618" width="189" height="54" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<rect x="449" y="630" width="30" height="30" rx="7" fill="#111318" stroke="#2c323d" stroke-width="1"/>
+<g transform="translate(464,645)"><rect x="-7.5" y="-5" width="4.2" height="4.2" rx="1" fill="#3a4252"/><rect x="-2.1" y="-5" width="4.2" height="4.2" rx="1" fill="#0099ff"/><rect x="3.3" y="-5" width="4.2" height="4.2" rx="1" fill="#3a4252"/><rect x="-7.5" y="0.8" width="4.2" height="4.2" rx="1" fill="#3a4252"/><rect x="-2.1" y="0.8" width="4.2" height="4.2" rx="1" fill="#3a4252"/><rect x="3.3" y="0.8" width="4.2" height="4.2" rx="1" fill="#3a4252"/></g>
+<text x="487" y="639" font-size="10.5" font-weight="700" fill="#8e9bae" text-anchor="start">P1</text>
+<text x="487" y="657" font-size="12" font-weight="600" fill="#f3f5f8" text-anchor="start">Quick Menu</text>
+<rect x="640" y="618" width="189" height="54" rx="9" fill="#161b24" stroke="#2e3645" stroke-width="1"/>
+<rect x="649" y="630" width="30" height="30" rx="7" fill="#111318" stroke="#2c323d" stroke-width="1"/>
+<g transform="translate(664,645)"><rect x="-5.4" y="-8.2" width="10.8" height="16.4" rx="5.2" fill="#20252e" stroke="#94a3b8" stroke-width="1.3"/><path d="M0-7.5H0.4A4.6 4.6 0 0 1 4.7-3V-1H0Z" fill="#0099ff"/><path d="M0-8V-1M-5.2-1H5.2" stroke="#94a3b8" stroke-width="1.2"/></g>
+<text x="687" y="639" font-size="10.5" font-weight="700" fill="#8e9bae" text-anchor="start">P2</text>
+<text x="687" y="657" font-size="12" font-weight="600" fill="#f3f5f8" text-anchor="start">Right click</text>
 </svg>

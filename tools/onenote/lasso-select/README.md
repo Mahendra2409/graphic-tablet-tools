@@ -1,8 +1,8 @@
-# Lasso Select
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Lasso Select
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/LassoSelect.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **OneNote Ribbon Tool (`Draw → Lasso Select`)** · Windows · `v1.0.0`
 
 Activate Lasso Select to draw a boundary around ink.
 
@@ -12,6 +12,8 @@ Activate Lasso Select to draw a boundary around ink.
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Native OneNote Ribbon Command** (mirrors OneNote's dashed Lasso Select icon) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Lasso Select.exe` |
 | **Package type** | Installer ZIP + Standalone EXE (save `Lasso-Select.exe` as `Lasso Select.exe`) |
 | **Target UI** | **Draw → Lasso Select** (`LassoSelect`, including **More Commands**) |

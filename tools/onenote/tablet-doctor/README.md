@@ -1,17 +1,25 @@
-# Tablet Doctor
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Tablet Doctor
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Entry Point](src/TabletDoctor.cs) · [Checks](src/Diagnostics.cs) · [Window](src/DoctorForm.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**Windows · .NET Framework 4.5+ · Offline & Read-Only · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`) Suite Utility** · **Custom Diagnostic Application** · Windows · `.NET Framework 4.5+` · Offline & Read-Only · `v1.0.0`
 
 Check installed launchers, pen settings and visible OneNote controls.
 
 ![Open Tablet Doctor, review a missing slot and copy a report without personal paths.](assets/illustration.svg)
 
+## Rendered application window
+
+Actual Windows Forms interface rendered by `DoctorForm` (`Tablet Doctor.exe`):
+
+![Actual Tablet Doctor window showing 15 passed checks and 1 not checked View control](assets/rendered-view.png)
+
 ## Quick reference
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** + Suite Install Folder |
+| **Tool origin** | **Custom Suite Diagnostic GUI & CLI** |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Tablet Doctor.exe` *(runs directly from Explorer or Downloads)* |
 | **Package type** | Installer ZIP + Standalone EXE (`Tablet-Doctor.exe`) |
 | **Behavior** | Read-only, offline; never modifies files, activates commands, or opens `.cfg` exports |

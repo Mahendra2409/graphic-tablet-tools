@@ -1,8 +1,8 @@
-# Eraser
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Eraser
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/Eraser.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **OneNote Ribbon Tool (`Draw → Eraser`)** · Windows · `v1.0.0`
 
 Select the current eraser and keep it selected on repeated presses.
 
@@ -12,6 +12,8 @@ Select the current eraser and keep it selected on repeated presses.
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Native OneNote Ribbon Command** (uses OneNote's `Draw → Eraser` icon) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Eraser.exe` |
 | **Package type** | Installer ZIP + Standalone EXE |
 | **Target UI** | **Draw → Pens gallery** (`Eraser` fixed tool) |
@@ -38,7 +40,7 @@ Select the current eraser and keep it selected on repeated presses.
 
 ### Eraser vs Pen/Eraser
 
-| Current state | `Eraser.exe` | `Pen-Eraser.exe` |
+| Current state | <img src="assets/icon.png" width="20" align="absmiddle" alt=""> `Eraser.exe` | <img src="../pen-eraser/assets/icon.png" width="20" align="absmiddle" alt=""> `Pen-Eraser.exe` |
 |---|---|---|
 | **Drawing with a pen** | Select eraser & save slot | Select eraser & save slot |
 | **Already erasing** | **Stay in eraser mode** | Return to saved pen slot |

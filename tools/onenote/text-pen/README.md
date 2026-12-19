@@ -1,8 +1,8 @@
-# Text Pen
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Text Pen
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/TextPen.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **OneNote Ribbon Tool (`Draw → Text Pen`)** · Windows · `v1.0.0`
 
 Select the built-in Text Pen for handwriting that converts to text.
 
@@ -12,6 +12,8 @@ Select the built-in Text Pen for handwriting that converts to text.
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Native OneNote Ribbon Command** (mirrors OneNote's Pen + `A` Ink-to-Text icon) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Text Pen.exe` |
 | **Package type** | Installer ZIP + Standalone EXE (save `Text-Pen.exe` as `Text Pen.exe`) |
 | **Target UI** | **Draw → Pens gallery** (`Text Pen` fixed tool) |

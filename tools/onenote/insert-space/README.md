@@ -1,8 +1,8 @@
-# Insert Space
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Insert Space
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/InsertSpace.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **OneNote Ribbon Tool (`Draw → Insert Space`)** · Windows · `v1.0.0`
 
 Activate Insert Space to adjust the gap between notes.
 
@@ -12,6 +12,8 @@ Activate Insert Space to adjust the gap between notes.
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Native OneNote Ribbon Command** (mirrors OneNote's split-gap arrows icon) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Insert Space.exe` |
 | **Package type** | Installer ZIP + Standalone EXE (save `Insert-Space.exe` as `Insert Space.exe`) |
 | **Target UI** | **Draw → Insert Space** (`PenInsertSpace`, including **More Commands**) |

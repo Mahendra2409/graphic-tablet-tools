@@ -1,8 +1,8 @@
-# Zoom 100
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Zoom 100
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/Zoom100.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **OneNote Ribbon Tool (`View → Zoom → 100%`)** · Windows · `v1.0.0`
 
 Set the current page zoom to 100%.
 
@@ -12,6 +12,8 @@ Set the current page zoom to 100%.
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Native OneNote Ribbon Command** (mirrors OneNote's View `100%` zoom icon) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Zoom 100.exe` |
 | **Package type** | Installer ZIP + Standalone EXE (save `Zoom-100.exe` as `Zoom 100.exe`) |
 | **Target UI** | **View → 100%** (`ZoomCurrent100`, including **More Commands**) |

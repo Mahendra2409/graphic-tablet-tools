@@ -1,8 +1,8 @@
-# Panning Hand
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Panning Hand
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/PanningHand.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **OneNote Ribbon Tool (`Draw → Panning Hand`)** · Windows · `v1.0.0`
 
 Activate the hand tool to drag the page without drawing.
 
@@ -12,6 +12,8 @@ Activate the hand tool to drag the page without drawing.
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Native OneNote Ribbon Command** (mirrors OneNote's open-hand icon) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Panning Hand.exe` |
 | **Package type** | Installer ZIP + Standalone EXE (save `Panning-Hand.exe` as `Panning Hand.exe`) |
 | **Target UI** | **Draw → Panning Hand** (`PanningHand`, including **More Commands**) |

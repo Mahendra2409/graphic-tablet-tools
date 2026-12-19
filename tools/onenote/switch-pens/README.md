@@ -1,17 +1,23 @@
-# Switch Pens
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Switch Pens
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/SwitchPens.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **Custom Two-Slot Toggle** *(reads `Pair.txt`)* · Windows · `v1.0.0`
 
 Alternate between two slots configured in Pair.txt.
 
 ![Slot 1 active then Pair.txt = 1 3 then Next press selects slot 3](assets/illustration.svg)
 
+## Pair toggle demo
+
+![Animated demo showing Switch Pens alternating between Pair.txt slots 1 and 3](assets/switch-pens-toggle.gif)
+
 ## Quick reference
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Custom Suite Toggle** (driven by `Pair.txt`) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Switch Pens.exe` + `Pair.txt` |
 | **Package type** | Installer ZIP only (bundles default `Pair.txt`) |
 | **Target UI** | **Draw → Pens gallery** (two configured slots) |

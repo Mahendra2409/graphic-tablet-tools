@@ -2,13 +2,13 @@
 
 [Docs Index](README.md) · [Install Suite](installation.md) · [Example H1060P Layout](../configs/huion-h1060p/example-onenote/README.md) · [Troubleshooting](troubleshooting.md)
 
-![Huion tablet, stylus barrel buttons, driver Run Program target row, and backup shield](assets/tablet-setup-visual.png)
+![Three-step Huion setup workflow: export binary .cfg backup, bind Run Program to an installed OneNote launcher with blank arguments, and test in desktop OneNote](assets/tablet-setup-visual.png)
 
 These steps use **HuionTablet V15** (process `HuionTablet` or `HuionTabletCore`). Other drivers and Huion versions work similarly if they can run a Windows `.exe` with blank arguments. See [Huion’s driver guide](https://support.huion.com/en/support/solutions/articles/44002356041).
 
 > **Important distinctions before you start:**
 > - **`.cfg` vs `.json`:** HuionTablet exports and imports **binary `.cfg`** files only. The `profile.json` and `keymap.json` files in [`configs/`](../configs) generate documentation diagrams—renaming a `.json` file to `.cfg` will not work.
-> - **Huion Quick Menu vs `Pen Menu.exe`:** Huion **Quick Menu** is the driver's built-in 6-tile popup configured inside HuionTablet. **`Pen Menu.exe`** is this suite's 6-slot radial hover wheel for your first six editable OneNote pens. They work independently.
+> - <img src="assets/icon-quick-menu.png" width="18" align="absmiddle" alt=""> **Huion Quick Menu** vs <img src="../tools/onenote/pen-menu/assets/icon.png" width="18" align="absmiddle" alt=""> **`Pen Menu.exe`:** Huion **Quick Menu** is the driver's built-in 6-tile popup configured inside HuionTablet. **`Pen Menu.exe`** is this suite's custom 6-slot radial hover wheel for your first six editable OneNote pens ([see rendered wheel](../tools/onenote/pen-menu/README.md#rendered-wheel-view)). They work independently.
 
 ## 1. Back up your profile
 
@@ -36,7 +36,7 @@ flowchart LR
    - For a suite launcher: choose **Run Program → Browse**, select the installed `.exe` (for example, `C:\GraphicTabletTools\OneNote\Slots\Slot 01.exe`), leave **Arguments** empty, and confirm.
    - For standard shortcuts (Undo, Redo, Copy, Paste): choose **Keyboard Key**.
 3. **Assign Stylus Buttons & Quick Menu (optional).** Open **Digital Pen**, select a barrel button, and assign **Quick Menu** (or another action). Edit each of the 6 Quick Menu tiles separately with **Run Program** or **Keyboard Key**. To open the suite's radial pen selector instead, bind **Run Program** directly to `C:\GraphicTabletTools\OneNote\Pen Menu.exe`.
-4. **Verify live in OneNote.** Focus a blank editable desktop OneNote page, press each button, and compare with its [tool guide](../README.md#tool-catalog).
+4. **Verify live in OneNote.** Focus a blank editable desktop OneNote page, press each button, and compare with its [OneNote tool guide](../README.md#onenote-tool-catalog).
 
 ## 3. Restore or move to another PC
 

@@ -22,7 +22,7 @@
 | **Standalone EXE** | Updating one single-EXE tool | One executable (`Tablet Doctor.exe` can also run from Downloads) | [Standalone EXE](#standalone-exe) |
 | **Build from source** | Contributors & local builds | Compiles C# sources directly via `.NET Framework 4.x` `csc.exe` | [Build from source](#build-from-source) |
 
-**Suite v1.1.0 downloads:** [onenote-suite-v1.1.0.zip](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.1.0/onenote-suite-v1.1.0.zip) · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.1.0/onenote-suite-v1.1.0.zip.sha256) — or browse individual tool downloads in the [Tool Catalog](../README.md#tool-catalog).
+**Suite v1.1.0 downloads:** [onenote-suite-v1.1.0.zip](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.1.0/onenote-suite-v1.1.0.zip) · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.1.0/onenote-suite-v1.1.0.zip.sha256) — or browse individual OneNote tool downloads in the [OneNote Tool Catalog](../README.md#onenote-tool-catalog).
 
 ```mermaid
 flowchart LR
@@ -73,17 +73,20 @@ The installer ([`install-files.ps1`](../scripts/install-files.ps1)) verifies eve
 
 1. Verify the `.exe` against its `.exe.sha256` file using the PowerShell check above.
 2. GitHub asset filenames use hyphens (for example, `Pen-Menu.exe` or `Tablet-Doctor.exe`). Save the file under its **exact installed filename** inside `C:\GraphicTabletTools\OneNote` so existing driver bindings stay valid:
-   - `Pen-Menu.exe` → `Pen Menu.exe`
-   - `Lasso-Select.exe` → `Lasso Select.exe`
-   - `Select-and-Type.exe` → `Select and Type.exe`
-   - `Panning-Hand.exe` → `Panning Hand.exe`
-   - `Insert-Space.exe` → `Insert Space.exe`
-   - `Zoom-100.exe` → `Zoom 100.exe`
-   - `Text-Pen.exe` → `Text Pen.exe`
-   - `Laser-Pointer.exe` → `Laser Pointer.exe`
-   - `Tablet-Doctor.exe` → `Tablet Doctor.exe` (can also run directly from Downloads)
-   - `Eraser.exe` → `Eraser.exe`
-   - `Pen-Eraser.exe` → `Pen-Eraser.exe` *(keeps its hyphen)*
+
+   | Icon | GitHub asset | Save as (installed path) | Notes |
+   |---|---|---|---|
+   | <img src="../tools/onenote/pen-menu/assets/icon.png" width="24" alt=""> | `Pen-Menu.exe` | `Pen Menu.exe` | Custom radial wheel |
+   | <img src="../tools/onenote/eraser/assets/icon.png" width="24" alt=""> | `Eraser.exe` | `Eraser.exe` | OneNote Draw → Eraser |
+   | <img src="../tools/onenote/pen-eraser/assets/icon.png" width="24" alt=""> | `Pen-Eraser.exe` | `Pen-Eraser.exe` | *Keeps its hyphen* |
+   | <img src="../tools/onenote/lasso-select/assets/icon.png" width="24" alt=""> | `Lasso-Select.exe` | `Lasso Select.exe` | OneNote Draw → Lasso Select |
+   | <img src="../tools/onenote/select-and-type/assets/icon.png" width="24" alt=""> | `Select-and-Type.exe` | `Select and Type.exe` | OneNote Draw → Select &amp; Type |
+   | <img src="../tools/onenote/panning-hand/assets/icon.png" width="24" alt=""> | `Panning-Hand.exe` | `Panning Hand.exe` | OneNote Draw → Panning Hand |
+   | <img src="../tools/onenote/insert-space/assets/icon.png" width="24" alt=""> | `Insert-Space.exe` | `Insert Space.exe` | OneNote Draw → Insert Space |
+   | <img src="../tools/onenote/zoom-100/assets/icon.png" width="24" alt=""> | `Zoom-100.exe` | `Zoom 100.exe` | OneNote View → 100% |
+   | <img src="../tools/onenote/text-pen/assets/icon.png" width="24" alt=""> | `Text-Pen.exe` | `Text Pen.exe` | OneNote Draw → Text Pen |
+   | <img src="../tools/onenote/laser-pointer/assets/icon.png" width="24" alt=""> | `Laser-Pointer.exe` | `Laser Pointer.exe` | OneNote Draw → Laser Pointer |
+   | <img src="../tools/onenote/tablet-doctor/assets/icon.png" width="24" alt=""> | `Tablet-Doctor.exe` | `Tablet Doctor.exe` | Can also run from Downloads |
 
 ## Build from source
 

@@ -1,17 +1,25 @@
-# Pen Slots
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Pen Slots
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/PenSlot.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **Custom Positional Selectors** *(7 EXEs matching editable Pens gallery slots)* · Windows · `v1.0.0`
 
 Select an editable Draw tool by its current position.
 
 ![Draw gallery then Run Slot 03.exe then Third editable tool](assets/illustration.svg)
 
+## Left-to-right gallery numbering
+
+`Pen Slots` counts only **editable** tools in OneNote's Draw gallery (pens, highlighters, fountain pens, brush pens, pencils) and automatically skips fixed tools (**Eraser**, **Text Pen**, **Laser Pointer**):
+
+![Animated demo showing Slot 01, Slot 03, and Slot 04 skipping fixed tools in OneNote Draw](assets/pen-slots-order.gif)
+
 ## Quick reference
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Custom Suite Launchers** (7 filename-driven executables) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Slots\Slot 01.exe` – `Slot 07.exe` |
 | **Package type** | Installer ZIP only (`7` numbered executables) |
 | **Target UI** | **Draw → Pens gallery** (editable slots `1..N`, left to right) |

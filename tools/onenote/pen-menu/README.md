@@ -1,17 +1,29 @@
-# Pen Menu
+# <img src="assets/icon.png" width="36" align="absmiddle" alt=""> Pen Menu
 
 [All Tools](../../../README.md) · [OneNote Suite](../README.md) · [Source](src/PenMenu.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-**OneNote desktop (`ONENOTE.EXE`) · Windows · v1.0.0**
+> **Microsoft OneNote Desktop (`ONENOTE.EXE`)** · **Custom Radial Wheel Overlay** *(not a built-in OneNote button)* · Windows · `v1.0.0`
 
 Choose one of the first six editable tools by hovering over a wheel.
 
 ![Six slots in counterclockwise order from the top. Hover for 72 ms.](assets/illustration.svg)
 
+## Rendered wheel view
+
+Actual output from `PenPalette.Render` in [`PenMenu.cs`](src/PenMenu.cs) over a OneNote canvas, alongside the `"Show pen tools"` fallback shown when no editable pens are exposed:
+
+![Actual rendered Pen Menu wheel over OneNote canvas and empty-gallery fallback](assets/rendered-view.png)
+
+## Hover interaction demo
+
+![Animated demo showing key press, hover into Sector 2 for 72 ms, and pen selection](assets/pen-menu-hover.gif)
+
 ## Quick reference
 
 | Property | Value |
 |---|---|
+| **Target application** | **Microsoft OneNote Desktop (`ONENOTE.EXE`)** |
+| **Tool origin** | **Custom Suite UI** (DPI-scaled `WS_POPUP` layered overlay) |
 | **Installed path** | `C:\GraphicTabletTools\OneNote\Pen Menu.exe` |
 | **Package type** | Installer ZIP + Standalone EXE (save `Pen-Menu.exe` as `Pen Menu.exe`) |
 | **Target UI** | **Draw → Pens gallery** (first `6` editable slots) |

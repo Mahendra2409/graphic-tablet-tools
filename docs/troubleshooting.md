@@ -2,7 +2,7 @@
 
 [Docs Index](README.md) · [Tablet Doctor](../tools/onenote/tablet-doctor/README.md) · [Huion Setup](tablet-setup.md) · [Acceptance Tests](../tests/README.md)
 
-![Tablet Doctor diagnostic pulse, status rows, and privacy-safe clipboard report](assets/diagnostics-visual.png)
+![Tablet Doctor diagnostic overview: offline summary counts, Pass/Review/Not checked rows, and redacted clipboard report](assets/diagnostics-visual.png)
 
 ## Quick triage
 
@@ -37,7 +37,7 @@ flowchart TD
 | **Switch Pens does nothing** | `Pair.txt` is missing, unreadable, invalid, or either slot number does not exist/is disabled in Draw. | Open `Pair.txt` beside `Switch Pens.exe`, enter two distinct positive slot numbers (e.g. `1 3`), verify both slots exist in Draw, and save. |
 | **Pen/Eraser returns to Slot 1 instead of previous pen** | No saved slot existed for that window (`-LastPen.txt` in `%TEMP%`), or the previously saved slot was deleted from Draw. | Select any editable pen once to record its slot for that window; if removed, Pen/Eraser intentionally falls back to Slot 1. |
 
-### Pen Menu wheel
+### <img src="../tools/onenote/pen-menu/assets/icon.png" width="20" align="absmiddle" alt=""> Pen Menu wheel
 
 | Symptom | Cause | Fix |
 |---|---|---|
