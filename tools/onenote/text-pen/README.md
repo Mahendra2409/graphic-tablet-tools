@@ -2,7 +2,7 @@
 
 Write by hand and let OneNote convert your writing to text.
 
-![OneNote Draw tab with Text Pen outlined in blue.](../../../docs/assets/onenote/text-pen.svg)
+![OneNote converts a handwritten word to typed text with Text Pen active.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
 
@@ -14,18 +14,13 @@ Leave arguments blank. Keep desktop OneNote in front.
 
 ## Write as text
 
+![OneNote Draw tab with Text Pen outlined in blue.](../../../docs/assets/onenote/text-pen.svg)
+
 1. Check that **Text Pen** is available in **Draw** and handwriting recognition is enabled.
 2. Press the button and handwrite a word in a blank area. Pause for OneNote to convert it.
 3. Select an editable pen to resume ordinary ink.
 
 OneNote performs recognition. The launcher cannot enable a missing or disabled Text Pen. This fixed tool is excluded from [Pen Slots](../../../docs/pen-slots.md).
-
-<details>
-<summary>Illustrated example</summary>
-
-![OneNote converts a handwritten word to typed text with Text Pen active.](assets/illustration.svg)
-
-</details>
 
 <a id="install-and-assign-v100"></a>
 

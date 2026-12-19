@@ -2,7 +2,7 @@
 
 Stop drawing so you can select objects or type.
 
-![OneNote Draw tab with Select outlined in blue.](../../../docs/assets/onenote/select-and-type.svg)
+![After switching from drawing to selection, clicking the page places a text cursor.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
 
@@ -14,18 +14,13 @@ Leave arguments blank. Keep desktop OneNote in front.
 
 ## Type or select an object
 
+![OneNote Draw tab with Select outlined in blue.](../../../docs/assets/onenote/select-and-type.svg)
+
 1. Press the button to activate **Draw → Select** (Select Objects or Type Text).
 2. Click a blank space to type with your keyboard, or click an object to select it.
 3. Choose a pen to resume drawing.
 
 **Missing Select?** Widen the window or check **Draw → More Commands**.
-
-<details>
-<summary>Illustrated example</summary>
-
-![After switching from drawing to selection, clicking the page places a text cursor.](assets/illustration.svg)
-
-</details>
 
 <a id="install-and-assign-v100"></a>
 

@@ -2,7 +2,7 @@
 
 Drag to add or remove space between notes.
 
-![OneNote Draw tab with Insert Space outlined in blue.](../../../docs/assets/onenote/insert-space.svg)
+![Dragging down between two blocks of notes increases the gap.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
 
@@ -14,18 +14,13 @@ Leave arguments blank. Keep desktop OneNote in front.
 
 ## Adjust a gap
 
+![OneNote Draw tab with Insert Space outlined in blue.](../../../docs/assets/onenote/insert-space.svg)
+
 1. Open an editable page with two blocks of notes. Press the button to activate **Draw → Insert Space**.
 2. Place the pointer between the blocks. Drag down to add space or up to reduce it.
 3. Release the pen and check both blocks. Use **Undo** to reverse the change.
 
 In a narrow window, look under **Draw → More Commands**. Check that the page allows editing if the command is disabled.
-
-<details>
-<summary>Illustrated example</summary>
-
-![Dragging down between two blocks of notes increases the gap.](assets/illustration.svg)
-
-</details>
 
 <a id="install-and-assign-v100"></a>
 

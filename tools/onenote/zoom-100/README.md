@@ -2,7 +2,7 @@
 
 Return the current page to 100% zoom.
 
-![OneNote View tab with 100% outlined in blue.](../../../docs/assets/onenote/zoom-100.svg)
+![One press returns the current page to 100% zoom.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
 
@@ -14,6 +14,8 @@ Leave arguments blank. Keep desktop OneNote in front.
 
 ## Reset the zoom
 
+[Locate the 100% command on the View tab](../../../docs/assets/onenote/zoom-100.svg)
+
 1. Zoom in or out, then press the button.
 2. Check the zoom value on **View**. It should read **100%**. Pressing again keeps that zoom.
 
@@ -22,13 +24,6 @@ Leave arguments blank. Keep desktop OneNote in front.
 The [210% example](../../../docs/assets/onenote/view-210.png) and the [100% example](../../../docs/assets/onenote/view.png) come from separate captures. Read the percentage **above** the button to check the result. The button itself always says **100%**.
 
 **Missing 100%?** Widen OneNote or check **View → More Commands**. The shortcut tries to restore the previous tab.
-
-<details>
-<summary>Illustrated example</summary>
-
-![One press returns the current page to 100% zoom.](assets/illustration.svg)
-
-</details>
 
 <a id="install-and-assign-v100"></a>
 

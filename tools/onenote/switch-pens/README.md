@@ -2,7 +2,7 @@
 
 Alternate between two Pen Slots with one button.
 
-![Pen Slot 01 is gray and Pen Slot 03 is orange in this Draw tab.](../../../docs/assets/onenote/order.svg)
+![With Pair.txt set to 1 3, pressing the key on Pen Slot 01 selects Pen Slot 03.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
 
@@ -14,6 +14,8 @@ Leave arguments blank. Keep desktop OneNote in front.
 
 ## Choose two pens
 
+![Pen Slot 01 is gray and Pen Slot 03 is orange in this Draw tab.](../../../docs/assets/onenote/order.svg)
+
 1. Open `Pair.txt` beside `Switch Pens.exe`. The [default pair](defaults/Pair.txt) is `1 3`.
 2. Enter two different positive [Pen Slot numbers](../../../docs/pen-slots.md) separated by a space and save. Commas, tabs and line breaks also work.
 3. Press the button. With `1 3`, Pen Slot 01 switches to 03. Any other starting tool switches to 01.
@@ -23,11 +25,9 @@ Leave arguments blank. Keep desktop OneNote in front.
 **Nothing happens?** Both positions must exist and be enabled. The default pair needs at least three editable pens or highlighters. The launcher reads `Pair.txt` on every press. Updates preserve it.
 
 <details>
-<summary>Watch the same pair with a different pen order</summary>
+<summary>Watch the blue and red pens alternate</summary>
 
-In this gallery, positions 01 and 03 hold blue and red. The same `1 3` setting still skips position 02.
-
-![With Pair.txt set to 1 3, pressing the key on Pen Slot 01 selects Pen Slot 03.](assets/illustration.svg)
+As in the opening illustration, positions 01 and 03 hold blue and red. The same `1 3` setting still skips position 02.
 
 ![The default pair alternates between slots 1 and 3.](assets/switch-pens-toggle.gif)
 

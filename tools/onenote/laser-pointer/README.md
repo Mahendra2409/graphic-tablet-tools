@@ -2,7 +2,7 @@
 
 Point or draw temporary marks that fade.
 
-![OneNote Draw tab with Laser Pointer outlined in blue.](../../../docs/assets/onenote/laser-pointer.svg)
+![A temporary mark highlights a detail and then fades.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
 
@@ -14,18 +14,13 @@ Leave arguments blank. Keep desktop OneNote in front.
 
 ## Highlight a detail
 
+![OneNote Draw tab with Laser Pointer outlined in blue.](../../../docs/assets/onenote/laser-pointer.svg)
+
 1. Check that **Laser Pointer** is available in **Draw**. Press the button to select it.
 2. Circle a detail on the page and wait for the mark to fade.
 3. Select an editable pen for permanent ink.
 
 OneNote controls the appearance and duration of the effect. Laser Pointer is excluded from [Pen Slots](../../../docs/pen-slots.md).
-
-<details>
-<summary>Illustrated example</summary>
-
-![A temporary mark highlights a detail and then fades.](assets/illustration.svg)
-
-</details>
 
 <a id="install-and-assign-v100"></a>
 

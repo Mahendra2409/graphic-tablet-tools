@@ -2,7 +2,7 @@
 
 Select the eraser and keep it active on repeated presses.
 
-![OneNote Draw tab with Eraser outlined in blue.](../../../docs/assets/onenote/eraser.svg)
+![The first press activates Eraser and the second keeps it active.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
 
@@ -14,17 +14,12 @@ Leave arguments blank. Keep desktop OneNote in front.
 
 ## Erase a stroke
 
+![OneNote Draw tab with Eraser outlined in blue.](../../../docs/assets/onenote/eraser.svg)
+
 1. On **Draw**, choose the eraser type and size. Select a pen and draw a test stroke.
 2. Press the button and erase the stroke. A second press keeps the eraser active.
 
 **Want to switch back?** Select a pen or assign [Pen ↔ Eraser](../pen-eraser/README.md) to alternate with one button.
-
-<details>
-<summary>Illustrated example</summary>
-
-![The first press activates Eraser and the second keeps it active.](assets/illustration.svg)
-
-</details>
 
 <a id="install-and-assign-v100"></a>
 

@@ -2,9 +2,7 @@
 
 Hover over a wheel to choose from the first six Pen Slots.
 
-<a id="rendered-wheel-view"></a>
-
-![Radial Pen Menu showing the second pen highlighted and the empty menu message.](assets/rendered-view.png)
+![The wheel starts at Pen Slot 01 at the top and continues counterclockwise to Pen Slot 06.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
 
@@ -24,13 +22,15 @@ Move back to the center to clear the highlight. Press again to cancel. The wheel
 
 ## Missing pens or unexpected colors
 
+<a id="rendered-wheel-view"></a>
+
+![Radial Pen Menu showing the second pen highlighted and the empty menu message.](assets/rendered-view.png)
+
 - **Show pen tools** · Expand **Draw** and try again. An empty wheel closes after 1.5 seconds. Use [Pen Slots](../pen-slots/README.md) for position 07 or higher.
 - **Unexpected color** · The wheel uses English labels and available OneNote 16 settings. Unknown colors appear slate gray.
 
 <details>
-<summary>Illustrated example and animation</summary>
-
-![The wheel starts at Pen Slot 01 at the top and continues counterclockwise to Pen Slot 06.](assets/illustration.svg)
+<summary>Watch two hover selections</summary>
 
 ![Hovering in the upper-left sector selects the second pen.](assets/pen-menu-hover.gif)
 

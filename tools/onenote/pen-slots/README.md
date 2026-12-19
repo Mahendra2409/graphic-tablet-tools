@@ -2,7 +2,7 @@
 
 Select a pen or highlighter by its position on the Draw tab.
 
-![The seven numbered Pen Slots on Draw exclude Eraser, Text Pen and Laser Pointer.](../../../docs/assets/onenote/order.svg)
+![Skip Eraser, count the editable pens from the left and run Pen Slot 03.exe to select the highlighter shown in third place.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to the matching file under `Slots`. The first editable pen uses this default path.
 
@@ -16,8 +16,10 @@ Leave arguments blank. The number in the filename tells the launcher which posit
 
 ## Pen order in OneNote
 
+![The seven numbered Pen Slots on Draw exclude Eraser, Text Pen and Laser Pointer.](../../../docs/assets/onenote/order.svg)
+
 1. On **Draw**, count editable pens and highlighters from the left. Skip Eraser, Text Pen and Laser Pointer.
-2. Assign the matching file from `Slots`. The new build provides `Pen Slot 01.exe` through `Pen Slot 07.exe`. For example, the orange pen in this screenshot is third, so choose `Pen Slot 03.exe`.
+2. Assign the matching file from `Slots`. The new build provides `Pen Slot 01.exe` through `Pen Slot 07.exe`. Here, `Pen Slot 03.exe` selects orange. In the opening illustration, the same position holds a highlighter.
 3. Press the button. Pressing again keeps that pen selected.
 
 **Wrong pen?** [Check the order](../../../docs/pen-slots.md). Moving a pen changes its Pen Slot. A missing or disabled position leaves the selection unchanged.
@@ -36,10 +38,6 @@ Leave arguments blank. The number in the filename tells the launcher which posit
 Swap the orange and red pens on **Draw**. The same button now selects red because it still runs `Pen Slot 03.exe`.
 
 ![Pen Slot 03 selects orange before the swap and red afterwards.](../../../docs/assets/onenote/reorder.svg)
-
-A highlighter can also occupy position 03. The eraser never counts toward the number.
-
-![In a different gallery, the third editable tool is a highlighter.](assets/illustration.svg)
 
 </details>
 

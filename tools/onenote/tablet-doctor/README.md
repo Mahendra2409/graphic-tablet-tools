@@ -2,11 +2,7 @@
 
 Check installed files, pen settings and visible OneNote controls.
 
-<a id="example-report"></a>
-
-![Example Tablet Doctor window with 18 matching launchers and seven Pen Slots.](assets/rendered-view.png)
-
-This example shows suite **1.1.0**. Check the counts against your installation using the Doctor that came with your build.
+![Tablet Doctor flags a missing slot and offers to copy the report.](assets/illustration.svg)
 
 **Open in File Explorer** · Requires .NET Framework 4.5 or later.
 
@@ -20,6 +16,12 @@ C:\GraphicTabletTools\OneNote\Tablet Doctor.exe
 2. File checks work with OneNote closed. For live checks, expand **Draw** and click **Run diagnostics**. Repeat on **View** to check 100% zoom. Doctor uses the first desktop OneNote window it finds.
 
 ## Read the results
+
+<a id="example-report"></a>
+
+![Example Tablet Doctor window with 18 matching launchers and seven Pen Slots.](assets/rendered-view.png)
+
+The window above shows a complete installation of suite **1.1.0**. The opening illustration shows a different example with one missing Pen Slot. Check the counts against your installation using the Doctor that came with your build.
 
 **Seven missing files?** Use the Tablet Doctor that came with your suite. The current build checks `Slots\Pen Slot 01.exe` through `Slots\Pen Slot 07.exe`. The older published version expects the previous filenames. Mixing the two builds can flag working shortcuts as missing. [Compare filenames](../../../docs/migration.md#pen-slot-filenames).
 
@@ -45,13 +47,6 @@ From PowerShell in the installed folder, run the first command for the default i
 ```
 
 Exit codes are `0` for no Review rows, `1` for at least one Review and `2` for invalid arguments. **Not checked** rows count separately.
-
-<details>
-<summary>Illustrated example</summary>
-
-![Tablet Doctor flags a missing slot and offers to copy the report.](assets/illustration.svg)
-
-</details>
 
 ## Download v1.0.0
 

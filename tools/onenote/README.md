@@ -25,11 +25,11 @@ On **Draw**, skip Eraser, Text Pen and Laser Pointer when [counting Pen Slots](.
 
 | Guide | Where it works | Preview |
 |---|---|---|
-| <img src="pen-slots/assets/icon.png" width="28" alt=""> [Pen Slots](pen-slots/README.md) | Draw → Pens (editable positions) | [Swap two pens](../../docs/pen-slots.md#what-happens-if-i-reorder-my-pens) |
-| <img src="pen-menu/assets/icon.png" width="28" alt=""> [Radial Pen Menu](pen-menu/README.md) | Draw → Pens (Pen Slots 01–06) | [Rendered wheel](pen-menu/assets/rendered-view.png) · [Hover GIF](pen-menu/assets/pen-menu-hover.gif) |
-| <img src="switch-pens/assets/icon.png" width="28" alt=""> [Switch Between Two Pens](switch-pens/README.md) | Draw → Pens (two positions in `Pair.txt`) | [Toggle GIF](switch-pens/assets/switch-pens-toggle.gif) |
+| <img src="pen-slots/assets/icon.png" width="28" alt=""> [Pen Slots](pen-slots/README.md) | Draw → Pens (editable positions) | [Walkthrough](pen-slots/assets/illustration.svg) · [Swap two pens](../../docs/pen-slots.md#what-happens-if-i-reorder-my-pens) |
+| <img src="pen-menu/assets/icon.png" width="28" alt=""> [Radial Pen Menu](pen-menu/README.md) | Draw → Pens (Pen Slots 01–06) | [Walkthrough](pen-menu/assets/illustration.svg) · [Rendered wheel](pen-menu/assets/rendered-view.png) · [Hover GIF](pen-menu/assets/pen-menu-hover.gif) |
+| <img src="switch-pens/assets/icon.png" width="28" alt=""> [Switch Between Two Pens](switch-pens/README.md) | Draw → Pens (two positions in `Pair.txt`) | [Walkthrough](switch-pens/assets/illustration.svg) · [Toggle GIF](switch-pens/assets/switch-pens-toggle.gif) |
 | <img src="eraser/assets/icon.png" width="28" alt=""> [Eraser](eraser/README.md) | Draw → Eraser | [Walkthrough](eraser/assets/illustration.svg) |
-| <img src="pen-eraser/assets/icon.png" width="28" alt=""> [Pen ↔ Eraser](pen-eraser/README.md) | Draw → Pens and Eraser | [Toggle GIF](pen-eraser/assets/pen-eraser-toggle.gif) |
+| <img src="pen-eraser/assets/icon.png" width="28" alt=""> [Pen ↔ Eraser](pen-eraser/README.md) | Draw → Pens and Eraser | [Walkthrough](pen-eraser/assets/illustration.svg) · [Toggle GIF](pen-eraser/assets/pen-eraser-toggle.gif) |
 | <img src="lasso-select/assets/icon.png" width="28" alt=""> [Lasso Select](lasso-select/README.md) | Draw → Lasso Select | [Walkthrough](lasso-select/assets/illustration.svg) |
 | <img src="select-and-type/assets/icon.png" width="28" alt=""> [Select and Type](select-and-type/README.md) | Draw → Select | [Walkthrough](select-and-type/assets/illustration.svg) |
 | <img src="panning-hand/assets/icon.png" width="28" alt=""> [Panning Hand](panning-hand/README.md) | Draw → Panning Hand | [Walkthrough](panning-hand/assets/illustration.svg) |
@@ -37,7 +37,7 @@ On **Draw**, skip Eraser, Text Pen and Laser Pointer when [counting Pen Slots](.
 | <img src="zoom-100/assets/icon.png" width="28" alt=""> [Reset Zoom to 100%](zoom-100/README.md) | View → Zoom → 100% | [Walkthrough](zoom-100/assets/illustration.svg) |
 | <img src="text-pen/assets/icon.png" width="28" alt=""> [Text Pen](text-pen/README.md) | Draw → Text Pen | [Walkthrough](text-pen/assets/illustration.svg) |
 | <img src="laser-pointer/assets/icon.png" width="28" alt=""> [Laser Pointer](laser-pointer/README.md) | Draw → Laser Pointer | [Walkthrough](laser-pointer/assets/illustration.svg) |
-| <img src="tablet-doctor/assets/icon.png" width="28" alt=""> [Tablet Doctor](tablet-doctor/README.md) | Installed files and visible ribbon controls | [Rendered window](tablet-doctor/assets/rendered-view.png) |
+| <img src="tablet-doctor/assets/icon.png" width="28" alt=""> [Tablet Doctor](tablet-doctor/README.md) | Installed files and visible ribbon controls | [Walkthrough](tablet-doctor/assets/illustration.svg) · [Rendered window](tablet-doctor/assets/rendered-view.png) |
 
 ## Shortcut and utility previews
 

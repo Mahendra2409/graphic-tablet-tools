@@ -18,7 +18,7 @@ After changing a capture or pen icon, review the coordinates in [the renderer](.
 | Asset | Convention |
 |---|---|
 | Shortcut icon | Use the local `assets/icon.png`. Leave alt text empty when the adjacent label repeats it. |
-| Walkthrough | Use a self-contained 920 × 286 SVG with a title and text captions. Repeat essential instructions in Markdown. |
+| Walkthrough | Lead each tool guide with a self-contained 920 × 286 SVG after the opening sentence. Show the starting state, action and result in three panels. Keep the walkthrough visible, put the ribbon capture beside the steps and repeat essential instructions in Markdown. |
 | Demo | Keep animations optional. Provide a static example and describe the result in text. |
 | H1060P diagram | Edit the [layout](../configs/_layouts/huion-h1060p.json) or [example bindings](../configs/huion-h1060p/example-onenote/keymap.json). Run `.\scripts\render-tablet.ps1` and then `.\scripts\validate-manifests.ps1`. |
 

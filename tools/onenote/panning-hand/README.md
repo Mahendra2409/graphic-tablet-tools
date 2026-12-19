@@ -2,7 +2,7 @@
 
 Drag the page without drawing on it.
 
-![OneNote Draw tab with Panning Hand outlined in blue.](../../../docs/assets/onenote/panning-hand.svg)
+![Dragging the hand to the right moves the page without adding ink.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
 
@@ -14,6 +14,8 @@ Leave arguments blank. Keep desktop OneNote in front.
 
 ## Move the page
 
+![OneNote Draw tab with Panning Hand outlined in blue.](../../../docs/assets/onenote/panning-hand.svg)
+
 1. Open a page larger than the window. Press the button and drag with the pen. The page should move without adding ink.
 2. Press again to stay in hand mode. Choose a pen or [Select and Type](../select-and-type/README.md) to exit.
 
@@ -24,14 +26,6 @@ In a narrow or docked window, the launcher checks **Draw → More Commands** for
 Select **Draw → Panning Hand** directly and repeat the same drag. The launcher exits after activation. OneNote handles the drag.
 
 If both methods stutter in [Full Page View](https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/explore-full-page-view) (**F11**), try **Hide Pen Toolbar**. Repeat at the same zoom. Choose **Show Pen Toolbar** to restore it. [One user reported smoother dragging](../../../tests/README.md#recorded-results) with the toolbar hidden.
-
-
-<details>
-<summary>Illustrated example</summary>
-
-![Dragging the hand to the right moves the page without adding ink.](assets/illustration.svg)
-
-</details>
 
 <a id="install-and-assign-v100"></a>
 

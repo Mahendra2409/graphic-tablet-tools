@@ -2,7 +2,7 @@
 
 Draw a loop around the ink you want to select.
 
-![OneNote Draw tab with Lasso Select outlined in blue.](../../../docs/assets/onenote/lasso-select.svg)
+![A closed loop selects the ink inside it.](assets/illustration.svg)
 
 **[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
 
@@ -14,18 +14,13 @@ Leave arguments blank. Keep desktop OneNote in front.
 
 ## Select ink
 
+![OneNote Draw tab with Lasso Select outlined in blue.](../../../docs/assets/onenote/lasso-select.svg)
+
 1. Draw two strokes. Press the button to activate **Draw → Lasso Select**.
 2. Trace a closed loop around one stroke. Drag the selected stroke to move it.
 3. Tap outside the selection before switching pens to avoid recoloring the ink.
 
 In a narrow window, look under **Draw → More Commands**.
-
-<details>
-<summary>Illustrated example</summary>
-
-![A closed loop selects the ink inside it.](assets/illustration.svg)
-
-</details>
 
 <a id="install-and-assign-v100"></a>
 
