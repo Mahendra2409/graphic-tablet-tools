@@ -4,8 +4,8 @@ $ErrorActionPreference = 'Stop'
 $folder = Join-Path $PSScriptRoot '..\docs\assets\onenote'
 $utf8 = New-Object Text.UTF8Encoding($false)
 
-function Get-RibbonImage($name, $width, $height) {
-    $data = [IO.File]::ReadAllBytes((Join-Path $folder "$name.png"))
+function Get-RibbonImage($name, $width, $height, $source = $folder) {
+    $data = [IO.File]::ReadAllBytes((Join-Path $source "$name.png"))
     # PNG IHDR dimensions, big endian. New captures require a coordinate review.
     foreach ($offset in 16,20) {
         $size = 0
@@ -32,6 +32,56 @@ $content
         }
     } else { [IO.File]::WriteAllText($path, $svg, $utf8) }
 }
+
+# Reuse the guide icons so the overview stays in sync with the individual tools.
+function Write-IconRow($items, $left, $top, $spacing) {
+    $tools = Join-Path $PSScriptRoot '..\tools\onenote'
+    foreach ($slug in $items.Keys) {
+        $icon = Get-RibbonImage "$slug/assets/icon" 128 128 $tools
+        @"
+<g transform="translate($left $top)">
+  <g transform="translate(-24 0) scale(.375)">$icon</g>
+  <text y="70" text-anchor="middle" font-size="14" font-weight="600">$($items[$slug])</text>
+</g>
+"@
+        $left += $spacing
+    }
+}
+$commands = [ordered]@{
+    'select-and-type' = 'Select'
+    'lasso-select' = 'Lasso Select'
+    'eraser' = 'Eraser'
+    'text-pen' = 'Text Pen'
+    'laser-pointer' = 'Laser Pointer'
+    'panning-hand' = 'Panning Hand'
+    'insert-space' = 'Insert Space'
+}
+$actions = [ordered]@{
+    'pen-slots' = 'Pen Slots'
+    'pen-menu' = 'Radial Pen Menu'
+    'switch-pens' = 'Switch Between Two Pens'
+    'pen-eraser' = 'Pen &#8596; Eraser'
+}
+Write-Diagram 'catalog' 'OneNote ribbon commands, pen shortcuts and Tablet Doctor' 302 @"
+<rect x="14" y="14" width="762" height="132" rx="12" fill="#f6f8fc"/>
+<rect x="788" y="14" width="118" height="132" rx="12" fill="#f6f8fc"/>
+<g fill="#1b2433">
+  <g font-size="16" font-weight="700" fill="#7025a4">
+    <text x="36" y="40">Draw</text><text x="847" y="40" text-anchor="middle">View</text>
+  </g>
+  <path d="M36 47h41m751 0h38" stroke="#8425bb" stroke-width="3"/>
+  $(Write-IconRow $commands 71 58 108)
+  $(Write-IconRow @{ 'zoom-100' = 'Zoom 100%' } 847 58 0)
+</g>
+<rect x="14" y="158" width="713" height="130" rx="12" fill="#111e30" stroke="#22476b"/>
+<rect x="739" y="158" width="167" height="130" rx="12" fill="#101e20" stroke="#24544c"/>
+<g font-size="16" font-weight="700">
+  <text x="36" y="186" fill="#76ccff">Pen shortcuts</text>
+  <text x="822" y="186" text-anchor="middle" fill="#72e3bc">Utility</text>
+</g>
+$(Write-IconRow $actions 97 200 178)
+$(Write-IconRow @{ 'tablet-doctor' = 'Tablet Doctor' } 822 200 0)
+"@
 
 $draw = Get-RibbonImage 'draw' 1626 160
 $view = Get-RibbonImage 'view' 1377 160

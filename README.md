@@ -48,6 +48,8 @@ This [H1060P layout](configs/huion-h1060p/example-onenote/README.md) shows one w
 
 ## Available shortcuts
 
+[![Seven Draw commands, Reset Zoom on View, four pen shortcuts and the Tablet Doctor utility. Open the illustrated guides.](docs/assets/onenote/catalog.svg)](tools/onenote/README.md#illustrated-guides)
+
 Choose a shortcut for instructions and checksums, or [find it on the OneNote toolbar map](tools/onenote/README.md#onenote-toolbar-map). Each shortcut runs once and exits. A launcher is the `.exe` you assign to a button. **Pen Slots** includes seven, bringing the total to 18 launchers for 12 shortcuts.
 
 The **Installed file** column lists the current build. Published Pen Slots and Tablet Doctor downloads use the previous file layout. Use [the current build](docs/installation.md#from-source) for both.
