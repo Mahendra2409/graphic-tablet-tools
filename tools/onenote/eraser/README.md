@@ -1,55 +1,54 @@
-# Eraser
+# <img src="assets/icon.png" width="32" alt=""> Eraser
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/Eraser.cs) · [Changelog](CHANGELOG.md)
+Select the eraser and keep it active on repeated presses.
 
-Select the current eraser and keep it selected on repeated presses.
+![OneNote Draw tab with Eraser outlined in blue.](../../../docs/assets/onenote/eraser.svg)
 
-![Drawing then Press once then Press again](assets/illustration.svg)
+**[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
+
+```text
+C:\GraphicTabletTools\OneNote\Eraser.exe
+```
+
+Leave arguments blank. Keep desktop OneNote in front.
+
+## Erase a stroke
+
+1. On **Draw**, choose the eraser type and size. Select a pen and draw a test stroke.
+2. Press the button and erase the stroke. A second press keeps the eraser active.
+
+**Want to switch back?** Select a pen or assign [Pen ↔ Eraser](../pen-eraser/README.md) to alternate with one button.
+
+<details>
+<summary>Illustrated example</summary>
+
+![The first press activates Eraser and the second keeps it active.](assets/illustration.svg)
+
+</details>
+
+<a id="install-and-assign-v100"></a>
 
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-eraser%40v1.0.0/onenote-eraser-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-eraser%40v1.0.0/onenote-eraser-v1.0.0.zip.sha256)
-
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-eraser%40v1.0.0/Eraser.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-eraser%40v1.0.0/Eraser.exe.sha256)
-
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Eraser.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
-
-## Requirements
-
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
-
-You also need an eraser in the Draw gallery.
-
-## Install and assign
-
-1. Download `onenote-eraser-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Eraser.exe`.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Eraser.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
-
-## Use
-
-1. Choose your preferred eraser in OneNote.
-2. Draw a stroke with a pen, press the assigned key and erase the stroke.
-3. Press again. The eraser stays active. Select a pen directly or press [Pen/Eraser](../pen-eraser/README.md) to return.
-
-| Press | Eraser | Pen/Eraser |
+| Download | SHA-256 | After [verification](../../../docs/installation.md#verify-the-download) |
 |---|---|---|
-| While drawing | Select eraser | Select eraser |
-| While erasing | Stay in eraser mode | Return to saved slot |
-| While erasing with no saved slot | Stay in eraser mode | Try slot 1 |
+| [Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-eraser%40v1.0.0/onenote-eraser-v1.0.0.zip) | [ZIP checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-eraser%40v1.0.0/onenote-eraser-v1.0.0.zip.sha256) | [Run the installer](../../../docs/installation.md#install-a-zip) |
+| [Eraser.exe](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-eraser%40v1.0.0/Eraser.exe) | [EXE checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-eraser%40v1.0.0/Eraser.exe.sha256) | [Save as](../../../docs/installation.md#standalone-exe) `Eraser.exe` |
 
-## If the key does nothing
+[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md) · [Release notes](https://github.com/Mahendra2409/graphic-tablet-tools/releases/tag/onenote-eraser%40v1.0.0)
 
-The launcher selects the eraser type already chosen in OneNote. It does not change eraser size.
+<details>
+<summary>Source and build</summary>
 
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
+**Eraser** · Select the current eraser and keep it selected on repeated presses.
 
-## Build from the repository root
+[Entry point](src/Eraser.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+Run in PowerShell from the [repository root](../../../docs/development.md#requirements). The second command installs the build.
 
 ```powershell
 .\scripts\build.ps1 -Tool eraser
 .\scripts\install.ps1 -Tool eraser
 ```
 
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)
+</details>

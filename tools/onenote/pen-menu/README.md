@@ -1,50 +1,64 @@
-# Pen Menu
+# <img src="assets/icon.png" width="32" alt=""> Radial Pen Menu
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/PenMenu.cs) · [Changelog](CHANGELOG.md)
+Hover over a wheel to choose from the first six Pen Slots.
 
-Choose one of the first six editable tools by hovering over a wheel.
+<a id="rendered-wheel-view"></a>
 
-![Six slots in counterclockwise order from the top. Hover for 72 ms.](assets/illustration.svg)
+![Radial Pen Menu showing the second pen highlighted and the empty menu message.](assets/rendered-view.png)
+
+**[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
+
+```text
+C:\GraphicTabletTools\OneNote\Pen Menu.exe
+```
+
+Leave arguments blank. Keep desktop OneNote in front.
+
+## Choose a pen
+
+1. Add a pen on **Draw**. Hold the tip above the page and press the button.
+2. Move toward an icon. [Pen Slot 01](../../../docs/pen-slots.md) starts at the top. Positions 02–06 run counterclockwise.
+3. Hover for about **72 ms** to select. Keep the tip raised. Tapping can leave ink on the page.
+
+Move back to the center to clear the highlight. Press again to cancel. The wheel closes after six seconds.
+
+## Missing pens or unexpected colors
+
+- **Show pen tools** · Expand **Draw** and try again. An empty wheel closes after 1.5 seconds. Use [Pen Slots](../pen-slots/README.md) for position 07 or higher.
+- **Unexpected color** · The wheel uses English labels and available OneNote 16 settings. Unknown colors appear slate gray.
+
+<details>
+<summary>Illustrated example and animation</summary>
+
+![The wheel starts at Pen Slot 01 at the top and continues counterclockwise to Pen Slot 06.](assets/illustration.svg)
+
+![Hovering in the upper-left sector selects the second pen.](assets/pen-menu-hover.gif)
+
+</details>
+
+<a id="install-and-assign-v100"></a>
 
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/onenote-pen-menu-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/onenote-pen-menu-v1.0.0.zip.sha256)
+| Download | SHA-256 | After [verification](../../../docs/installation.md#verify-the-download) |
+|---|---|---|
+| [Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/onenote-pen-menu-v1.0.0.zip) | [ZIP checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/onenote-pen-menu-v1.0.0.zip.sha256) | [Run the installer](../../../docs/installation.md#install-a-zip) |
+| [Pen-Menu.exe](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/Pen-Menu.exe) | [EXE checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/Pen-Menu.exe.sha256) | [Save as](../../../docs/installation.md#standalone-exe) `Pen Menu.exe` |
 
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/Pen-Menu.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-menu%40v1.0.0/Pen-Menu.exe.sha256)
+[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md) · [Release notes](https://github.com/Mahendra2409/graphic-tablet-tools/releases/tag/onenote-pen-menu%40v1.0.0)
 
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Pen Menu.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
+<details>
+<summary>Source and build</summary>
 
-## Requirements
+**Pen Menu** · Choose one of the first six editable tools by hovering over a wheel.
 
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
+[Entry point](src/PenMenu.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-You also need at least one editable tool in Draw. The wheel uses the current English pen labels and reads OneNote 16's saved pen colors when available. It never changes those settings. Ink effects use gradient previews.
-
-## Install and assign
-
-1. Download `onenote-pen-menu-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Pen Menu.exe`.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Pen Menu.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
-
-## Use
-
-1. Hover over the page with the tip raised. Press and release the key once.
-2. Move toward an icon. Slot 1 is at the top. Slots 2 through 6 run counterclockwise. Hold the pointer there for about 72 ms to select. No click is required.
-3. Return to the center before selection to clear the highlight. Press again to dismiss the wheel. Switching apps or starting another action also cancels it.
-4. If the wheel shifts inward near a screen edge, aim at the visible icon. Starting from the center lets you select by direction.
-
-## If the key does nothing
-
-The wheel closes after six seconds. An empty wheel closes after 1.5 seconds. Missing slots cannot be selected. For slot 7 and above, use [Pen Slots](../pen-slots/README.md). When no matching saved color is available, the menu uses the pen label and falls back to gray for unknown colors. Clicks can pass through to OneNote. The Huion Quick Menu is a separate driver feature.
-
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
-
-## Build from the repository root
+Run in PowerShell from the [repository root](../../../docs/development.md#requirements). The second command installs the build.
 
 ```powershell
 .\scripts\build.ps1 -Tool pen-menu
 .\scripts\install.ps1 -Tool pen-menu
 ```
 
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)
+</details>

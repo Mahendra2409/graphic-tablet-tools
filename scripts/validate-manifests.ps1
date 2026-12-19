@@ -14,14 +14,24 @@ foreach ($m in $tools) {
     $ids[$m.id] = $m
     $guide = Get-Content -LiteralPath "$dir\README.md" -Raw -Encoding UTF8
     $log = Get-Content -LiteralPath "$dir\CHANGELOG.md" -Raw -Encoding UTF8
-    $row = "[$($m.name)](tools/onenote/$($m.slug)/README.md) | $($m.summary) | $($m.version) |"
-    if (!$m.name -or !$m.summary -or !$catalog.Contains($row) -or
-        !$guide.Contains($m.summary) -or !$guide.Contains("($($m.build.sources[0]))") -or
+    # Public labels may differ from the stable release and executable names.
+    $intro = [regex]::Match($guide, '^# <img [^>]+> (?<label>[^\r\n]+)\r?\n\r?\n(?<result>[^\r\n]+)')
+    $label = $intro.Groups['label'].Value
+    $result = $intro.Groups['result'].Value
+    $files = @($m.outputs | ForEach-Object { $_.Replace('/','\') })
+    $target = $files[0]
+    $fileCell = ([char]96).ToString() + $target + [char]96
+    if ($files.Count -gt 1) { $fileCell += ' through ' + [char]96 + $files[-1] + [char]96 }
+    $row = "[$label](tools/onenote/$($m.slug)/README.md) | $result | $fileCell | [ZIP v$($m.version)]"
+    $package = "$($m.id)-v$($m.version).zip"
+    if (!$m.name -or !$m.summary -or !$intro.Success -or !$catalog.Contains($row) -or
+        !$catalog.Contains($package) -or !$guide.Contains("C:\GraphicTabletTools\OneNote\$target") -or
+        !$guide.Contains("**$($m.name)**") -or !$guide.Contains($m.summary) -or !$guide.Contains("($($m.build.sources[0]))") -or
         !$guide.Contains("$($m.id)-v$($m.version).zip") -or !$log.Contains("## $($m.version)")) {
         throw "Manifest, guide, catalog or changelog mismatch for $($m.id)"
     }
     [xml]$art = Get-Content -LiteralPath "$dir\assets\illustration.svg" -Raw -Encoding UTF8
-    if (!$art.svg.title) { throw "Missing illustration title for $($m.id)" }
+    if ($art.svg.title -cne $label) { throw "Mismatched illustration title for $($m.id)" }
     foreach ($inputFile in ($m.build.sources + $m.build.defaults + $m.build.iconCss)) {
         if ($inputFile -and !(Test-Path -LiteralPath (Join-Path $dir $inputFile) -PathType Leaf)) {
             throw "Missing input $inputFile for $($m.id)"

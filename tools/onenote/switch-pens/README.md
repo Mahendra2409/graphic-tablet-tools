@@ -1,50 +1,60 @@
-# Switch Pens
+# <img src="assets/icon.png" width="32" alt=""> Switch Between Two Pens
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/SwitchPens.cs) · [Changelog](CHANGELOG.md)
+Alternate between two Pen Slots with one button.
 
-Alternate between two slots configured in Pair.txt.
+![Pen Slot 01 is gray and Pen Slot 03 is orange in this Draw tab.](../../../docs/assets/onenote/order.svg)
 
-![Slot 1 active then Pair.txt = 1 3 then Next press selects slot 3](assets/illustration.svg)
+**[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
+
+```text
+C:\GraphicTabletTools\OneNote\Switch Pens.exe
+```
+
+Leave arguments blank. Keep desktop OneNote in front.
+
+## Choose two pens
+
+1. Open `Pair.txt` beside `Switch Pens.exe`. The [default pair](defaults/Pair.txt) is `1 3`.
+2. Enter two different positive [Pen Slot numbers](../../../docs/pen-slots.md) separated by a space and save. Commas, tabs and line breaks also work.
+3. Press the button. With `1 3`, Pen Slot 01 switches to 03. Any other starting tool switches to 01.
+
+**Try it with the screenshot above.** Start with the blue pen in position 02. The first press selects gray (01), the second selects orange (03), and the third returns to gray. Only the positions matter. Your colors may differ.
+
+**Nothing happens?** Both positions must exist and be enabled. The default pair needs at least three editable pens or highlighters. The launcher reads `Pair.txt` on every press. Updates preserve it.
+
+<details>
+<summary>Watch the same pair with a different pen order</summary>
+
+In this gallery, positions 01 and 03 hold blue and red. The same `1 3` setting still skips position 02.
+
+![With Pair.txt set to 1 3, pressing the key on Pen Slot 01 selects Pen Slot 03.](assets/illustration.svg)
+
+![The default pair alternates between slots 1 and 3.](assets/switch-pens-toggle.gif)
+
+</details>
+
+<a id="install-and-assign-v100"></a>
 
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-switch-pens%40v1.0.0/onenote-switch-pens-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-switch-pens%40v1.0.0/onenote-switch-pens-v1.0.0.zip.sha256)
+| Download | SHA-256 | After [verification](../../../docs/installation.md#verify-the-download) |
+|---|---|---|
+| [Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-switch-pens%40v1.0.0/onenote-switch-pens-v1.0.0.zip) | [ZIP checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-switch-pens%40v1.0.0/onenote-switch-pens-v1.0.0.zip.sha256) | [Run the installer](../../../docs/installation.md#install-a-zip) |
 
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. The ZIP includes a default `Pair.txt`. The installer preserves your existing settings.
+[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md) · [Release notes](https://github.com/Mahendra2409/graphic-tablet-tools/releases/tag/onenote-switch-pens%40v1.0.0)
 
-## Requirements
+<details>
+<summary>Source and build</summary>
 
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
+**Switch Pens** · Alternate between two slots configured in Pair.txt.
 
-Both configured Draw slots must exist and be enabled.
+[Entry point](src/SwitchPens.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
 
-## Install and assign
-
-1. Download `onenote-switch-pens-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Switch Pens.exe`. Keep `Pair.txt` beside the executable.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Switch Pens.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
-
-## Use
-
-1. With the default pair, select slot 1 and press the assigned key. Slot 3 becomes active.
-2. Press again to return to slot 1. From any other tool, the first press selects slot 1.
-
-## Configuration
-
-Keep `Pair.txt` beside `Switch Pens.exe`. Enter two different positive slot numbers, such as `1 3` or `2,5`. Spaces, commas, tabs and line breaks are accepted separators. Save the file. The launcher reads it on every press.
-
-## If the key does nothing
-
-If the file is missing, invalid or points to a missing slot, the selection stays unchanged. Check the slot order after editing the gallery.
-
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
-
-## Build from the repository root
+Run in PowerShell from the [repository root](../../../docs/development.md#requirements). The second command installs the build.
 
 ```powershell
 .\scripts\build.ps1 -Tool switch-pens
 .\scripts\install.ps1 -Tool switch-pens
 ```
 
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)
+</details>

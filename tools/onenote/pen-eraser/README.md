@@ -1,55 +1,56 @@
-# Pen/Eraser
+# <img src="assets/icon.png" width="32" alt=""> Pen ↔ Eraser
 
-**OneNote desktop · Windows · v1.0.0** · [Source](src/PenEraser.cs) · [Changelog](CHANGELOG.md)
+Press once to erase and again to return to your pen.
 
-Alternate between the eraser and the last editable pen slot.
+![OneNote Draw tab with the Eraser outlined in blue.](../../../docs/assets/onenote/eraser.svg)
 
-![Active slot then Press once then Press again](assets/illustration.svg)
+**[Assign a button](../../../docs/tablet-setup.md#assign-a-button)** to this file (default path).
+
+```text
+C:\GraphicTabletTools\OneNote\Pen-Eraser.exe
+```
+
+Leave arguments blank. Keep desktop OneNote in front.
+
+## Switch back to your pen
+
+1. Select a pen or highlighter on **Draw**. Press the button to erase.
+2. Press again in the same OneNote window to return to the saved [Pen Slot](../../../docs/pen-slots.md). This also works after using the [Eraser shortcut](../eraser/README.md).
+
+**Wrong pen?** Each window remembers a position. Reordering changes which pen occupies it. If the saved position is missing, the shortcut tries Pen Slot 01. A disabled position cannot be selected.
+
+<details>
+<summary>Illustrated example and animation</summary>
+
+![Two presses switch from the active pen to the eraser and back.](assets/illustration.svg)
+
+![The first press activates Eraser and the second returns to the previous slot.](assets/pen-eraser-toggle.gif)
+
+</details>
+
+<a id="install-and-assign-v100"></a>
 
 ## Download v1.0.0
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/onenote-pen-eraser-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/onenote-pen-eraser-v1.0.0.zip.sha256)
-
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/Pen-Eraser.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/Pen-Eraser.exe.sha256)
-
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. If you choose the standalone EXE, save it as `Pen-Eraser.exe` in `C:\GraphicTabletTools\OneNote` and skip to step 3 under **Install and assign**.
-
-## Requirements
-
-Use the Windows desktop app (`ONENOTE.EXE`) in the foreground with English controls.
-
-You also need the Draw eraser and at least one editable pen for the return action.
-
-## Install and assign
-
-1. Download `onenote-pen-eraser-v1.0.0.zip` using the installer link above.
-2. Extract to a temporary folder. Run `.\Install.ps1` in PowerShell there to install into `C:\GraphicTabletTools\OneNote`. For this assignment choose `Pen-Eraser.exe`.
-3. In HuionTablet select the **ONENOTE.EXE** profile. Open **Pen Tablet → Press Key**, enable the relevant press keys or soft keys and choose a button.
-4. Select **Run Program → Browse**, choose `Pen-Eraser.exe` and leave arguments empty. Confirm the assignment and return to OneNote.
-
-## Use
-
-1. Select a pen or highlighter. Press the assigned key to erase.
-2. Press again to return to the saved slot. This also works after entering eraser mode with [Eraser](../eraser/README.md).
-3. Repeat in another OneNote window to use that window’s separate saved slot.
-
-| Press | Eraser | Pen/Eraser |
+| Download | SHA-256 | After [verification](../../../docs/installation.md#verify-the-download) |
 |---|---|---|
-| While drawing | Select eraser | Select eraser |
-| While erasing | Stay in eraser mode | Return to saved slot |
-| While erasing with no saved slot | Stay in eraser mode | Try slot 1 |
+| [Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/onenote-pen-eraser-v1.0.0.zip) | [ZIP checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/onenote-pen-eraser-v1.0.0.zip.sha256) | [Run the installer](../../../docs/installation.md#install-a-zip) |
+| [Pen-Eraser.exe](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/Pen-Eraser.exe) | [EXE checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-eraser%40v1.0.0/Pen-Eraser.exe.sha256) | [Save as](../../../docs/installation.md#standalone-exe) `Pen-Eraser.exe` |
 
-## If the key does nothing
+[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md) · [Release notes](https://github.com/Mahendra2409/graphic-tablet-tools/releases/tag/onenote-pen-eraser%40v1.0.0)
 
-The launcher stores a slot number in a temporary file per OneNote window. Reordering pens changes which tool the number selects. If the saved slot is absent, it tries slot 1. If the target is disabled, selection fails.
+<details>
+<summary>Source and build</summary>
 
-Test on an editable page with Draw expanded. Check the assigned path and foreground window. See [troubleshooting](../../../docs/troubleshooting.md).
+**Pen/Eraser** · Alternate between the eraser and the last editable pen slot.
 
-## Build from the repository root
+[Entry point](src/PenEraser.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+Run in PowerShell from the [repository root](../../../docs/development.md#requirements). The second command installs the build.
 
 ```powershell
 .\scripts\build.ps1 -Tool pen-eraser
 .\scripts\install.ps1 -Tool pen-eraser
 ```
 
-[All tools](../../../README.md) · [Tablet setup](../../../docs/tablet-setup.md)
+</details>
