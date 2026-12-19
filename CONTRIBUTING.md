@@ -1,7 +1,15 @@
 # Contributing
 
-1. Create a branch for one focused change. Read [development](docs/development.md) and the affected guide.
-2. Keep action-specific behavior in the tool folder. Share reusable automation in `_core`. Preserve executable filenames because driver bindings depend on them.
-3. Update the affected manifests, changelogs, catalog and [illustrations](docs/DESIGN.md). Include a regression check for behavior changes.
-4. Run `.\scripts\validate.ps1` and report which [live scenarios](tests/README.md) you tested. Include OneNote and driver versions for mode-specific issues.
-5. Exclude personal exports, local paths, compiled files and release archives. Use sanitized examples in issues and pull requests.
+Start a focused branch from the latest `main`. Check the [build requirements](docs/development.md#requirements) and the affected [shortcut or utility guide](README.md#available-shortcuts).
+
+## Make the change
+
+- Keep tool behavior in its own folder and reusable automation in [_core](tools/onenote/_core). Preserve executable paths because tablet profiles store them.
+- For behavior changes, add a regression check and update the affected manifests, changelogs, guides, [illustrations](docs/DESIGN.md) and catalog.
+- For documentation changes, check filenames, versions and behavior against the manifests and implementation. Keep suggested mappings separate from observed results.
+
+## Before opening a pull request
+
+- [ ] Run `.\scripts\validate.ps1` from the repository root on Windows.
+- [ ] Report which [live checks](tests/README.md) passed, failed or were skipped. For mode-specific issues, include OneNote and driver versions, window mode and starting tab.
+- [ ] Exclude personal exports, machine-specific paths, compiled files and release archives. Use sanitized examples.

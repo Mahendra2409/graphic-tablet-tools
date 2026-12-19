@@ -1,55 +1,105 @@
-# Build and release
+# Build, test and release
 
-Run commands from the repository root on Windows. Use Windows PowerShell 5.1 or PowerShell 7 with the .NET Framework 4.x compiler and WPF assemblies. No NuGet restore or .NET SDK is needed.
+[Contributing](../CONTRIBUTING.md) · [Source conventions](#source-conventions) · [Live checks](../tests/README.md) · [Release process](#versioning-and-releases)
 
-| Command | Result |
+## Requirements
+
+Run commands from the repository root on Windows in Windows PowerShell 5.1 or PowerShell 7. Use the 64-bit .NET Framework compiler and WPF UI Automation assemblies. Windows Setup and Tablet Doctor use .NET Framework 4.5 or later. The build runs `csc.exe` directly and needs no NuGet restore or .NET SDK.
+
+```powershell
+Test-Path "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+```
+
+Expect `True`. See [common.ps1](../scripts/common.ps1) for paths and [a tool manifest](../tools/onenote/pen-menu/tool.json) for references.
+
+## Validate a change
+
+```powershell
+.\scripts\validate.ps1
+```
+
+This is the [Windows CI](../.github/workflows/ci.yml) command. It checks manifests, local links, image paths, generated OneNote diagrams, section anchors and the example layout, rebuilds and packages the tools, then runs [tests](../tests/run.ps1) in `dist`. It leaves the active installation alone. With OneNote open, the runner skips the foreground checks. [Test live behavior](../tests/README.md#live-checklist) separately.
+
+## Build one tool or the suite
+
+| Task | PowerShell command |
 |---|---|
-| `.\scripts\build.ps1 -App onenote -All` | Compile each manifest into `dist\OneNote` |
-| `.\scripts\build.ps1 -App onenote -Tool pen-menu` | Rebuild just Pen Menu |
-| `.\scripts\build.ps1 -App onenote -Tool pen-menu -Package` | Build Pen Menu, ZIP, standalone EXE and hashes |
-| `.\scripts\validate-manifests.ps1` | Check release metadata, sources, profile references and generated diagrams |
-| `.\scripts\install.ps1 -All` | Copy built files into `C:\GraphicTabletTools\OneNote` |
-| `.\scripts\install.ps1 -Tool switch-pens` | Replace the launcher and preserve an existing `Pair.txt` |
-| `.\scripts\package.ps1 -Tool pen-slots` | Package all seven slots together |
-| `.\scripts\package.ps1 -All` | Write individual packages, the suite ZIP, Windows Setup and SHA-256 files into `dist\packages` |
-| `.\scripts\render-tablet.ps1` | Refresh the profile diagram from the JSON files |
-| `.\scripts\validate.ps1` | Check documentation, profile and manifests, rebuild, package and test in `dist` |
+| Refresh annotated screenshots | `.\scripts\render-shortcuts.ps1` |
+| Check manifests and the example diagram | `.\scripts\validate-manifests.ps1` |
+| Regenerate the diagram after editing its JSON | `.\scripts\render-tablet.ps1` |
+| Build Radial Pen Menu | `.\scripts\build.ps1 -Tool pen-menu` |
+| Build and package Radial Pen Menu | `.\scripts\build.ps1 -Tool pen-menu -Package` |
+| Build all tools | `.\scripts\build.ps1 -All` |
+| Package an existing full build | `.\scripts\package.ps1 -All` |
+| Install a built tool | `.\scripts\install.ps1 -Tool switch-pens` |
+| Install the full build | `.\scripts\install.ps1 -All` |
 
-The default `-App` is `onenote`. Build before installing or packaging. Use the same `-OutDir` on each command to isolate local builds from `dist`. The installer accepts `-Destination` for an alternate folder. Validation never updates the daily installation.
+The default app is `onenote`. Use the folder name with `-Tool` or use `-All`. Build before packaging or installing. If you change `-OutDir`, pass the same value to all three scripts.
 
-Each ZIP includes [the shared installer](../scripts/install-files.ps1) as `Install.ps1` and an `install.json` list of relative paths with SHA-256 hashes. The source install and build guard use the same default path. Validation installs every archive into an isolated directory, checks for unexpected files and tests preservation of `Pair.txt`. GitHub Releases distributes downloads. Updating a PC requires running the installer locally.
+| Location | Contents |
+|---|---|
+| `dist\OneNote` | Compiled launchers and default settings |
+| `dist\generated` | Assembly metadata, Radial Pen Menu icons, Doctor and Setup catalogs |
+| `dist\packages` | Individual ZIPs, eligible standalone EXEs, suite ZIP and Windows Setup with `-All`, plus matching checksums |
+| `C:\GraphicTabletTools\OneNote` | Default [installation](installation.md). Override with `-Destination`. Existing `Pair.txt` survives updates. |
 
-[Windows Setup](../setup/Setup.cs) uses Windows Forms and .NET Framework 4.5 or later. Packaging embeds the exact suite ZIP, its SHA-256 digest, the default folder and a list of allowed output filenames. Setup stages the selected files before replacing existing tools. It skips existing `Pair.txt` files and attempts to roll back replacements if an upgrade fails.
+### How packaging works
 
-[Setup tests](../tests/setup.ps1) use `--install-to` with an absolute test folder. This switch installs without prompting. The regular double-click path opens the folder picker and confirmation window. Check both a fresh install and an upgrade before publishing.
+```mermaid
+flowchart LR
+    A["C# sources + manifests"] --> B["build.ps1"]
+    B --> C["EXEs and defaults"]
+    C --> D["Individual ZIPs"]
+    C --> E["Suite ZIP"]
+    E --> F["Offline Windows Setup"]
+    C --> G["Eligible standalone EXEs"]
+```
+
+[Windows Setup](../setup/Setup.cs) embeds the suite ZIP, its SHA-256 hash, the default folder and a list of allowed files. It stages files before replacement, skips an existing `Pair.txt` and attempts rollback on failure. [Setup tests](../tests/setup.ps1) pass `--install-to` with an absolute test path. This switch installs without prompting.
 
 ## Source conventions
 
-Each [OneNote tool](../tools/onenote) has an independent entry point and `tool.json`. The folder name is the slug, such as `pen-menu`. The ID includes the app, such as `onenote-pen-menu`. The manifest lists the version, source, shared C# modules, executable names and optional icon or default files. Entry points compile with the selected [_core](../tools/onenote/_core) sources into a standalone Windows executable. Use C# 5 syntax and keep the framework references explicit.
+Each [tool folder](../tools/onenote) contains an entry point, `tool.json`, illustrated README and changelog. The [build script](../scripts/build.ps1) compiles the selected shared sources into each EXE. No separate project DLL is required. The Framework references still apply at runtime. Keep code compatible with C# 5.
 
-The manifest selects a main class, framework references and shared sources. The compiler embeds the ID and version in each binary. `build.outputs` lists executable names and optional subfolders. Multiple outputs use the same compiled program. `release.standaloneExe` enables direct downloads for single-file tools.
-
-| Core class | Responsibility |
+| Manifest field | Example or purpose |
 |---|---|
-| `ToolRunner` | Run foreground checks and serialize non-menu actions |
-| `OneNoteSession` | Identify the OneNote process, lock a window, remember its last pen and dismiss the menu |
-| `OneNoteWindow` | Resolve windows and popups, then restore canvas focus before considering Escape |
-| `OneNoteRibbon` | Cache automation lookups, check collapsed groups early and search newly opened popups first |
-| `OneNoteGallery` | Distinguish fixed tools from editable slots |
-| `OneNoteSelection` | Activate commands and confirm pen, eraser and toggle transitions |
+| `slug` / `id` | `pen-menu` selects the folder. `onenote-pen-menu` identifies the release and compiled product. |
+| `build.mainClass` / `build.sources` | Entry class and source files |
+| `build.coreModules` / `build.references` | Shared C# files and Framework assemblies |
+| `build.outputs` / `build.defaults` | EXE names, optional subfolders and settings files |
+| `release.standaloneExe` | Allows a direct EXE download for a single output without defaults |
 
-Only Pen Slots interprets its filename. Pen Menu uses an STA thread and compiles the CSS polygons into GDI+ points. Its instructions are in Markdown. Switch Pens reads `Pair.txt` from the executable directory each time it runs.
+### Shared code
 
-[Tablet Doctor](../tools/onenote/tablet-doctor/README.md) runs independently from the action launchers. Its build generates `DoctorCatalog.cs` from the installer default and suite and tool manifests. Rebuild it when the reference versions or outputs change. `PenPair.cs` supplies the parser for Doctor and Switch Pens.
+| Module | Responsibility |
+|---|---|
+| [ToolRunner](../tools/onenote/_core/ToolRunner.cs) | Check the foreground window and serialize non-menu actions. |
+| [OneNoteSession](../tools/onenote/_core/OneNoteSession.cs) | Identify the process, lock each window, remember its pen and dismiss the menu. |
+| [OneNoteWindow](../tools/onenote/_core/OneNoteWindow.cs) | Resolve windows and popups and restore page focus. |
+| [OneNoteRibbon](../tools/onenote/_core/OneNoteRibbon.cs) | Locate commands in tabs, collapsed groups and overflow menus. |
+| [OneNoteGallery](../tools/onenote/_core/OneNoteGallery.cs) | Separate fixed tools from editable slots. |
+| [OneNoteSelection](../tools/onenote/_core/OneNoteSelection.cs) | Activate commands and check selections and toggles. |
+| [PenPair](../tools/onenote/_core/PenPair.cs) | Parse `Pair.txt` for Switch Between Two Pens and Tablet Doctor. |
+
+### Build details
+
+- **Pen Slots** uses copies of one binary. Each copy reads its position from `Pen Slot NN.exe`. A missing prefix, invalid number or retired name returns exit code `2` before OneNote is accessed.
+- **Radial Pen Menu** runs on an STA thread. The build converts [CSS polygons](../tools/onenote/pen-menu/src/PenIcons.css) to GDI+ points.
+- **Tablet Doctor** embeds the default installation path, suite version and expected action outputs in `DoctorCatalog.cs`. Rebuild it when these change.
 
 ## Versioning and releases
 
-1. Update the changed tool's version in its manifest and record user-visible changes in its changelog. Update the guide and catalog. Use a patch for a compatible fix, a minor version for a compatible feature, and a major version for an incompatible change.
-2. For shared changes, review the manifests using the modified modules. Retest every tool. Bump each affected package when its distributed behavior changes. Keep all slots on one version.
-3. For a new suite, update [suite.json](../tools/onenote/suite.json) and the root guide. The suite ZIP includes `versions.json` listing the exact component versions.
-4. Run validation and the [live checklist](../tests/README.md). Verify the archive and checksum before release.
-5. Use `onenote-pen-menu@v1.0.0` as the format for a [single tool](../.github/workflows/release-tool.yml) or `onenote-suite@v1.2.0` for the [whole suite](../.github/workflows/release-suite.yml). The [shared publishing workflow](../.github/workflows/publish.yml) validates the build and stages only files matching that tag. Pushing a release tag publishes externally.
-6. To check release contents locally, run `.\scripts\stage-release.ps1 -Tag onenote-suite@v1.2.0 -Destination dist\preview-suite` after packaging. Use a new staging folder each time. No tag or network connection is needed for this check.
-7. After confirming an asset is available, link the published download in the catalog and tool guide. Keep source links relative so they follow the current revision.
+**Pending filename change.** Version fields still match the published baseline. Keep local builds separate from published files. Before releasing, assign new versions to Pen Slots, Tablet Doctor and the suite, then refresh the release links and migration notes.
 
-The suite version is `1.2.0`. The initial launchers passed live acceptance at `1.0.0`. The maintainer also confirmed testing Tablet Doctor.
+1. **Update metadata.** Record visible changes in the tool changelog, guide and [catalog](../README.md#available-shortcuts). Use patch versions for compatible fixes, minor for compatible features and major for breaking changes. Review every consumer of shared changes and bump affected packages. Keep all slots on one version.
+2. **Prepare the suite.** Update [suite.json](../tools/onenote/suite.json) and the root README for a new bundle. The [packager](../scripts/package.ps1) writes `versions.json` only in the suite ZIP. Every ZIP includes [Install.ps1](../scripts/install-files.ps1) and file hashes in `install.json`.
+3. **Check the build.** Run validation and the [live checks](../tests/README.md). Verify the archive and checksum. Record any unavailable scenarios.
+4. **Preview locally.** After packaging, run the command below with a matching manifest version and an unused staging directory. It creates no tag or release.
+
+```powershell
+.\scripts\stage-release.ps1 -Tag onenote-suite@v1.2.0 -Destination dist\preview-suite
+```
+
+> **Publishing is a separate action.** Pushing a [tool tag](../.github/workflows/release-tool.yml) such as `onenote-pen-menu@v1.0.0` or a [suite tag](../.github/workflows/release-suite.yml) such as `onenote-suite@v1.2.0` triggers the [publishing workflow](../.github/workflows/publish.yml).
+
+The workflow validates and stages the tagged files. It uses `docs/releases/<tag>.md` when present. Confirm actual asset names and checksums on GitHub before linking them in the catalog and tool guides. Keep source links relative.
