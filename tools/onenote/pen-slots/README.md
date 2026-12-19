@@ -45,13 +45,9 @@ Swap the orange and red pens on **Draw**. The same button now selects red becaus
 
 ## Download v1.0.0
 
-The published ZIP predates the filename change. [Build from source](../../../docs/installation.md#from-source) for the new filenames.
+[Get the OneNote suite and checksums](../../../docs/installation.md).
 
-| Download | SHA-256 | After [verification](../../../docs/installation.md#verify-the-download) |
-|---|---|---|
-| [Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-slots%40v1.0.0/onenote-pen-slots-v1.0.0.zip) | [ZIP checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-pen-slots%40v1.0.0/onenote-pen-slots-v1.0.0.zip.sha256) | [Run the installer](../../../docs/installation.md#install-a-zip) |
-
-[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md) · [Release notes](https://github.com/Mahendra2409/graphic-tablet-tools/releases/tag/onenote-pen-slots%40v1.0.0)
+[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md)
 
 <details>
 <summary>Source and build</summary>

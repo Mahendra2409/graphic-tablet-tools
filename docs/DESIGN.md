@@ -5,8 +5,8 @@
 ## Structure
 
 - Start with a brand-neutral button test. Keep driver instructions in separate examples. Use **shortcut** for an assigned action, **launcher** for its EXE, **tool** for a OneNote feature and **utility** for Tablet Doctor.
-- Match the guide title and first sentence to the four-column README table. Keep the exact installed path and one test above downloads. Preserve the original package name and summary under **Source and build**.
-- Use **Pen Slot 01** for a position. Use `Slots\Pen Slot 01.exe` in instructions. Limit retired names to migration notes and release history. Check filename examples against the actual ZIP.
+- Match the guide title and first sentence to the README catalog. Keep the exact installed path and one test above downloads. Preserve the original package name and summary under **Source and build**.
+- Use **Pen Slot 01** for a position. Use `Slots\Pen Slot 01.exe` in instructions. Use retired names only when explaining differences between versions. Check filename examples against the actual ZIP.
 - Check behavior against the implementation and published filenames against the release assets. Label proposed layouts, example data and [recorded results](../tests/README.md#recorded-results) separately.
 
 ## Visuals

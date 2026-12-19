@@ -4,10 +4,10 @@ Use this guide when a driver profile points to an older folder. If all paths alr
 
 ## Pen Slot filenames
 
-Only `Pen Slot NN.exe` filenames work in the current build. The published suite v1.2.0 and Pen Slots v1.0.0 used `Slot NN.exe`. The folder stays `Slots`.
+The current suite v1.0.0 uses `Pen Slot NN.exe`. The retired suite releases v1.1.0 and v1.2.0 used `Slot NN.exe`. Both use the `Slots` folder.
 
 1. Export a private backup of your driver settings. Keep the old installation for rollback.
-2. [Install the current build](installation.md#from-source), including its matching Tablet Doctor. Renaming an old executable cannot update its parser.
+2. [Install suite v1.0.0](installation.md), including its matching Tablet Doctor. Renaming an old executable cannot update its parser.
 3. In your driver, replace each old path with the same numbered Pen Slot. For example, change `Slots\Slot 03.exe` to `Slots\Pen Slot 03.exe`. Alternatively, import an updated profile for the same device and installation folder.
 4. Check every button and menu tile, including repeated assignments. On a blank OneNote page, select Eraser before testing each button. Confirm that the expected pen becomes active.
 

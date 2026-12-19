@@ -26,12 +26,9 @@ In a narrow window, look under **Draw → More Commands**.
 
 ## Download v1.0.0
 
-| Download | SHA-256 | After [verification](../../../docs/installation.md#verify-the-download) |
-|---|---|---|
-| [Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/onenote-lasso-select-v1.0.0.zip) | [ZIP checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/onenote-lasso-select-v1.0.0.zip.sha256) | [Run the installer](../../../docs/installation.md#install-a-zip) |
-| [Lasso-Select.exe](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/Lasso-Select.exe) | [EXE checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-lasso-select%40v1.0.0/Lasso-Select.exe.sha256) | [Save as](../../../docs/installation.md#standalone-exe) `Lasso Select.exe` |
+[Get the OneNote suite and checksums](../../../docs/installation.md).
 
-[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md) · [Release notes](https://github.com/Mahendra2409/graphic-tablet-tools/releases/tag/onenote-lasso-select%40v1.0.0)
+[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md)
 
 <details>
 <summary>Source and build</summary>

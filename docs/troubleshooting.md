@@ -16,7 +16,7 @@ The [recorded example](../tests/README.md#recorded-results) shows **Not checked*
 
 | Symptom | What to try |
 |---|---|
-| A renamed pen launcher does nothing | Install the [current build](installation.md#from-source) and choose its `Pen Slot 01.exe` file. The old filename format returns exit code `2` with this build. |
+| A renamed pen launcher does nothing | Install the [current suite](installation.md) and choose its `Pen Slot 01.exe` file. The old filename format returns exit code `2` with this build. |
 | Tablet Doctor reports seven missing Pen Slots | Use the Doctor from the same installation. Check the [filename format](migration.md#pen-slot-filenames) that it expects. |
 | Wrong pen | [Check Pen Slot order](pen-slots.md) after reordering. Include highlighters and skip Eraser, Text Pen and Laser Pointer. |
 | Existing ink changes color | Deselect strokes before switching pens. |

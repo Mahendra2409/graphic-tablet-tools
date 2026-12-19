@@ -23,7 +23,7 @@ C:\GraphicTabletTools\OneNote\Tablet Doctor.exe
 
 The window above shows a complete installation of suite **1.1.0**. The opening illustration shows a different example with one missing Pen Slot. Check the counts against your installation using the Doctor that came with your build.
 
-**Seven missing files?** Use the Tablet Doctor that came with your suite. The current build checks `Slots\Pen Slot 01.exe` through `Slots\Pen Slot 07.exe`. The older published version expects the previous filenames. Mixing the two builds can flag working shortcuts as missing. [Compare filenames](../../../docs/migration.md#pen-slot-filenames).
+**Seven missing files?** Use the Tablet Doctor that came with your suite. The current build checks `Slots\Pen Slot 01.exe` through `Slots\Pen Slot 07.exe`. Tablet Doctor from earlier suites expects the previous filenames. Mixing the two builds can flag working shortcuts as missing. [Compare filenames](../../../docs/migration.md#pen-slot-filenames).
 
 **Other tablet brands** · The HuionTablet row checks only for `HuionTablet` or `HuionTabletCore`. **Review** is expected when neither runs. Skip that row if you use another driver. [Test your button](../../../docs/tablet-setup.md#assign-a-button) separately.
 
@@ -50,12 +50,9 @@ Exit codes are `0` for no Review rows, `1` for at least one Review and `2` for i
 
 ## Download v1.0.0
 
-| Download | SHA-256 | After [verification](../../../docs/installation.md#verify-the-download) |
-|---|---|---|
-| [Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip) | [ZIP checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip.sha256) | [Run the installer](../../../docs/installation.md#install-a-zip) |
-| [Tablet-Doctor.exe](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe) | [EXE checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe.sha256) | Run directly |
+[Get the OneNote suite and checksums](../../../docs/installation.md).
 
-[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md) · [Release notes](https://github.com/Mahendra2409/graphic-tablet-tools/releases/tag/onenote-tablet-doctor%40v1.0.0)
+[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md)
 
 <details>
 <summary>Source and build</summary>

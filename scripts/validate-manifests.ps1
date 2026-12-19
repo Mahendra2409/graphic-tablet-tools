@@ -22,12 +22,12 @@ foreach ($m in $tools) {
     $target = $files[0]
     $fileCell = ([char]96).ToString() + $target + [char]96
     if ($files.Count -gt 1) { $fileCell += ' through ' + [char]96 + $files[-1] + [char]96 }
-    $row = "[$label](tools/onenote/$($m.slug)/README.md) | $result | $fileCell | [ZIP v$($m.version)]"
-    $package = "$($m.id)-v$($m.version).zip"
+    $row = "[$label](tools/onenote/$($m.slug)/README.md) | $result | $fileCell |"
     if (!$m.name -or !$m.summary -or !$intro.Success -or !$catalog.Contains($row) -or
-        !$catalog.Contains($package) -or !$guide.Contains("C:\GraphicTabletTools\OneNote\$target") -or
+        !$guide.Contains('(../../../docs/installation.md)') -or
+        !$guide.Contains("C:\GraphicTabletTools\OneNote\$target") -or
         !$guide.Contains("**$($m.name)**") -or !$guide.Contains($m.summary) -or !$guide.Contains("($($m.build.sources[0]))") -or
-        !$guide.Contains("$($m.id)-v$($m.version).zip") -or !$log.Contains("## $($m.version)")) {
+        !$log.Contains("## $($m.version)")) {
         throw "Manifest, guide, catalog or changelog mismatch for $($m.id)"
     }
     [xml]$art = Get-Content -LiteralPath "$dir\assets\illustration.svg" -Raw -Encoding UTF8

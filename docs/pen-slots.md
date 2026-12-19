@@ -34,7 +34,7 @@ Each direct selection needs its own button. With one button, use **Radial Pen Me
 
 ## Choose a shortcut
 
-These paths are relative to the installation folder for the current source build. If your installation has different filenames, [upgrade the launchers and update your profile](migration.md#pen-slot-filenames).
+These paths are relative to the installation folder for suite v1.0.0. If your installation has different filenames, [upgrade the launchers and update your profile](migration.md#pen-slot-filenames).
 
 | I want to | Assign |
 |---|---|

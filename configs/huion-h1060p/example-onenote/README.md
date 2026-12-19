@@ -4,7 +4,7 @@
 
 ![Example H1060P layout with press keys, soft keys, pen buttons and Quick Menu tiles](tablet.svg)
 
-The [keymap](keymap.json) uses the current source build. For S1–S7, [install the current build](../../../docs/installation.md#from-source) before assigning the new paths. [Check the path for each position](../../../docs/pen-slots.md).
+The [keymap](keymap.json) uses the filenames in suite v1.0.0. For S1–S7, [install the suite](../../../docs/installation.md) before assigning the new paths. [Check the path for each position](../../../docs/pen-slots.md).
 
 ## Try one key first
 

@@ -6,23 +6,20 @@ Use Windows desktop OneNote (`ONENOTE.EXE`) with English controls and a driver t
 
 | What you need | Download | Instructions |
 |---|---|---|
-| Complete suite, offline installer | [Setup v1.2.0](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.2.0/onenote-suite-v1.2.0-setup.exe) · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.2.0/onenote-suite-v1.2.0-setup.exe.sha256) | [Windows Setup](#windows-setup) |
-| Complete suite, manual install | [ZIP v1.2.0](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.2.0/onenote-suite-v1.2.0.zip) · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.2.0/onenote-suite-v1.2.0.zip.sha256) | [Install a ZIP](#install-a-zip) |
-| One shortcut or utility | [Downloads and checksums](../README.md#available-shortcuts) | [ZIP](#install-a-zip) or [standalone EXE](#standalone-exe) |
+| Complete suite, offline installer | [Setup v1.0.0](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.0.0/onenote-suite-v1.0.0-setup.exe) · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.0.0/onenote-suite-v1.0.0-setup.exe.sha256) | [Windows Setup](#windows-setup) |
+| Complete suite, manual install | [ZIP v1.0.0](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.0.0/onenote-suite-v1.0.0.zip) · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-suite%40v1.0.0/onenote-suite-v1.0.0.zip.sha256) | [Install a ZIP](#install-a-zip) |
 | Local build | Repository checkout | [From source](#from-source) |
 
 ## Which Pen Slot filenames will I see?
 
-The current build uses only `Slots\Pen Slot 01.exe` through `Slots\Pen Slot 07.exe`. For those names, follow [From source](#from-source) or use Setup built from this checkout.
-
-The public downloads above predate the change. [Update your driver assignments](migration.md#pen-slot-filenames) after installing the new build. Keep Tablet Doctor and Pen Slots from the same build.
+Both v1.0.0 downloads install `Slots\Pen Slot 01.exe` through `Slots\Pen Slot 07.exe`. If you installed an earlier suite, [update driver assignments pointing at the older filenames](migration.md#pen-slot-filenames).
 
 ## Verify the download
 
 Downloads are unsigned. Save the file and its matching `.sha256` together. In Command Prompt in that folder, run the following for Setup. For another file, substitute its exact filename.
 
 ```cmd
-certutil -hashfile onenote-suite-v1.2.0-setup.exe SHA256
+certutil -hashfile onenote-suite-v1.0.0-setup.exe SHA256
 ```
 
 Compare the full hash with the first field in the checksum file. **Stop if the hashes differ or Windows reports a threat.**
@@ -33,7 +30,7 @@ Compare the full hash with the first field in the checksum file. **Stop if the h
 Set `$file` to the downloaded filename. Continue only when the command prints `Checksum matches`.
 
 ```powershell
-$file = 'onenote-suite-v1.2.0-setup.exe'
+$file = 'onenote-suite-v1.0.0-setup.exe'
 & {
     $expected = ((Get-Content -LiteralPath "$file.sha256" -Raw -ErrorAction Stop) -split '\s+')[0]
     $actual = (Get-FileHash -LiteralPath $file -Algorithm SHA256 -ErrorAction Stop).Hash
@@ -46,7 +43,7 @@ $file = 'onenote-suite-v1.2.0-setup.exe'
 
 ## Windows Setup
 
-1. Close Tablet Doctor and the radial pen menu. Double-click `onenote-suite-v1.2.0-setup.exe`.
+1. Close Tablet Doctor and the radial pen menu. Double-click `onenote-suite-v1.0.0-setup.exe`.
 2. Keep `C:\GraphicTabletTools\OneNote` or select a writable local folder. For updates, choose the existing folder so driver paths stay valid.
 3. Select **Install**. When Setup reports completion, select **Finish** and [check the installation](#check-the-installation).
 
@@ -64,9 +61,9 @@ The [installer](../scripts/install-files.ps1) checks the files in `install.json`
 
 ## Standalone EXE
 
-Save the verified download under the installed name below. Assign the installed file to a button. Tablet Doctor can also run from Downloads.
+You can [build and package one tool from source](development.md#build-one-tool-or-the-suite). When installing a standalone EXE from that build, use the installed name below. Tablet Doctor can also run from Downloads.
 
-| Tool | Downloaded filename | Installed filename |
+| Tool | Packaged filename | Installed filename |
 |---|---|---|
 | <img src="../tools/onenote/pen-menu/assets/icon.png" width="24" alt=""> [Radial Pen Menu](../tools/onenote/pen-menu/README.md) | `Pen-Menu.exe` | `Pen Menu.exe` |
 | <img src="../tools/onenote/eraser/assets/icon.png" width="24" alt=""> [Eraser](../tools/onenote/eraser/README.md) | `Eraser.exe` | `Eraser.exe` |
@@ -87,7 +84,7 @@ Save the verified download under the installed name below. Assign the installed 
 From the install folder, open the `Tablet Doctor.exe` supplied with that build. A full installation should show **18/18 launchers**, including **7/7 Pen Slots**. Partial installs can show **Review** for omitted files. The driver check only detects Huion processes. [Read the report](../tools/onenote/tablet-doctor/README.md#read-the-results), then [test a button in OneNote](tablet-setup.md#assign-a-button).
 
 <details>
-<summary>Fresh source build · 20 files</summary>
+<summary>Fresh v1.0.0 installation</summary>
 
 ```text
 C:\GraphicTabletTools\OneNote\
@@ -125,7 +122,7 @@ Check the [build requirements](development.md#requirements). Run these commands 
 .\scripts\install.ps1 -All
 ```
 
-The first command compiles the suite. The second installs it. Use both if you need the new filenames and the matching Tablet Doctor. Check that `Slots\Pen Slot 01.exe` exists in your installation before updating the driver.
+The first command compiles the suite. The second installs it. Use both to install the launchers and matching Tablet Doctor. Check that `Slots\Pen Slot 01.exe` exists in your installation before updating the driver.
 
 To install only Radial Pen Menu, use `-Tool pen-menu` in place of `-All` on both lines. Assign buttons to the installed files. Rebuilding can replace files in `dist\OneNote`.
 

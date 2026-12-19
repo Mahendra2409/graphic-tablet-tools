@@ -1,6 +1,6 @@
 # Graphic Tablet Tools documentation
 
-[Project home](../README.md) · [OneNote screenshots and demos](../tools/onenote/README.md) · [Release notes](releases/onenote-suite@v1.2.0.md)
+[Project home](../README.md) · [OneNote screenshots and demos](../tools/onenote/README.md) · [Release notes](releases/onenote-suite@v1.0.0.md)
 
 ## Using the shortcuts
 

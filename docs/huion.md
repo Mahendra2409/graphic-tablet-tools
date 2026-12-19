@@ -41,7 +41,7 @@ Keep raw exports out of public repositories. If you back up with Git, verify the
 
 </details>
 
-Use the [current build](installation.md#from-source) for these filenames. [Compare the remaining paths](pen-slots.md).
+These filenames come with [suite v1.0.0](installation.md). [Compare the remaining paths](pen-slots.md).
 
 ## Restore or transfer
 

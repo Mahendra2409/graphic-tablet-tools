@@ -51,11 +51,11 @@ flowchart LR
     B --> C["EXEs and defaults"]
     C --> D["Individual ZIPs"]
     C --> E["Suite ZIP"]
-    E --> F["Offline Windows Setup"]
+    C --> F["Offline Windows Setup"]
     C --> G["Eligible standalone EXEs"]
 ```
 
-[Windows Setup](../setup/Setup.cs) embeds the suite ZIP, its SHA-256 hash, the default folder and a list of allowed files. It stages files before replacement, skips an existing `Pair.txt` and attempts rollback on failure. [Setup tests](../tests/setup.ps1) pass `--install-to` with an absolute test path. This switch installs without prompting.
+[Windows Setup](../setup/Setup.cs) embeds a smaller payload ZIP, its SHA-256 hash, the default folder and a list of allowed files. Setup stores identical launchers once and writes each configured filename during installation. The portable ZIP contains every file for manual extraction. It stages files before replacement, skips an existing `Pair.txt` and attempts rollback on failure. [Setup tests](../tests/setup.ps1) pass `--install-to` with an absolute test path. This switch installs without prompting.
 
 ## Source conventions
 
@@ -89,17 +89,15 @@ Each [tool folder](../tools/onenote) contains an entry point, `tool.json`, illus
 
 ## Versioning and releases
 
-**Pending filename change.** Version fields still match the published baseline. Keep local builds separate from published files. Before releasing, assign new versions to Pen Slots, Tablet Doctor and the suite, then refresh the release links and migration notes.
-
 1. **Update metadata.** Record visible changes in the tool changelog, guide and [catalog](../README.md#available-shortcuts). Use patch versions for compatible fixes, minor for compatible features and major for breaking changes. Review every consumer of shared changes and bump affected packages. Keep all slots on one version.
 2. **Prepare the suite.** Update [suite.json](../tools/onenote/suite.json) and the root README for a new bundle. The [packager](../scripts/package.ps1) writes `versions.json` only in the suite ZIP. Every ZIP includes [Install.ps1](../scripts/install-files.ps1) and file hashes in `install.json`.
 3. **Check the build.** Run validation and the [live checks](../tests/README.md). Verify the archive and checksum. Record any unavailable scenarios.
 4. **Preview locally.** After packaging, run the command below with a matching manifest version and an unused staging directory. It creates no tag or release.
 
 ```powershell
-.\scripts\stage-release.ps1 -Tag onenote-suite@v1.2.0 -Destination dist\preview-suite
+.\scripts\stage-release.ps1 -Tag onenote-suite@v1.0.0 -Destination dist\preview-suite
 ```
 
-> **Publishing is a separate action.** Pushing a [tool tag](../.github/workflows/release-tool.yml) such as `onenote-pen-menu@v1.0.0` or a [suite tag](../.github/workflows/release-suite.yml) such as `onenote-suite@v1.2.0` triggers the [publishing workflow](../.github/workflows/publish.yml).
+> **Publishing is a separate action.** Pushing a [tool tag](../.github/workflows/release-tool.yml) such as `onenote-pen-menu@v1.0.0` or a [suite tag](../.github/workflows/release-suite.yml) such as `onenote-suite@v1.0.0` triggers the [publishing workflow](../.github/workflows/publish.yml).
 
 The workflow validates and stages the tagged files. It uses `docs/releases/<tag>.md` when present. Confirm actual asset names and checksums on GitHub before linking them in the catalog and tool guides. Keep source links relative.
