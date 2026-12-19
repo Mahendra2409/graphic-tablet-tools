@@ -40,7 +40,7 @@ foreach ($m in $tools) {
     }
 }
 foreach ($i in 1..7) {
-    if ($outputs[('Slots/Slot {0:D2}.exe' -f $i)] -ne 'onenote-pen-slots') { throw "Missing slot $i" }
+    if ($outputs[('Slots/Pen Slot {0:D2}.exe' -f $i)] -ne 'onenote-pen-slots') { throw "Missing slot $i" }
 }
 
 
@@ -71,6 +71,10 @@ foreach ($file in $profiles) {
         if (Compare-Object $expected $keys) { throw 'H1060P layout must cover all 36 controls' }
     }
     foreach ($b in $map.bindings) {
+        if ($model -eq 'huion-h1060p' -and $b.keyId -match '^S([1-7])$' -and
+            $b.executable -cne ('Slots/Pen Slot {0:D2}.exe' -f [int]$Matches[1])) {
+            throw "Wrong Pen Slot for $($b.keyId)"
+        }
         if (!$b.label -or $b.status -notin 'unknown','export-order','old-guide','verified','suggested' -or
             $b.type -notin 'unknown','shortcut','tool','driver','unassigned' -or
             ($b.type -eq 'shortcut' -and !$b.shortcut) -or

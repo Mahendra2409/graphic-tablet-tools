@@ -25,10 +25,17 @@ if (!(Test-Path -LiteralPath "$single\packages\$($slotPackage.id)-v$($slotPackag
 }
 & "$Repo\scripts\install.ps1" -Tool pen-slots -OutDir $single -Destination "$single\installed"
 if ((Get-ChildItem -LiteralPath "$single\installed\Slots" -File).Count -ne 7) { throw 'Slot installation mismatch' }
+$expectedSlots = 1..7 | ForEach-Object { 'Pen Slot {0:D2}.exe' -f $_ }
+if (Compare-Object $expectedSlots @((Get-ChildItem -LiteralPath "$single\installed\Slots" -File).Name) -CaseSensitive) {
+    throw 'Expected Pen Slot 01.exe through Pen Slot 07.exe'
+}
+$oldSlot = Join-Path $single 'installed\Slots\Slot 01.exe'
+'old assignment' | Set-Content -LiteralPath $oldSlot -Encoding ASCII
 $legacy = Join-Path $single 'installed\Slot 01.exe'
 'previous installation' | Set-Content -LiteralPath $legacy -Encoding ASCII
 & "$Repo\scripts\install.ps1" -Tool pen-slots -OutDir $single -Destination "$single\installed"
 if ((Get-Content -LiteralPath $legacy) -ne 'previous installation') { throw 'Flat slot path overwritten' }
+if ((Get-Content -LiteralPath $oldSlot) -ne 'old assignment') { throw 'Legacy Pen Slot overwritten' }
 
 $allTools = @(Get-ToolManifest)
 $names = @($allTools | ForEach-Object { $_.outputs })
@@ -57,10 +64,10 @@ if ($report -notmatch '\[Pass\] Launchers - 18/18' -or $report -notmatch '\[Pass
 }
 if ((Get-Content -Raw -LiteralPath $pair).Trim() -ne '2 5') { throw 'Doctor changed Pair.txt' }
 $partial = Join-Path $single 'installed'
-Copy-Item -LiteralPath "$sandbox\Eraser.exe" -Destination "$partial\Slots\Slot 01.exe" -Force
+Copy-Item -LiteralPath "$sandbox\Eraser.exe" -Destination "$partial\Slots\Pen Slot 01.exe" -Force
 'private-invalid-setting' | Set-Content -LiteralPath "$partial\Pair.txt" -Encoding ASCII
 $report = & $doctor --report --root $partial | Out-String
-if ($LASTEXITCODE -ne 1 -or $report -notmatch '\[Review\] Slots/Slot 01.exe - Wrong' -or
+if ($LASTEXITCODE -ne 1 -or $report -notmatch '\[Review\] Slots/Pen Slot 01.exe - Wrong' -or
     $report -notmatch '\[Review\] Pair.txt' -or $report.Contains('private-invalid-setting')) {
     throw "Doctor missed or exposed invalid settings: $report"
 }
@@ -70,6 +77,15 @@ Write-Host 'Portable Tablet Doctor checks passed'
 # Exercise the foreground guard without interacting with an open notebook.
 if (!(Get-Process -Name ONENOTE -ErrorAction SilentlyContinue)) {
     # Run the packaged hand by itself, with no project files or DLLs beside it.
+    # Exercise the actual entry point under a retired name, not only the parser.
+    $invalidName = Join-Path $single 'Slot 01.exe'
+    Copy-Item -LiteralPath "$sandbox\Slots\Pen Slot 01.exe" -Destination $invalidName
+    $proc = [Diagnostics.Process]::Start($invalidName)
+    try {
+        if (!$proc.WaitForExit(5000) -or $proc.ExitCode -ne 2) { throw 'Old slot filename was accepted' }
+    } finally { $proc.Dispose() }
+    Write-Host 'Old slot filename rejected with exit code 2'
+
     $portable = Join-Path $single 'Portable tools'
     [void][IO.Directory]::CreateDirectory($portable)
     Copy-Item -LiteralPath (Join-Path $Packages 'Panning Hand.exe') -Destination $portable

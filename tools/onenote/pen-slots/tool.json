@@ -33,31 +33,31 @@
     "iconCss": null,
     "outputs": [
       {
-        "exe": "Slot 01.exe",
+        "exe": "Pen Slot 01.exe",
         "subdir": "Slots"
       },
       {
-        "exe": "Slot 02.exe",
+        "exe": "Pen Slot 02.exe",
         "subdir": "Slots"
       },
       {
-        "exe": "Slot 03.exe",
+        "exe": "Pen Slot 03.exe",
         "subdir": "Slots"
       },
       {
-        "exe": "Slot 04.exe",
+        "exe": "Pen Slot 04.exe",
         "subdir": "Slots"
       },
       {
-        "exe": "Slot 05.exe",
+        "exe": "Pen Slot 05.exe",
         "subdir": "Slots"
       },
       {
-        "exe": "Slot 06.exe",
+        "exe": "Pen Slot 06.exe",
         "subdir": "Slots"
       },
       {
-        "exe": "Slot 07.exe",
+        "exe": "Pen Slot 07.exe",
         "subdir": "Slots"
       }
     ]

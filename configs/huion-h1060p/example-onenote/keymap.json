@@ -101,7 +101,7 @@
       "label": "1",
       "type": "tool",
       "toolId": "onenote-pen-slots",
-      "executable": "Slots/Slot 01.exe"
+      "executable": "Slots/Pen Slot 01.exe"
     },
     {
       "keyId": "S2",
@@ -109,7 +109,7 @@
       "label": "2",
       "type": "tool",
       "toolId": "onenote-pen-slots",
-      "executable": "Slots/Slot 02.exe"
+      "executable": "Slots/Pen Slot 02.exe"
     },
     {
       "keyId": "S3",
@@ -117,7 +117,7 @@
       "label": "3",
       "type": "tool",
       "toolId": "onenote-pen-slots",
-      "executable": "Slots/Slot 03.exe"
+      "executable": "Slots/Pen Slot 03.exe"
     },
     {
       "keyId": "S4",
@@ -125,7 +125,7 @@
       "label": "4",
       "type": "tool",
       "toolId": "onenote-pen-slots",
-      "executable": "Slots/Slot 04.exe"
+      "executable": "Slots/Pen Slot 04.exe"
     },
     {
       "keyId": "S5",
@@ -133,7 +133,7 @@
       "label": "5",
       "type": "tool",
       "toolId": "onenote-pen-slots",
-      "executable": "Slots/Slot 05.exe"
+      "executable": "Slots/Pen Slot 05.exe"
     },
     {
       "keyId": "S6",
@@ -141,7 +141,7 @@
       "label": "6",
       "type": "tool",
       "toolId": "onenote-pen-slots",
-      "executable": "Slots/Slot 06.exe"
+      "executable": "Slots/Pen Slot 06.exe"
     },
     {
       "keyId": "S7",
@@ -149,7 +149,7 @@
       "label": "7",
       "type": "tool",
       "toolId": "onenote-pen-slots",
-      "executable": "Slots/Slot 07.exe"
+      "executable": "Slots/Pen Slot 07.exe"
     },
     {
       "keyId": "S8",

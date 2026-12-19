@@ -7,11 +7,13 @@ public static class PenSlot
 {
     internal static int Parse(string name)
     {
+        const string prefix = "Pen Slot ";
+        if (String.IsNullOrEmpty(name) || !name.StartsWith(prefix, StringComparison.OrdinalIgnoreCase))
+            return 0;
+
         int slot;
-        if (!String.IsNullOrEmpty(name) && name.StartsWith("Slot ", StringComparison.OrdinalIgnoreCase)
-            && int.TryParse(name.Substring(5).Trim(), NumberStyles.None, CultureInfo.InvariantCulture, out slot)
-            && slot > 0) return slot;
-        return 0;
+        return int.TryParse(name.Substring(prefix.Length), NumberStyles.None, CultureInfo.InvariantCulture, out slot)
+            && slot > 0 ? slot : 0;
     }
 
     [MTAThread]

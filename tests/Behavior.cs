@@ -30,9 +30,15 @@ internal static class Behavior
 
     static void TestSlots()
     {
-        Check(PenSlot.Parse("Slot 01") == 1 && PenSlot.Parse("Slot 12") == 12, "copied launcher");
-        Check(PenSlot.Parse("Slot  2 ") == 2 && PenSlot.Parse(null) == 0, "slot whitespace and missing name");
-        foreach (string name in new[] { "Slot 0", "01 Dark Blue", "Slot -1", "Slot 3a", "Slot 999999999999" })
+        for (int i = 1; i <= 7; i++)
+            Check(PenSlot.Parse("Pen Slot 0" + i) == i, "Pen Slot 0" + i);
+        Check(PenSlot.Parse("Pen Slot 08") == 8 && PenSlot.Parse("PEN SLOT 12") == 12, "additional Pen Slots");
+        Check(PenSlot.Parse(null) == 0, "missing name");
+        for (int i = 1; i <= 7; i++)
+            Check(PenSlot.Parse("Slot 0" + i) == 0, "reject old filename " + i);
+        foreach (string name in new[] { "Slot 12", "slot 1", "SLOT 01", "Slot  2 ", "Pen Slots 01", "Pen Slot  3 ",
+            "Slot 0", "01 Dark Blue", "Slot -1", "Slot 3a", "Slot 999999999999",
+            "Pen Slot", "Pen Slot ", "Pen Slot 00", "Pen Slot -1", "Pen Slot 3a", "Pen Slot 999999999999", "Pen Slot01", "Pen Pen Slot 03" })
             Check(PenSlot.Parse(name) == 0, "reject " + name);
 
         var g = Gallery("Eraser", "Pen", "Text Pen", "Highlighter", "Laser Pointer", "Pen");
@@ -157,7 +163,7 @@ internal static class Behavior
         Directory.CreateDirectory(missing);
         report = new Report();
         Diagnostics.CheckFiles(report, missing);
-        Check(report.ToString().Contains("[Review] Slots/Slot 07.exe - Missing") &&
+        Check(report.ToString().Contains("[Review] Slots/Pen Slot 07.exe - Missing") &&
               report.ToString().Contains("[Review] Pair.txt - Missing"), "missing slot and pair");
         Check(new Launcher("Behavior.exe", "test", "2.0.0").Problem(root) != null, "wrong product");
         string build = Path.Combine(root, @"..\OneNote");
