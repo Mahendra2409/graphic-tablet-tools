@@ -122,6 +122,54 @@ $($labels -join "`n")
 </g>
 "@
 
+# Keep the two orders visible even in viewers that disable SVG animation.
+$pens = foreach ($color in 'gray','blue','orange','red') {
+    $image = Get-RibbonImage "pens/$color-pen" 60 60
+    "<g id=""$color"">$image</g>"
+}
+Write-Diagram 'reorder' 'Pen Slot 03.exe picks orange before the swap and red afterwards' 288 @"
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .stroke { stroke-dasharray: 400; animation: write 1.4s ease-out backwards; }
+    .second { animation-delay: 1.9s; }
+  }
+  @keyframes write { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+</style>
+<defs>
+  $($pens -join "`n")
+  <g id="row">
+    <rect width="312" height="80" rx="10" fill="#fff"/>
+    <rect x="160" y="4" width="70" height="72" rx="7" fill="#e5f4ff" stroke="#008ae0" stroke-width="3"/>
+    <use xlink:href="#gray" x="9" y="10"/>
+    <use xlink:href="#blue" x="87" y="10"/>
+    <path d="M335 40h40l-9 -9m9 9l-9 9" fill="none" stroke="#68c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="400" width="298" height="80" rx="10" fill="#fff"/>
+    <path d="M400 27h298M400 54h298" stroke="#deebf8"/>
+  </g>
+  <path id="ink" d="M423 52q29 -47 57 -20t61 0q18 -19 36 4t47 4q23 -17 51 -1" stroke-width="6" stroke-linecap="round" fill="none"/>
+</defs>
+<g font-weight="600" font-size="18">
+  <text x="28" y="42" fill="#75ccff" font-family="Consolas,monospace">Pen Slot 03.exe</text>
+  <text x="590" y="42">Result on the page</text>
+  <text x="28" y="113">Before</text>
+  <text x="28" y="221">After the swap</text>
+</g>
+<g text-anchor="middle" fill="#b9c7d8" font-weight="600" font-size="18">
+  <text x="229" y="42">01</text><text x="307" y="42">02</text>
+  <text x="385" y="42" fill="#75ccff">03</text><text x="463" y="42">04</text>
+</g>
+<g transform="translate(190 66)">
+  <use xlink:href="#row"/>
+  <use xlink:href="#orange" x="165" y="10"/><use xlink:href="#red" x="243" y="10"/>
+  <use xlink:href="#ink" class="stroke" stroke="#ed8a15"/>
+</g>
+<g transform="translate(190 174)">
+  <use xlink:href="#row"/>
+  <use xlink:href="#red" x="165" y="10"/><use xlink:href="#orange" x="243" y="10"/>
+  <use xlink:href="#ink" class="stroke second" stroke="#e81123"/>
+</g>
+"@
+
 # Each rectangle is measured on the original, unscaled screenshot.
 function Write-Control($slug, $label, $hint, $left, $top, $width, $height, $start, $span) {
     $tab = 'Draw'

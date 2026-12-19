@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 920 288" width="920" height="288" font-family="Segoe UI,Arial,sans-serif" fill="#f3f5f8">
+<title>Pen Slot 03.exe picks orange before the swap and red afterwards</title>
+<rect width="920" height="288" rx="18" fill="#0b0d11"/>
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .stroke { stroke-dasharray: 400; animation: write 1.4s ease-out backwards; }
+    .second { animation-delay: 1.9s; }
+  }
+  @keyframes write { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+</style>
+<defs>
+  <g id="gray"><image width="60" height="60" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAACXBIWXMAAAsTAAALEwEAmpwYAAADR0lEQVRo3u2ZX0hTURzHz93u5tYU6kmpbUS9SEiojCFUhJsGJuFUKAKlEkwJ2YMlDBKbZm9R2CAm+DIkXxu+1FPT1kMJ2r8HpXKzIDa3IpP2x/mv349uPhhD5+6Fc2/nC1+4nMP5nvvh/jm/ey4h4qhfbyh8PejxbkphzMY5CEViwAyYATNgBsyAGTADZsBSqU+n17+VChiy38EcvTQB39AUFMxKBazRaOZgjm6agK+peX5eKmC1Wh2GOTppAr6sUqm+SgXMqVQRmKOVJuDzHMd9lwyY437AHM00AdeDE1IBQ3YaXEcT8Cnwhvu+Z0Vs2Fv3PAiL0CdoAj6MJ+XsdX8RG9h5sy8sAJtoAubBqxfbO0QvPi5caZ/BbGEOqvTZdvZcUGzg6rr6IGSHCYV6XlZRGRAbuKy8MgDZEzQCjx40GkW/wiWHjHiFfTQC3zYUFs6IDYyZmE0jcCtURFEJio4oZLfQCFwuLB9S+DiNwFpw0uFwBMbGxqbFcENDA76skkI2lQrU1tYGMpnMphi22+2TkPmMUKz+oqKi92IBQ9YsZLppBq7Bqigej//MFzYWi/2CrDWwnWZgA3jF5/O9yhd4ZGRkGrPA+wjlemq1WifyBbZYLC8g6wmRgTpg9yOWSqXW9goLY9chYxGyrsoBuBifvfHx8Td7Bfb7/bhLuQ4uITJR0Gaz7fm2hrG4HAWJjNQFt2QkkUis5gqLY2CXEsvJLjkB78cKyev1TuUKPDw8/BLGpsAHiMz0yGw257w8mUwmBB4lMlQ1FiGhUCi6W9iFhQW8lTPg03IE5sBzTU1Nu355NTY2Yt08K4yVpTrh5fVtaWkpuRPs8vJyCtdvuay92aQHx10uV3An4J6eHlyKYsIYWWtAq9WGsHrKBptOpzd0Ot0n2r+Mcqm8Um1tbRPZPvSxT1iKiolC5CR//g9l28JJy63Q2NVuyLHyin/2rbEN+4gC9dh85OjkdmBswz4lArt4jebDdmBswz4lAlfh83rdfSfyF7a7f3BReIarlAisAkdP1pzZ+h2Dx9AWEfoUKQ/P8x8Hhh5uoPEY2h4QBasUdzKaWy5NoYVdjVKicN3Ff1BoPCb/gXTgIcE6wsTExMTEtKXfAMZA2SIrCA4AAAAASUVORK5CYII="/></g>
+<g id="blue"><image width="60" height="60" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAACXBIWXMAAAsTAAALEwEAmpwYAAADMUlEQVRo3u2aS2gTURSGz8ykIbXU16ZaSHUhmI1FJIaCiJo0gqgkraCbVqQLLVJcSAMpiFgFRXSjblroJojdWrrRlWmNi1pofS1SqiZVkKSJYiwmk6Yvz5kOdWFDm2YG7oz3hx+GXO5/8zGPe+6dAdBG3WCtegO+e0u6mLJpDIbEgTkwB+bAHJgDc2AOzIH10nWwVL7TDdhie49jXGMJuBOkiqhuwFLFBI5xlSXgyyBKn3UDFqU4jtHOEvAFEMRvugELYgLHaGUJ+CyA8EM3YBB+4hhnWAI+ic7qBwx59AmWgA+jF+HUnVnNYU/fJliCPsQS8G7lT7kDXzUHdnfGVWA7S8AW9By4zmtffBxsGVeyl8dgSl/AcTyiOfBebwSz48CgXkJtfVhz4J37wpg9xCLwY9hSq/0Z3lxLZzjEIvAtLPLHdVg4jCvZDKoVBCGpfZWFmQAtLALvV6cPPVzPIrAVnfP7/eH+/v4xLezz+ehhlVOzmVTY6/WGC4XCkhb2eDzDmPkCGFZ3dXX1B62AMSuKmTdYBm6kqiidTv8qFzaVSv3GrHm0h2XgKvRsKBR6XS5wX1/fGGWhNwHjeu5yuYbKBXY6na8w6xkYQJdEUUzJsjy/UVjsu4AZ05h10QjANXTvDQ4Ovt0o8MDAAO1SLqB3gEEUcbvdG76ssS9NRxEwkDrwkkxks9m5UmGpjyRJVE52GAl4K1VIPT09o6UC9/b2jmBfGb0NDKYndXV1JU9Pdrt9RFlqGlDHqAiJxWLJ9cJOTU3RpVxAHzEisICeaG5uXvfDq6mpiermqNrXkGrHh9f3TCaTWwt2ZmZGpvnbKHNvMVWi08FgMLIWcCAQoKkopfYxtG5ardYYVU/FYPP5/KLNZvvE+sqolMpLbmtrGyq20Kc2dSqqAZPoCiy/Hyq2hZM3WqGxrt0QZY959X3nMJhQT2H7ruF/gOk3ajOhgvjpwuQqnzNMKm0mVINyv3q7EiuwjV3T6j3cYEZgEZ2EPUf/vo6hY4CE2mZKPQLR8hF8dxcV0zHAQzCxHMpOxoFzo4qXdzUcYHLdx69ykorp+D+QDf1AtQ24uLi4uLhW9AcSd2mtBSjGmQAAAABJRU5ErkJggg=="/></g>
+<g id="orange"><image width="60" height="60" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAACXBIWXMAAAsTAAALEwEAmpwYAAADTUlEQVRo3u2ZX0hTURzHzz27zetklZTYQ1PflIIwWGqYjFw+RA/TlfWSEHsoKQmKBnsIyXqV6B8xwYeGKFRQ4ks9NW09lKD9hUl/NgtiuhWZtN05//X74c0HYej0Xjj3dr7whcs5nO/Zh917z++eQ4g66thmFV8vPnQsamHMxjkIQ+LAHJgDc2AOzIE5MAfmwFqpvdAivtUKeIvF9A7muMwS8KUCiYa1Arbk0TGY4yJLwGfNIv2iFbBZFKIwRytLwKdEKnzXCthEhRjM0cIS8HEqkJ9aAQsC+QVzHGUJ+Ag4qRUwZKfBh1kCrgMvyL11M2rDpnoPICxC17IEXIY/Knxj3ze1gT9ct0cVYBtLwCJ49pF3t+rFx4MLu0YxW5mDKX3tOFEaUhu4vbk0BNlRwqCeN+8vCqoNfKxmexCyB1kE7tlbVqD6P1wJmZAdYBH4WpFVHFUbGDMxm0XgFqiIJtQGppAJ2SdZBK5Ulg8tvIdFYDM41djYGOzr6xtRwy6XC19WKSWbSQUbGhqCmUxmUQ07nc4hyHxGGFaH1Wp9rxYwZIUh8wrLwIewKkokEr83ChuPx/9A1hzYyTJwAXgmEAi82ihwd3f3CGaBLYRxPa2qqhrcKLDdbn8BWU+IDnSGUhqXZXluvbAwdh4yJiHrtB6Ai/HZGxgYeLNe4P7+ftylnAfvIDpRqL6+ft23NYzF5ShEdKQ2uCVjyWRyNldYHGMymbCcbNMT8FaskPx+/3CuwF1dXS9hrAwuJDpTb0lJSc7Lk81mQ+AeokMdxCIkEolMrBV2fHwcb+UM2KFHYAE85na71/zyampqwro5rIzVpVrh5fVjamoqtRrs9PS0jOu3XtbebMoHJ3w+X2g1YK/Xi0tRXBmja101m80RrJ6ywabT6QVJkj6z/mWUS+UlezyewWwf+tinLEXFxCA6T5bOh7Jt4aT1VmisaTfEDXvMKzfp3Ev7zkFiQD2uLd88tBIY27DPiMC+/Dz6cSUwtmGfEYFr8HmN3K2O/YON3qmeVJ7hGiMCU/CE17Vz+TgGr6EtpvQZUrelTfTT/H3HAhqvoe0WMbAqcCfj3rnyYbSyq1FBDK5OPIMyLZ0ZdZL/QBL4pmKJcHFxcXFxLesv6pLBKBe7EVYAAAAASUVORK5CYII="/></g>
+<g id="red"><image width="60" height="60" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADwAAAA8CAYAAAA6/NlyAAAACXBIWXMAAAsTAAALEwEAmpwYAAADSUlEQVRo3u2aTUgUYRjHn3cmx3XT1d2g7TJL4kUoooMsQkTk5iFS/Ag6JYSHkpIO1cIeIrKuXrLLGhIsktfES51abTvUgvZ1UKzWDyjX3SKT1l3Xr56HnTxIi67OwDvT+4c/LDO8/3d/zMf7zDMDoI+6XEx6G3dWbRhhyqY5gCMJYAEsgAWwABbAAlgAC2CjdKecSe+NAnYw6QPOcZsn4Ft2xsaNAi5hbALnuMET8FUF2BejgIuATeEcHTwBX5IBvhoFjNlzOEcbT8AXGMAPo4Ax+yfOcZ4n4HPolFHAmJ1Bn+UJ+CR6fdZZuaw37ExFJcES9AmegA/Tn4o41Fm9gUcc6pQGrPIEvA+98rjUrXvx8ajUPUbZ2hxcacZf4oroDXyz2BXB7CngUC8bldKw3sCNRfYwZg/zCNx/VFZ0P8JHJIWOcIhH4PsHmDSmNzBlUjaPwG0SQFxvYMrE7Is8Ah/Xlg8jfIxHYAW91NzcHB4YGBjVw01NTXSzWtKyuVS4vr4+nM1mN/Swz+cbwcwXwLG6ysrKPuoFjFnjmHmXZ+AzVBUlk8lfe4VNJBK/MWsV7eMZeD96ORQKvdkrcF9f3yhloe3AuZ57vd7hvQLX1NS8wqxnYAJdkSQpkU6nV3cLi2PXMGMesy6bAdhN197Q0NC73QIPDg5Sl3INfQhMokhdXd2uT2scS8tRBEykTjwl51Kp1EqhsDRGlmUqJzvNBFxBFVIwGIwWCtzb2/sax6bRTjCZnng8noKXJ1VVCbgfTKjTVITEYrH4TmGnp6fpVM6iT5kRGNvJMNHa2rrjm1dLSwvVzePaWFOqA29e3xcWFpa2g11cXEzT+m2WtTefStDJQCAQ2Q7Y7/fTUpTQxpha9xRFiVH1lA82k8ms22y2z7w/GRVSeaXb29uH8z3o0z5tKXKDRXQdcu+H8rVwMmYrNHbUDWnAHvPWJl1Dru8cBgvqqVcuHtkKTNtonxWBA/jpwuQ/PmeYpH1WBK6l6zXqUOf+wkYdnnntGq61IjD21CF+rbh883UM/Ybc5wwSWFQPFcY+fXNWrZNt+Bu39YCFVU2djB77wShZ62pUg8XVjV/lxOXcO6Nu+A9kQz/QbAMhISEhIaFN/QHcAvuP/5d41wAAAABJRU5ErkJggg=="/></g>
+  <g id="row">
+    <rect width="312" height="80" rx="10" fill="#fff"/>
+    <rect x="160" y="4" width="70" height="72" rx="7" fill="#e5f4ff" stroke="#008ae0" stroke-width="3"/>
+    <use xlink:href="#gray" x="9" y="10"/>
+    <use xlink:href="#blue" x="87" y="10"/>
+    <path d="M335 40h40l-9 -9m9 9l-9 9" fill="none" stroke="#68c6ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="400" width="298" height="80" rx="10" fill="#fff"/>
+    <path d="M400 27h298M400 54h298" stroke="#deebf8"/>
+  </g>
+  <path id="ink" d="M423 52q29 -47 57 -20t61 0q18 -19 36 4t47 4q23 -17 51 -1" stroke-width="6" stroke-linecap="round" fill="none"/>
+</defs>
+<g font-weight="600" font-size="18">
+  <text x="28" y="42" fill="#75ccff" font-family="Consolas,monospace">Pen Slot 03.exe</text>
+  <text x="590" y="42">Result on the page</text>
+  <text x="28" y="113">Before</text>
+  <text x="28" y="221">After the swap</text>
+</g>
+<g text-anchor="middle" fill="#b9c7d8" font-weight="600" font-size="18">
+  <text x="229" y="42">01</text><text x="307" y="42">02</text>
+  <text x="385" y="42" fill="#75ccff">03</text><text x="463" y="42">04</text>
+</g>
+<g transform="translate(190 66)">
+  <use xlink:href="#row"/>
+  <use xlink:href="#orange" x="165" y="10"/><use xlink:href="#red" x="243" y="10"/>
+  <use xlink:href="#ink" class="stroke" stroke="#ed8a15"/>
+</g>
+<g transform="translate(190 174)">
+  <use xlink:href="#row"/>
+  <use xlink:href="#red" x="165" y="10"/><use xlink:href="#orange" x="243" y="10"/>
+  <use xlink:href="#ink" class="stroke second" stroke="#e81123"/>
+</g>
+</svg>
