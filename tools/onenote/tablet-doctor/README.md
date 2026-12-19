@@ -1,44 +1,79 @@
-# Tablet Doctor
+# <img src="assets/icon.png" width="32" alt=""> Tablet Doctor
 
-Check installed launchers, pen settings and visible OneNote controls.
+Check installed files, pen settings and visible OneNote controls.
 
-![Open Tablet Doctor, review a missing slot and copy a report without personal paths.](assets/illustration.svg)
+<a id="example-report"></a>
 
-## Download v1.0.0
+![Example Tablet Doctor window with 18 matching launchers and seven Pen Slots.](assets/rendered-view.png)
 
-**[Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip.sha256)
+This example shows suite **1.1.0**. Check the counts against your installation using the Doctor that came with your build.
 
-**[Standalone EXE](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe)** · [SHA-256](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe.sha256)
+**Open in File Explorer** · Requires .NET Framework 4.5 or later.
 
-[Verify the checksum](../../../docs/installation.md) before running the unsigned download. Run the standalone EXE directly or extract the ZIP and run `.\Install.ps1` to install `Tablet Doctor.exe`.
+```text
+C:\GraphicTabletTools\OneNote\Tablet Doctor.exe
+```
 
 ## Run a check
 
-1. On Windows with .NET Framework 4.5 or later, open desktop OneNote on an editable page and expand **Draw**. File checks work even with OneNote closed.
-2. Double-click `Tablet Doctor.exe` from Explorer. It scans `C:\GraphicTabletTools\OneNote` automatically. Use **Choose folder** for a custom installation. Select the parent of `Slots`.
-3. Read the results. Expand **View** in OneNote and click **Run diagnostics** again to check Zoom 100. Only controls exposed by the current ribbon can be inspected. With multiple windows, Doctor checks the first desktop main window it finds.
-4. **Copy report** replaces the clipboard with the current results. Review them before sharing. Reports include relative launcher names, slot numbers and check results. They omit the install path, notebook titles, custom pen names and raw settings.
+1. Open Tablet Doctor. It checks the default installation automatically. For a custom path, click **Choose folder** and select the folder containing `Slots`.
+2. File checks work with OneNote closed. For live checks, expand **Draw** and click **Run diagnostics**. Repeat on **View** to check 100% zoom. Doctor uses the first desktop OneNote window it finds.
 
-| Result | What to do |
+## Read the results
+
+**Seven missing files?** Use the Tablet Doctor that came with your suite. The current build checks `Slots\Pen Slot 01.exe` through `Slots\Pen Slot 07.exe`. The older published version expects the previous filenames. Mixing the two builds can flag working shortcuts as missing. [Compare filenames](../../../docs/migration.md#pen-slot-filenames).
+
+**Other tablet brands** · The HuionTablet row checks only for `HuionTablet` or `HuionTabletCore`. **Review** is expected when neither runs. Skip that row if you use another driver. [Test your button](../../../docs/tablet-setup.md#assign-a-button) separately.
+
+| Status | What to check |
 |---|---|
-| Pass | The displayed check succeeded. Compare the hardware action separately in OneNote. |
-| Review | Follow the row's suggestion. A different tool version or an intentional partial install can also cause this result. |
-| Not checked | Open the relevant tab, expand the ribbon or widen the window. Some features depend on the OneNote build. |
+| Pass | The check succeeded. A running driver process alone cannot confirm button assignments. |
+| Review | Read the row. A partial installation or a different version can explain a missing match. |
+| Not checked | Show the relevant tab, widen OneNote and try again. |
 
-The reference list comes from the manifests for 12 actions with 18 launchers. Doctor compares embedded product IDs and versions. Use published SHA-256 checksums to verify downloads. A HuionTablet or HuionTabletCore process indicates that software is running. Verify the connected tablet, profile and key assignments in [HuionTablet](../../../docs/tablet-setup.md).
+Doctor compares IDs and versions for 18 launchers. It checks `Pair.txt` syntax separately from Pen Slot availability. [Recorded example](../../../tests/README.md#recorded-results) · 15 passed, 0 to review, 1 unchecked because the zoom control was hidden.
 
-Doctor runs on demand and stays offline. It does not open driver exports, read page content, activate commands, change settings or install anything. It checks the syntax of `Pair.txt` separately from whether both pens are available in the visible gallery. See [troubleshooting](../../../docs/troubleshooting.md) for fixes.
+**Copy report** replaces the clipboard. Reports include relative filenames and Pen Slot numbers. They omit the install path, notebook titles, pen names and raw settings. Review before sharing.
 
-## Build or run from PowerShell
+## Text report
 
-From the repository root, build the standalone EXE and `onenote-tablet-doctor-v1.0.0.zip` with its installer. No installation is required to run the EXE.
+From PowerShell in the installed folder, run the first command for the default installation or the second for a custom folder.
 
 ```powershell
-.\scripts\build.ps1 -Tool tablet-doctor -Package
-& '.\dist\packages\Tablet Doctor.exe' --report | Out-String
+& '.\Tablet Doctor.exe' --report | Out-String
+& '.\Tablet Doctor.exe' --report --root 'D:\Tablet Tools\OneNote' | Out-String
+```
+
+Exit codes are `0` for no Review rows, `1` for at least one Review and `2` for invalid arguments. **Not checked** rows count separately.
+
+<details>
+<summary>Illustrated example</summary>
+
+![Tablet Doctor flags a missing slot and offers to copy the report.](assets/illustration.svg)
+
+</details>
+
+## Download v1.0.0
+
+| Download | SHA-256 | After [verification](../../../docs/installation.md#verify-the-download) |
+|---|---|---|
+| [Installer ZIP](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip) | [ZIP checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/onenote-tablet-doctor-v1.0.0.zip.sha256) | [Run the installer](../../../docs/installation.md#install-a-zip) |
+| [Tablet-Doctor.exe](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe) | [EXE checksum](https://github.com/Mahendra2409/graphic-tablet-tools/releases/download/onenote-tablet-doctor%40v1.0.0/Tablet-Doctor.exe.sha256) | Run directly |
+
+[All shortcuts](../../../README.md#available-shortcuts) · [Troubleshooting](../../../docs/troubleshooting.md) · [Release notes](https://github.com/Mahendra2409/graphic-tablet-tools/releases/tag/onenote-tablet-doctor%40v1.0.0)
+
+<details>
+<summary>Source and build</summary>
+
+**Tablet Doctor** · Check installed launchers, pen settings and visible OneNote controls.
+
+[Entry point](src/TabletDoctor.cs) · [Checks](src/Diagnostics.cs) · [Window](src/DoctorForm.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+
+From the [repository root](../../../docs/development.md#requirements), build the full suite and check its files without installing. To build only Doctor, replace `-All` with `-Tool tablet-doctor`.
+
+```powershell
+.\scripts\build.ps1 -All -Package
 & '.\dist\packages\Tablet Doctor.exe' --report --root '.\dist\OneNote' | Out-String
 ```
 
-Pipe the Windows executable's output as shown for a text-only report. Exit code 0 means no Review rows, 1 means at least one Review and 2 indicates invalid arguments. Unchecked items are counted separately. Omit `--report` for the graphical window.
-
-[Entry point](src/TabletDoctor.cs) · [Checks](src/Diagnostics.cs) · [Window](src/DoctorForm.cs) · [Manifest](tool.json) · [Changelog](CHANGELOG.md)
+</details>

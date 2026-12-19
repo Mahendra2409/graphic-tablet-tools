@@ -1,29 +1,36 @@
-# Assign and back up Huion controls
+# Assign a tablet or pen button
 
-These instructions use the Huion V15 driver. Other versions may label controls differently. See [Huion’s driver guide](https://support.huion.com/en/support/solutions/articles/44002356041).
+[Install the suite](installation.md) · [Choose a shortcut](../README.md#available-shortcuts) · [Troubleshooting](troubleshooting.md)
 
-HuionTablet imports a binary `.cfg` created by the driver. The `profile.json` and `keymap.json` files in [configs](../configs) describe a diagram. Renaming them cannot create a driver backup.
+Your Windows tablet driver must be able to launch a program while desktop OneNote stays in front. Button names and menu labels vary by driver. A keyboard shortcut field alone cannot launch these files.
 
-## Back up the active profile
+## Back up your settings
 
-1. Connect the tablet. In HuionTablet, check the model and select the OneNote application profile.
-2. Open **Settings → Backup → Export**. Save the original file in a dated folder such as `C:\GraphicTabletTools\Backups\Huion\H1060P\2026-12-18`. Use a new filename for every export.
-3. Keep a separate copy of `Pair.txt` and record the install folder. The driver export includes absolute paths and does not bundle the programs.
-4. Keep raw exports outside public repositories. The repository ignores `backups` and `*.cfg`. Git ignores do not remove earlier versions from commit history.
+Export the current profile if your driver supports it. Otherwise, record the button assignments. Keep the backup private. Save your install path and a copy of `Pair.txt` separately.
 
-For a GitHub backup, use a separate **private** repository. Check the destination and visibility before pushing. Keep the original export and any migrated copy under distinct names. Saving into a local clone requires a commit and push to update GitHub.
+## Assign a button
 
-## Assign programs
+1. Open desktop OneNote. In your tablet driver, select the tablet or pen. If it supports application profiles, choose `ONENOTE.EXE`.
+2. Select an enabled button. Choose the option to launch a program and browse to the installed shortcut. For **Pen Slot 01**, choose `C:\GraphicTabletTools\OneNote\Slots\Pen Slot 01.exe` in the default installation.
+3. Leave arguments blank. Save the assignment and return to a blank OneNote page.
+4. Open **Draw**, check that you have an editable pen and select **Eraser**. Press the button. The first [Pen Slot](pen-slots.md) should become active.
 
-1. In HuionTablet's application selector, choose `ONENOTE.EXE`. If missing, open OneNote and add its running application to the profile list.
-2. Select **Pen Tablet → Press Key**. Enable press keys for physical buttons or enable soft keys for the numbered strip.
-3. Choose a key, then **Run Program → Browse**. Select the installed executable. Leave arguments blank and confirm. Use **Keyboard Key** for a keyboard shortcut.
-4. Switch back to a blank OneNote page. Press the assigned button and compare the result with the [tool guide](../README.md). Repeat for each position.
+After an upgrade, [update each assignment](migration.md#pen-slot-filenames) that points to an older launcher. Check menu tiles as well as tablet and pen buttons.
 
-For the radial pen selector, bind `Pen Menu.exe` directly. For the driver's six-tile Quick Menu, open **Digital Pen**, select a side button and assign **Quick Menu**. Edit each tile separately. These two menus operate independently.
+## Check your assignment
+
+Test shortcuts from OneNote. Double-clicking a launcher in File Explorer usually leaves Explorer in front, so the shortcut exits without acting.
+
+If the button works everywhere except OneNote, check which application profile is active. If it opens a file browser, make sure you chose the EXE itself and saved the assignment.
+
+For a suggested mix of keyboard shortcuts, pen selections and drawing tools, see the [example button layout](../README.md#example-button-layout).
 
 ## Restore or transfer
 
-Export your current settings first. Open **Settings → Backup → Import** and select the `.cfg` matching your installed paths. Use a migrated copy for the permanent installation and the original to roll back. Check the selected application, enabled controls and every Run Program path. Browse again for any moved or renamed executable. Restore `Pair.txt` separately. Verify each button and export a fresh copy after the last change.
+Install at the same path and restore `Pair.txt`. Import your saved profile if supported or recreate the assignments. [Update any changed paths](migration.md) and test each button.
 
-See the [H1060P example](../configs/huion-h1060p/example-onenote/README.md) for a suggested arrangement. Configure it manually in HuionTablet. No public driver export is included.
+## Driver examples
+
+[HuionTablet V15 screenshots](huion.md) · [Inspiroy H1060P example layout](../configs/huion-h1060p/example-onenote/README.md)
+
+The H1060P assignments are suggestions for manual setup.

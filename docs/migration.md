@@ -1,42 +1,53 @@
-# Move existing OneNote bindings
+# Move existing OneNote shortcuts
 
-1. [Export your current settings](tablet-setup.md) and keep a copy of `OneNote\Extras\Pair.txt`.
-2. [Build and install the suite](installation.md). Leave the original `OneNote` folder in place. The new location for every file below is `C:\GraphicTabletTools\OneNote`.
-3. Compare the original pen pair with the new `Pair.txt`. Copy your preferred values into the installed file.
-4. If you have a migrated `.cfg` for this driver and install location, [import it](tablet-setup.md) and verify the assignments. Otherwise inspect every **Run Program** path in the OneNote profile, including soft keys and Quick Menu. Choose the matching new file and leave arguments blank.
+Use this guide when a driver profile points to an older folder. If all paths already match, follow [Update or uninstall](installation.md#update-or-uninstall).
 
-| Earlier file relative to OneNote | New file |
-|---|---|
-| 01 Dark Blue.exe | Slots\Slot 01.exe |
-| 02 Gray.exe | Slots\Slot 02.exe |
-| 03 Red.exe | Slots\Slot 03.exe |
-| 04 Orange.exe | Slots\Slot 04.exe |
-| 05 Yellow Highlighter.exe | Slots\Slot 05.exe |
-| 06 Light Blue Fountain.exe | Slots\Slot 06.exe |
-| 07 Green Brush.exe | Slots\Slot 07.exe |
-| Slots\Slot 01.exe through Slots\Slot 07.exe | Same filenames under Slots in the new folder |
-| 08 Eraser.exe | Eraser.exe |
-| 08 Pen-Eraser.exe | Pen-Eraser.exe |
-| 09 Lasso Select.exe | Lasso Select.exe |
-| 10 Select and Type.exe | Select and Type.exe |
-| 11 Panning Hand.exe | Panning Hand.exe |
-| 12 Text Pen.exe | Text Pen.exe |
-| 13 Laser Pointer.exe | Laser Pointer.exe |
-| Extras\Insert Space.exe | Insert Space.exe |
-| Extras\Pen Menu.exe | Pen Menu.exe |
-| Extras\Switch Pens.exe | Switch Pens.exe |
-| Extras\Zoom 100.exe | Zoom 100.exe |
+## Pen Slot filenames
 
-The old color labels were positional aliases. Check the current Draw order before assigning slots. Keep existing keyboard shortcuts unless you intentionally want to replace them.
+Only `Pen Slot NN.exe` filenames work in the current build. The published suite v1.2.0 and Pen Slots v1.0.0 used `Slot NN.exe`. The folder stays `Slots`.
 
-## Moving from a repository installation
+1. Export a private backup of your driver settings. Keep the old installation for rollback.
+2. [Install the current build](installation.md#from-source), including its matching Tablet Doctor. Renaming an old executable cannot update its parser.
+3. In your driver, replace each old path with the same numbered Pen Slot. For example, change `Slots\Slot 03.exe` to `Slots\Pen Slot 03.exe`. Alternatively, import an updated profile for the same device and installation folder.
+4. Check every button and menu tile, including repeated assignments. On a blank OneNote page, select Eraser before testing each button. Confirm that the expected pen becomes active.
 
-The installer leaves `Programs\OneNote` and earlier `OneNote` launchers untouched. If you used either location, migrate **all** absolute Run Program paths, including Quick Menu tiles. A flat `Programs\OneNote\Slot 01.exe` becomes `C:\GraphicTabletTools\OneNote\Slots\Slot 01.exe`. An ordinary `Programs\OneNote\Eraser.exe` becomes `C:\GraphicTabletTools\OneNote\Eraser.exe`.
+A current launcher copied under a retired filename exits with code `2`. An old EXE left in place by an upgrade is a separate, older program. Point the driver to the new file.
 
-Subsequent updates at the same destination preserve the paths and existing `Pair.txt`. A customized pair in an older folder must be copied once.
+## Before changing buttons
+
+1. [Back up your assignments](tablet-setup.md#back-up-your-settings). Keep the old programs and a private backup outside the checkout so you can roll back.
+2. [Install the suite](installation.md). The default destination is `C:\GraphicTabletTools\OneNote`.
+3. Compare the old `OneNote\Extras\Pair.txt` or `Programs\OneNote\Pair.txt` with the installed `Pair.txt`. Transfer your preferred [pair](../tools/onenote/switch-pens/README.md#choose-two-pens) once. Future updates preserve it.
+
+## Match old paths to installed files
+
+Check each button or menu item that launches a program. [Browse to the new file](tablet-setup.md#assign-a-button) and leave arguments blank. Keep existing keyboard shortcuts. If you already have a migrated driver export for this destination, you can [import it](tablet-setup.md#restore-or-transfer) and verify the paths.
+
+### Path lookup
+
+The two legacy columns show paths under the old folders. The last column starts at the new installation folder. Old color labels indicated positions. [Check the current Draw order](pen-slots.md).
+
+| Icon | Legacy `OneNote\` path | Legacy flat `Programs\OneNote\` path | New target path |
+|---|---|---|---|
+| <img src="../tools/onenote/pen-slots/assets/icon.png" width="24" alt=""> | `01 Dark Blue.exe` | `Slot 01.exe` | `Slots\Pen Slot 01.exe` |
+| <img src="../tools/onenote/pen-slots/assets/icon.png" width="24" alt=""> | `02 Gray.exe` | `Slot 02.exe` | `Slots\Pen Slot 02.exe` |
+| <img src="../tools/onenote/pen-slots/assets/icon.png" width="24" alt=""> | `03 Red.exe` | `Slot 03.exe` | `Slots\Pen Slot 03.exe` |
+| <img src="../tools/onenote/pen-slots/assets/icon.png" width="24" alt=""> | `04 Orange.exe` | `Slot 04.exe` | `Slots\Pen Slot 04.exe` |
+| <img src="../tools/onenote/pen-slots/assets/icon.png" width="24" alt=""> | `05 Yellow Highlighter.exe` | `Slot 05.exe` | `Slots\Pen Slot 05.exe` |
+| <img src="../tools/onenote/pen-slots/assets/icon.png" width="24" alt=""> | `06 Light Blue Fountain.exe` | `Slot 06.exe` | `Slots\Pen Slot 06.exe` |
+| <img src="../tools/onenote/pen-slots/assets/icon.png" width="24" alt=""> | `07 Green Brush.exe` | `Slot 07.exe` | `Slots\Pen Slot 07.exe` |
+| <img src="../tools/onenote/eraser/assets/icon.png" width="24" alt=""> | `08 Eraser.exe` | `Eraser.exe` | `Eraser.exe` |
+| <img src="../tools/onenote/pen-eraser/assets/icon.png" width="24" alt=""> | `08 Pen-Eraser.exe` | `Pen-Eraser.exe` | `Pen-Eraser.exe` |
+| <img src="../tools/onenote/lasso-select/assets/icon.png" width="24" alt=""> | `09 Lasso Select.exe` | `Lasso Select.exe` | `Lasso Select.exe` |
+| <img src="../tools/onenote/select-and-type/assets/icon.png" width="24" alt=""> | `10 Select and Type.exe` | `Select and Type.exe` | `Select and Type.exe` |
+| <img src="../tools/onenote/panning-hand/assets/icon.png" width="24" alt=""> | `11 Panning Hand.exe` | `Panning Hand.exe` | `Panning Hand.exe` |
+| <img src="../tools/onenote/text-pen/assets/icon.png" width="24" alt=""> | `12 Text Pen.exe` | `Text Pen.exe` | `Text Pen.exe` |
+| <img src="../tools/onenote/laser-pointer/assets/icon.png" width="24" alt=""> | `13 Laser Pointer.exe` | `Laser Pointer.exe` | `Laser Pointer.exe` |
+| <img src="../tools/onenote/insert-space/assets/icon.png" width="24" alt=""> | `Extras\Insert Space.exe` | `Insert Space.exe` | `Insert Space.exe` |
+| <img src="../tools/onenote/pen-menu/assets/icon.png" width="24" alt=""> | `Extras\Pen Menu.exe` | `Pen Menu.exe` | `Pen Menu.exe` |
+| <img src="../tools/onenote/switch-pens/assets/icon.png" width="24" alt=""> | `Extras\Switch Pens.exe` | `Switch Pens.exe` | `Switch Pens.exe` |
+| <img src="../tools/onenote/zoom-100/assets/icon.png" width="24" alt=""> | `Extras\Zoom 100.exe` | `Zoom 100.exe` | `Zoom 100.exe` |
 
 ## Confirm or roll back
 
-Test one assignment at a time. If it fails, point that button back to its old file or import the saved profile with its original paths. Export a fresh profile after [live testing](../tests/README.md).
-
-The original folder is ignored in the refactored checkout. Keep a private backup outside the working tree before cleaning ignored files or switching to branches that track those paths. Old releases and earlier Git commits may still contain raw exports. Remove obsolete programs only after verifying that no driver profile refers to them.
+Test one button at a time in OneNote. If it fails, point it back to the old file or restore the original profile. Save a fresh backup once the new assignments work. Keep the old files until no profile uses them and you no longer need rollback.
