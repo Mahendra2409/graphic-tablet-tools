@@ -1,1 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 286" font-family="Segoe UI, Inter, sans-serif"><title>Select and Type</title><rect x="0.5" y="0.5" width="919" height="285" rx="18" fill="#0B0D11" stroke="#222732"/><g transform="translate(26,16)"><rect x="0" y="0" width="32" height="32" rx="8" fill="#F7F8FA" stroke="#D3D8E2"/><g transform="translate(16,16)"><g transform="translate(0,0) scale(0.48)"><polygon points="-11,-19 -11,16 -2,7 4,20 10,17 4,4 16,4" fill="#FFFFFF" stroke="#1F242D" stroke-width="2.3" stroke-linejoin="round"/></g></g></g><text x="70" y="38" font-size="19" font-weight="700" fill="#F3F5F8" letter-spacing="-0.2">Select and Type</text><rect x="702.4" y="20" width="191.6" height="24" rx="12" fill="#21162B" stroke="#5C3578"/><text x="798.2" y="35.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#D7A8F5" letter-spacing="0.4">ONENOTE DRAW · SELECTION</text><rect x="24" y="64" width="268" height="200" rx="13" fill="#12151C" stroke="#252C38" stroke-width="1"/><rect x="38" y="76" width="26" height="17" rx="5" fill="#182230" stroke="#2E3848"/><text x="51" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#6CC4FF">01</text><rect x="70" y="98" width="176" height="86" rx="10" fill="#FFFFFF" stroke="#D3D8E2"/><path d="M92 152 q20 -36 32 -8 t32 -6 t34 4" fill="none" stroke="#004F8B" stroke-width="4" stroke-linecap="round"/><rect x="186.0" y="102.0" width="44" height="44" rx="12" fill="#F7F8FA" stroke="#D3D8E2" stroke-width="1.3"/><g transform="translate(0,0)"><g transform="translate(208,124) scale(0.72)"><path d="M-11 -22 H11 V-1 C11 5 7 12 4 15 H-4 C-7 12 -11 5 -11 -1 Z" fill="#004F8B" stroke="#14181F" stroke-width="2" stroke-linejoin="round"/><path d="M-10.5 -1 H10.5 C9.2 6 6.2 12 4 15 H-4 C-6.2 12 -9.2 6 -10.5 -1 Z" fill="#FFFFFF" stroke="#14181F" stroke-width="2" stroke-linejoin="round"/><path d="M-3.5 15 H3.5 C2.8 19 1.3 22 0 23.5 C-1.3 22 -2.8 19 -3.5 15 Z" fill="#004F8B" stroke="#14181F" stroke-width="1.8" stroke-linejoin="round"/></g></g><text x="158.0" y="233" text-anchor="middle" font-size="14" font-weight="600" fill="#F3F5F8">Drawing mode</text><text x="158.0" y="251" text-anchor="middle" font-size="11" fill="#8E9BAE">Stylus creates ink</text><path d="M302 164.0 h14 M311 159.0 l5 5 -5 5" fill="none" stroke="#525D70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="326" y="64" width="268" height="200" rx="13" fill="#101E2E" stroke="#0099FF" stroke-width="1.5"/><rect x="340" y="76" width="26" height="17" rx="5" fill="#182230" stroke="#0084E8"/><text x="353" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#6CC4FF">02</text><rect x="421.0" y="102.0" width="78" height="78" rx="12" fill="#E8F4FF" stroke="#0099FF" stroke-width="2.2"/><g transform="translate(0,0)"><g transform="translate(460,141) scale(1.15)"><polygon points="-11,-19 -11,16 -2,7 4,20 10,17 4,4 16,4" fill="#FFFFFF" stroke="#1F242D" stroke-width="2.3" stroke-linejoin="round"/></g></g><text x="460.0" y="233" text-anchor="middle" font-size="14" font-weight="600" fill="#F3F5F8">Activate Select</text><text x="460.0" y="251" text-anchor="middle" font-size="11" fill="#8E9BAE">Draw tab</text><path d="M604 164.0 h14 M613 159.0 l5 5 -5 5" fill="none" stroke="#525D70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="628" y="64" width="268" height="200" rx="13" fill="#12151C" stroke="#252C38" stroke-width="1"/><rect x="642" y="76" width="26" height="17" rx="5" fill="#182230" stroke="#2E3848"/><text x="655" y="88" text-anchor="middle" font-size="10" font-weight="700" fill="#6CC4FF">03</text><rect x="674" y="98" width="176" height="86" rx="10" fill="#FFFFFF" stroke="#D3D8E2"/><text x="752" y="151" text-anchor="middle" font-size="30" font-weight="600" fill="#1E293B">Note</text><line x1="792" y1="124" x2="792" y2="158" stroke="#0084E8" stroke-width="2.5"/><text x="762.0" y="233" text-anchor="middle" font-size="14" font-weight="600" fill="#F3F5F8">Click to type or select</text><text x="762.0" y="251" text-anchor="middle" font-size="11" fill="#8E9BAE">Caret appears on canvas</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 286" width="920" height="286" font-family="Segoe UI, Inter, -apple-system, Arial, sans-serif" role="img" aria-label="Select and Type walkthrough">
+  <title>Select and Type</title>
+  <desc>Switches OneNote Draw out of ink mode so clicking selects objects or places a typing cursor on the page.</desc>
+  <defs>
+    <linearGradient id="st-bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0E1219"/>
+      <stop offset="100%" stop-color="#090B10"/>
+    </linearGradient>
+    <pattern id="st-dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.95" fill="#202838" opacity="0.72"/>
+    </pattern>
+    <radialGradient id="st-amb" cx="50%" cy="54%" r="48%">
+      <stop offset="0%" stop-color="#8B5CF6" stop-opacity="0.09"/>
+      <stop offset="100%" stop-color="#8B5CF6" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="st-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131822"/>
+      <stop offset="100%" stop-color="#0E1219"/>
+    </linearGradient>
+    <linearGradient id="st-card2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12243B"/>
+      <stop offset="100%" stop-color="#0C1726"/>
+    </linearGradient>
+    <linearGradient id="st-hdiv" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#232B3A" stop-opacity="0"/>
+      <stop offset="14%" stop-color="#232B3A" stop-opacity="1"/>
+      <stop offset="86%" stop-color="#232B3A" stop-opacity="1"/>
+      <stop offset="100%" stop-color="#232B3A" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="st-key" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#232C3C"/>
+      <stop offset="100%" stop-color="#141A24"/>
+    </linearGradient>
+    <pattern id="st-grid" width="12" height="12" patternUnits="userSpaceOnUse">
+      <path d="M12 0H0V12" fill="none" stroke="#E9EEF6" stroke-width="0.75"/>
+    </pattern>
+    <pattern id="st-rules" width="12" height="13" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="12.5" x2="12" y2="12.5" stroke="#E9EEF6" stroke-width="0.8"/>
+    </pattern>
+    <filter id="st-sh" x="-12%" y="-16%" width="124%" height="140%">
+      <feDropShadow dx="0" dy="4" stdDeviation="5" flood-color="#020408" flood-opacity="0.45"/>
+    </filter>
+    <filter id="st-bsh" x="-22%" y="-22%" width="144%" height="144%">
+      <feDropShadow dx="0" dy="0" stdDeviation="4" flood-color="#0099FF" flood-opacity="0.40"/>
+    </filter>
+    <filter id="st-rsh" x="-28%" y="-28%" width="156%" height="156%">
+      <feGaussianBlur stdDeviation="2.6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Frame -->
+  <rect x="0.5" y="0.5" width="919" height="285" rx="16" fill="url(#st-bg)" stroke="#222A38" stroke-width="1"/>
+  <rect x="1" y="1" width="918" height="284" rx="15.5" fill="url(#st-dots)"/>
+  <ellipse cx="460.0" cy="166" rx="220" ry="120" fill="url(#st-amb)"/>
+  <line x1="22" y1="1.2" x2="898" y2="1.2" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- Header -->
+  <g>
+    <rect x="24" y="13" width="30" height="30" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/>
+    <g transform="translate(39.0,28.0) scale(0.460)"><polygon points="-10.5,-19 -10.5,15.5 -1.8,7 4.2,20 10.2,17 4.2,4.2 16,4.2" fill="#FFFFFF" stroke="#1E242E" stroke-width="2.3" stroke-linejoin="round"/></g>
+    <text x="64" y="33.5" font-size="16.5" font-weight="700" fill="#F3F5F8" letter-spacing="-0.25">Select and Type</text>
+    <text x="192.0" y="33" font-size="15" font-weight="300" fill="#3B4759">/</text>
+    <rect x="204.0" y="18.5" width="130.8" height="20" rx="5.5" fill="#131923" stroke="#252F40" stroke-width="0.9"/>
+    <text x="269.4" y="32" text-anchor="middle" font-size="9.8" font-weight="600" font-family="Cascadia Mono, Consolas, ui-monospace, monospace" fill="#9FB1C8">Select and Type.exe</text>
+    <rect x="719.2" y="17" width="176.8" height="22" rx="11" fill="#1D142B" stroke="#56327C" stroke-width="1"/>
+    <circle cx="731.2" cy="28" r="3" fill="#C084FC"/>
+    <text x="740.2" y="31.5" font-size="9.4" font-weight="700" letter-spacing="0.55" fill="#D8B4FE">ONENOTE DRAW · SELECTION</text>
+  </g>
+  <line x1="24" y1="54" x2="896" y2="54" stroke="url(#st-hdiv)" stroke-width="1"/>
+
+  <!-- 3-Stage Walkthrough -->
+  <!-- Stage 01: DRAW MODE -->
+  <g>
+    <rect x="24" y="66" width="272" height="202" rx="12" fill="url(#st-card)" stroke="#232B3A" stroke-width="1"/>
+    <line x1="38" y1="67" x2="282" y2="67" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1" stroke-linecap="round"/>
+    <rect x="37" y="77" width="23" height="16" rx="4.5" fill="#171F2C" stroke="#2C374A" stroke-width="0.9"/><text x="48.5" y="88.1" text-anchor="middle" font-size="9" font-weight="700" font-family="Cascadia Mono, Consolas, ui-monospace, monospace" fill="#93C5FD">01</text>
+    <text x="282" y="88.2" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#A2B4CC">DRAW MODE</text>
+    <g><clipPath id="st-s1"><rect x="46.0" y="102.0" width="228.0" height="112.0" rx="8.5"/></clipPath><g filter="url(#st-sh)"><rect x="46.0" y="102.0" width="228.0" height="112.0" rx="8.5" fill="#FFFFFF"/></g><g clip-path="url(#st-s1)"><rect x="46.0" y="120.5" width="228.0" height="93.5" fill="url(#st-grid)"/><rect x="46.0" y="102.0" width="228.0" height="18.5" fill="#F5F7FA"/><line x1="46.0" y1="120.5" x2="274.0" y2="120.5" stroke="#E2E8F0" stroke-width="0.9"/><rect x="54.0" y="106.5" width="9.5" height="9.5" rx="2.4" fill="#7719AA"/><text x="58.8" y="113.7" text-anchor="middle" font-size="6.4" font-weight="800" fill="#FFFFFF">N</text><text x="68.0" y="114.1" font-size="8.2" font-weight="700" fill="#4C1D95">Draw</text><rect x="68.0" y="118.5" width="20.4" height="2" rx="1" fill="#7719AA"/><rect x="220.4" y="105.5" width="47.6" height="12" rx="6" fill="#E8EDF5" stroke="#CBD5E1" stroke-width="0.7"/><text x="244.2" y="114.1" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Cascadia Mono, Consolas, ui-monospace, monospace" fill="#334155">Pen mode</text><path d="M72 180 q20 -34 34 -8 t34 -6 t36 4" fill="none" stroke="#004F8B" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(178.0,168.0) rotate(32) scale(0.600)"><path d="M-4.8 -12 L0 0 L4.8 -12 Z" fill="#CBD5E1" stroke="#0F172A" stroke-width="1.2" stroke-linejoin="round"/><rect x="-4.8" y="-76" width="9.6" height="65" rx="4.5" fill="#2A3446" stroke="#475569" stroke-width="1.2"/><rect x="-2" y="-44" width="4" height="17" rx="2" fill="#22A8FF"/><rect x="-2.8" y="-70" width="2" height="18" rx="1" fill="#FFFFFF" opacity="0.16"/></g><g><rect x="218.0" y="132.0" width="36.0" height="36.0" rx="8.3" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.2"/><g opacity="1"><g transform="translate(236.0,150.0) scale(0.520)"><path d="M-11 -21 H11 V-1 C11 5.5 7 12 4 15 H-4 C-7 12 -11 5.5 -11 -1 Z" fill="#004F8B" stroke="#171C24" stroke-width="2" stroke-linejoin="round"/><rect x="-7" y="-17.5" width="4" height="12" rx="1.5" fill="#FFFFFF" opacity="0.22"/><path d="M-10.5 -1 H10.5 C9.2 6 6.2 12 4 15 H-4 C-6.2 12 -9.2 6 -10.5 -1 Z" fill="#FFFFFF" stroke="#171C24" stroke-width="2" stroke-linejoin="round"/><path d="M-3.5 15 H3.5 C2.8 19.2 1.3 22 0 23.6 C-1.3 22 -2.8 19.2 -3.5 15 Z" fill="#004F8B" stroke="#171C24" stroke-width="1.8" stroke-linejoin="round"/></g></g></g><text x="70" y="202" font-size="7.8" font-weight="600" fill="#64748B">Stylus creates ink strokes</text></g><rect x="46.0" y="102.0" width="228.0" height="112.0" rx="8.5" fill="none" stroke="#CBD5E1" stroke-width="1"/></g>
+    <text x="160.0" y="236.5" text-anchor="middle" font-size="14.5" font-weight="600" fill="#F3F5F8" letter-spacing="-0.1">Start in drawing mode</text><text x="160.0" y="253.5" text-anchor="middle" font-size="12" fill="#B6C6DA">Stylus adds new ink strokes</text>
+  </g>
+  <g><line x1="296.0" y1="162.0" x2="324.0" y2="162.0" stroke="#1F5B8C" stroke-width="1.2"/><circle cx="310.0" cy="162.0" r="11" fill="#121822" stroke="#1F5B8C" stroke-width="1.2"/><path d="M308.0 158.0 L312.5 162.0 L308.0 166.0" fill="none" stroke="#6CC4FF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <!-- Stage 02: ACTIVATE -->
+  <g>
+    <rect x="322.5" y="64.5" width="275" height="205" rx="13.5" fill="none" stroke="#0099FF" stroke-opacity="0.16" stroke-width="4"/>
+    <rect x="324" y="66" width="272" height="202" rx="12" fill="url(#st-card2)" stroke="#0A84E0" stroke-width="1.45"/>
+    <line x1="338" y1="67" x2="582" y2="67" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1" stroke-linecap="round"/>
+    <rect x="337" y="77" width="23" height="16" rx="4.5" fill="#0E2D4C" stroke="#0084E8" stroke-width="0.9"/><text x="348.5" y="88.1" text-anchor="middle" font-size="9" font-weight="700" font-family="Cascadia Mono, Consolas, ui-monospace, monospace" fill="#7DD3FC">02</text>
+    <text x="582" y="88.2" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#7DD3FC">ACTIVATE</text>
+    <g><clipPath id="st-s2"><rect x="346.0" y="102.0" width="228.0" height="112.0" rx="8.5"/></clipPath><g filter="url(#st-sh)"><rect x="346.0" y="102.0" width="228.0" height="112.0" rx="8.5" fill="#FFFFFF"/></g><g clip-path="url(#st-s2)"><rect x="346.0" y="120.5" width="228.0" height="93.5" fill="none"/><rect x="346.0" y="102.0" width="228.0" height="18.5" fill="#F5F7FA"/><line x1="346.0" y1="120.5" x2="574.0" y2="120.5" stroke="#E2E8F0" stroke-width="0.9"/><rect x="354.0" y="106.5" width="9.5" height="9.5" rx="2.4" fill="#7719AA"/><text x="358.8" y="113.7" text-anchor="middle" font-size="6.4" font-weight="800" fill="#FFFFFF">N</text><text x="368.0" y="114.1" font-size="8.2" font-weight="700" fill="#4C1D95">Draw</text><rect x="368.0" y="118.5" width="20.4" height="2" rx="1" fill="#7719AA"/><rect x="529.8" y="105.5" width="38.2" height="12" rx="6" fill="#DCEEFF" stroke="#60B5FA" stroke-width="0.7"/><text x="548.9" y="114.1" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Cascadia Mono, Consolas, ui-monospace, monospace" fill="#0369A1">Active</text><g><rect x="376.5" y="136.5" width="51.0" height="51.0" rx="13.1" fill="#0099FF" opacity="0.16"/><rect x="380.0" y="140.0" width="44.0" height="44.0" rx="10.1" fill="#EBF6FF" stroke="#0099FF" stroke-width="2"/><g opacity="1"><g transform="translate(402.0,162.0) scale(0.680)"><polygon points="-10.5,-19 -10.5,15.5 -1.8,7 4.2,20 10.2,17 4.2,4.2 16,4.2" fill="#FFFFFF" stroke="#1E242E" stroke-width="2.3" stroke-linejoin="round"/></g></g><rect x="383.4" y="190.0" width="37.2" height="14" rx="4.5" fill="#0084E8" stroke="#38BDF8" stroke-width="0.9"/><text x="402.0" y="200.1" text-anchor="middle" font-size="8.2" font-weight="700" font-family="Cascadia Mono, Consolas, ui-monospace, monospace" fill="#FFFFFF">Select</text></g><g><rect x="442.0" y="142.0" width="40.0" height="40.0" rx="9.2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><g opacity="0.52"><g transform="translate(462.0,162.0) scale(0.560)" fill="none" stroke="#1E293B" stroke-width="2.4" stroke-linecap="round"><circle cx="-2" cy="-3" r="14.5" stroke-dasharray="4.2 3.4"/><circle cx="-2" cy="11.5" r="4.2" fill="#FFFFFF" stroke="#0084E8" stroke-width="2.2"/><path d="M3 12 Q15 11.5 19.5 19.5" stroke-dasharray="3.8 3"/></g></g></g><g><rect x="500.0" y="142.0" width="40.0" height="40.0" rx="9.2" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1"/><g opacity="0.52"><g transform="translate(520.0,162.0) scale(0.560)"><path d="M-11 -21 H11 V-1 C11 5.5 7 12 4 15 H-4 C-7 12 -11 5.5 -11 -1 Z" fill="#004F8B" stroke="#171C24" stroke-width="2" stroke-linejoin="round"/><rect x="-7" y="-17.5" width="4" height="12" rx="1.5" fill="#FFFFFF" opacity="0.22"/><path d="M-10.5 -1 H10.5 C9.2 6 6.2 12 4 15 H-4 C-6.2 12 -9.2 6 -10.5 -1 Z" fill="#FFFFFF" stroke="#171C24" stroke-width="2" stroke-linejoin="round"/><path d="M-3.5 15 H3.5 C2.8 19.2 1.3 22 0 23.6 C-1.3 22 -2.8 19.2 -3.5 15 Z" fill="#004F8B" stroke="#171C24" stroke-width="1.8" stroke-linejoin="round"/></g></g></g></g><rect x="346.0" y="102.0" width="228.0" height="112.0" rx="8.5" fill="none" stroke="#CBD5E1" stroke-width="1"/></g>
+    <text x="460.0" y="236.5" text-anchor="middle" font-size="14.5" font-weight="600" fill="#F3F5F8" letter-spacing="-0.1">Switch to Select</text><text x="460.0" y="253.5" text-anchor="middle" font-size="12" fill="#B6C6DA">Press the assigned button</text>
+  </g>
+  <g><line x1="596.0" y1="162.0" x2="624.0" y2="162.0" stroke="#2E3F57" stroke-width="1.2"/><circle cx="610.0" cy="162.0" r="11" fill="#121822" stroke="#2E3F57" stroke-width="1.2"/><path d="M608.0 158.0 L612.5 162.0 L608.0 166.0" fill="none" stroke="#6EE7B7" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <!-- Stage 03: TEXT & OBJECT -->
+  <g>
+    <rect x="624" y="66" width="272" height="202" rx="12" fill="url(#st-card)" stroke="#24433B" stroke-width="1"/>
+    <line x1="638" y1="67" x2="882" y2="67" stroke="#FFFFFF" stroke-opacity="0.07" stroke-width="1" stroke-linecap="round"/>
+    <rect x="637" y="77" width="23" height="16" rx="4.5" fill="#0E2920" stroke="#1E6F52" stroke-width="0.9"/><text x="648.5" y="88.1" text-anchor="middle" font-size="9" font-weight="700" font-family="Cascadia Mono, Consolas, ui-monospace, monospace" fill="#6EE7B7">03</text>
+    <text x="882" y="88.2" text-anchor="end" font-size="9.5" font-weight="700" letter-spacing="0.8" fill="#6EE7B7">TEXT &amp; OBJECT</text>
+    <g><clipPath id="st-s3"><rect x="646.0" y="102.0" width="228.0" height="112.0" rx="8.5"/></clipPath><g filter="url(#st-sh)"><rect x="646.0" y="102.0" width="228.0" height="112.0" rx="8.5" fill="#FFFFFF"/></g><g clip-path="url(#st-s3)"><rect x="646.0" y="120.5" width="228.0" height="93.5" fill="url(#st-grid)"/><rect x="646.0" y="102.0" width="228.0" height="18.5" fill="#F5F7FA"/><line x1="646.0" y1="120.5" x2="874.0" y2="120.5" stroke="#E2E8F0" stroke-width="0.9"/><rect x="654.0" y="106.5" width="9.5" height="9.5" rx="2.4" fill="#7719AA"/><text x="658.8" y="113.7" text-anchor="middle" font-size="6.4" font-weight="800" fill="#FFFFFF">N</text><text x="668.0" y="114.1" font-size="8.2" font-weight="700" fill="#4C1D95">Draw</text><rect x="668.0" y="118.5" width="20.4" height="2" rx="1" fill="#7719AA"/><rect x="837.2" y="105.5" width="30.8" height="12" rx="6" fill="#DCFCE7" stroke="#6EE7B7" stroke-width="0.7"/><text x="852.6" y="114.1" text-anchor="middle" font-size="7.2" font-weight="700" font-family="Cascadia Mono, Consolas, ui-monospace, monospace" fill="#047857">Type</text><rect x="682" y="138" width="156" height="56" rx="4" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/><rect x="682" y="138" width="156" height="12" rx="4" fill="#F1F5F9"/><circle cx="753.0" cy="144" r="1.2" fill="#94A3B8"/><circle cx="760.0" cy="144" r="1.2" fill="#94A3B8"/><circle cx="767.0" cy="144" r="1.2" fill="#94A3B8"/><text x="700" y="180" font-size="22" font-weight="600" fill="#1E293B">Note</text><line x1="754" y1="161" x2="754" y2="185" stroke="#0084E8" stroke-width="2.2" stroke-linecap="round"/><g transform="translate(814.0,178.0) scale(0.420)"><polygon points="-10.5,-19 -10.5,15.5 -1.8,7 4.2,20 10.2,17 4.2,4.2 16,4.2" fill="#FFFFFF" stroke="#1E242E" stroke-width="2.3" stroke-linejoin="round"/></g></g><rect x="646.0" y="102.0" width="228.0" height="112.0" rx="8.5" fill="none" stroke="#CBD5E1" stroke-width="1"/></g>
+    <text x="760.0" y="236.5" text-anchor="middle" font-size="14.5" font-weight="600" fill="#F3F5F8" letter-spacing="-0.1">Click to type or select</text><text x="760.0" y="253.5" text-anchor="middle" font-size="12" fill="#B6C6DA">Click a blank area to place the caret</text>
+  </g>
+</svg>
